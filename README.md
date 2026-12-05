@@ -93,7 +93,7 @@ The application will open in your default web browser. No API key is needed. Any
 ## Screenshots
 
 ### Overview
-![The 35 exchanges, from Mexico City to Wellington, with a dot for open or closed, and where the 55 indices stand: the last close with a line of the last year, the change on the day, this year and over a year, and the distance from the all-time high](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock1.png)
+![The 35 exchanges, from Mexico City to Wellington, with a dot for open or closed, and where the 55 indices stand: the last close with a line of the last year, the change on the day, this year and over a year, the run of rises or falls, and the distance from the 200-day average, the 52-week low and high and the all-time high](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock1.png)
 
 ### Performance (dark mode)
 ![The 54 stock indices side by side by their change this year, the best at the top, green for rises and red for falls, with the total return indices marked (TR)](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock2.png)
