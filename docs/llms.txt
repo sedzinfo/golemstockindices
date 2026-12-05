@@ -131,14 +131,16 @@ option can be passed on, for example
 
 ![The 35 exchanges, from Mexico City to Wellington, with a dot for open
 or closed, and where the 55 indices stand: the last close with a line of
-the last year, the change on the day, this year and over a year, and the
-distance from the all-time
+the last year, the change on the day, this year and over a year, the run
+of rises or falls, and the distance from the 200-day average, the
+52-week low and high and the all-time
 high](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock1.png)
 
 The 35 exchanges, from Mexico City to Wellington, with a dot for open or
 closed, and where the 55 indices stand: the last close with a line of
-the last year, the change on the day, this year and over a year, and the
-distance from the all-time high
+the last year, the change on the day, this year and over a year, the run
+of rises or falls, and the distance from the 200-day average, the
+52-week low and high and the all-time high
 
 ### Performance (dark mode)
 
