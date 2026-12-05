@@ -1,6 +1,6 @@
 # Volatility module - server
 
-Analyses the price history of the index selected in the Timeseries tab
+Analyzes the price history of the index selected in the Timeseries tab
 with
 [`volatility_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/volatility_analysis.md),
 with the days of the volatility window and of the recent move chosen

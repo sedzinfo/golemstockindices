@@ -1,6 +1,6 @@
 # Seasonality module - server
 
-Analyses the returns of the index selected in the Timeseries tab by day
+Analyzes the returns of the index selected in the Timeseries tab by day
 of the week, week of the year, month or year of the US presidential
 cycle, or by a calendar effect, with
 [`seasonality_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_analysis.md),

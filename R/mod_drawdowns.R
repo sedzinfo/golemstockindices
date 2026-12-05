@@ -46,7 +46,7 @@ mod_drawdowns_ui <- function(id) {
 #
 ##########################################################################################
 #' @title Drawdowns module - server
-#' @description Analyses the falls of the index selected in the Timeseries
+#' @description Analyzes the falls of the index selected in the Timeseries
 #' tab from its all-time high with [drawdown_analysis()], and shows them in
 #' words, as a chart and as a table. The CSV file, named like
 #' `s-p-500-drawdowns-2026-11-06.csv`, holds [drawdown_csv()]: a row per

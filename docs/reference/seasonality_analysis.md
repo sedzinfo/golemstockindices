@@ -45,7 +45,7 @@ list with:
 
 - index, period:
 
-  What was analysed.
+  What was analyzed.
 
 - returns:
 

@@ -38,7 +38,7 @@ drawdown_analysis(history, min_depth = 20)
 
 - index, first_date, last_date, min_depth:
 
-  What was analysed.
+  What was analyzed.
 
 - now:
 

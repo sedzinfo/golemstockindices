@@ -288,7 +288,7 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
 #' @return `NULL` when the history has no complete period with one before
 #'   it, or a list with:
 #'   \describe{
-#'     \item{index, period}{What was analysed.}
+#'     \item{index, period}{What was analyzed.}
 #'     \item{returns}{The returns of [seasonal_returns()].}
 #'     \item{groups}{A row per group that has returns, in their natural
 #'       order: `group`, `returns` (how many), `mean_pct`, `median_pct`,

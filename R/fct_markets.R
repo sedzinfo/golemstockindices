@@ -122,7 +122,7 @@ market_status <- function(now = Sys.time()) {
 ##########################################################################################
 #' @title The strip of the exchanges that are open
 #' @description A row of small labels, one per exchange, with a green dot
-#' when it is open, an amber one at lunch and a grey one when it is closed.
+#' when it is open, an amber one at lunch and a gray one when it is closed.
 #' Hovering over a label gives its local time, when that changes and its
 #' indices; the table of [market_table()] has them all.
 #' @param status The result of [market_status()].

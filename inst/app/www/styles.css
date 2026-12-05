@@ -6,8 +6,8 @@
 }
 
 /* every CSV button is a small one, but as tall as the dropdowns on every tab (--control-height;
-   it keeps its smaller text), with its text centred; next to the pickers of the Timeseries and Compare tabs it
-   sits in a box as tall as their text boxes, centred on them, so the controls line up */
+   it keeps its smaller text), with its text centered; next to the pickers of the Timeseries and Compare tabs it
+   sits in a box as tall as their text boxes, centered on them, so the controls line up */
 .shiny-download-link {
   /* in a row with a long line of text, a flex box would squeeze it until its icon sits above "CSV" */
   flex-shrink: 0;
@@ -51,7 +51,7 @@
 }
 
 /* the strip of the exchanges above the overview: a label per exchange, with a green dot when it
-   is open, an amber one at lunch and a grey one when it is closed, in the colors of the theme so
+   is open, an amber one at lunch and a gray one when it is closed, in the colors of the theme so
    that it suits the light and the dark mode; the table at the bottom of the page has the times */
 .market-strip {
   display: flex;
