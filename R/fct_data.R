@@ -408,22 +408,6 @@ index_histories <- function(indices) {
 ##########################################################################################
 #
 ##########################################################################################
-#' @title Get the whole price history of one index, kept on disk and brought up to date
-#' @description [index_histories()] for one index.
-#' @param index One row of [get_indices()].
-#' @return The whole price history of the index, or `NULL` when it could not
-#'   be downloaded.
-#' @keywords internal
-#' @examples
-#' \dontrun{
-#' golemstockindices:::index_history(get_indices()[1, ])
-#' }
-index_history <- function(index) {
-  index_histories(index)[[1]]
-}
-##########################################################################################
-#
-##########################################################################################
 #' @title Get the daily price history of indices
 #' @description Returns the daily prices of one or more stock market indices
 #' from Yahoo Finance, in index points. Each index's history is kept on disk
