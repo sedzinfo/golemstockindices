@@ -134,7 +134,7 @@ or closed, and where the 55 indices stand: the last close with a line of
 the last year, the change on the day, this year and over a year, the run
 of rises or falls, and the distance from the 200-day average, the
 52-week low and high and the all-time
-high](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock1.png)
+high](reference/figures/stock1.png)
 
 The 35 exchanges, from Mexico City to Wellington, with a dot for open or
 closed, and where the 55 indices stand: the last close with a line of
@@ -146,8 +146,7 @@ of rises or falls, and the distance from the 200-day average, the
 
 ![The 54 stock indices side by side by their change this year, the best
 at the top, green for rises and red for falls, with the total return
-indices marked
-(TR)](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock2.png)
+indices marked (TR)](reference/figures/stock2.png)
 
 The 54 stock indices side by side by their change this year, the best at
 the top, green for rises and red for falls, with the total return
@@ -156,8 +155,7 @@ indices marked (TR)
 ### Index Chart
 
 ![Candlestick, volume and drawdown chart of the S&P 500 since 1927, on a
-log
-scale](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock3.png)
+log scale](reference/figures/stock3.png)
 
 Candlestick, volume and drawdown chart of the S&P 500 since 1927, on a
 log scale
@@ -165,8 +163,7 @@ log scale
 ### Zoomed In (dark mode)
 
 ![The last 3 months of the S&P 500, with the vertical axes fitted to the
-days in
-view](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock4.png)
+days in view](reference/figures/stock4.png)
 
 The last 3 months of the S&P 500, with the vertical axes fitted to the
 days in view
@@ -174,8 +171,7 @@ days in view
 ### Index Comparison
 
 ![The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year,
-each starting at
-100](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock5.png)
+each starting at 100](reference/figures/stock5.png)
 
 The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year,
 each starting at 100
@@ -183,7 +179,7 @@ each starting at 100
 ### Returns Calendar (dark mode)
 
 ![Monthly returns of the S&P 500 by year since
-1927](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock6.png)
+1927](reference/figures/stock6.png)
 
 Monthly returns of the S&P 500 by year since 1927
 
@@ -192,7 +188,7 @@ Monthly returns of the S&P 500 by year since 1927
 ![S&P 500 returns by year of the US presidential cycle since 1928, with
 a table of the years, the best and the worst year, and a Kruskal-Wallis
 test of whether the differences could be
-chance](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock7.png)
+chance](reference/figures/stock7.png)
 
 S&P 500 returns by year of the US presidential cycle since 1928, with a
 table of the years, the best and the worst year, and a Kruskal-Wallis
@@ -204,7 +200,7 @@ test of whether the differences could be chance
 GARCH standard deviations and the forecast of its next 5 trading days,
 with whether the volatility of its last month and the move of its last 2
 trading days are normal, and the value at
-risk](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock8.png)
+risk](reference/figures/stock8.png)
 
 The volatility of the S&P 500 since 1927, its last 63 trading days in
 GARCH standard deviations and the forecast of its next 5 trading days,
@@ -215,8 +211,7 @@ trading days are normal, and the value at risk
 
 ![How far the S&P 500 is below its all-time high and its 12 falls of 20%
 or more since 1927, on a log-scale chart, a chart of the distance from
-the high and a table of the
-falls](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock9.png)
+the high and a table of the falls](reference/figures/stock9.png)
 
 How far the S&P 500 is below its all-time high and its 12 falls of 20%
 or more since 1927, on a log-scale chart, a chart of the distance from
@@ -227,7 +222,7 @@ the high and a table of the falls
 The data, calculations and charts of the app are also available as
 functions, for scripts and R Markdown reports:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemstockindices`](https://sedzinfo.github.io/golemstockindices/)`)`` `` ``# the indices, and where each stands`` `[`get_indices`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)`(``)`` ``all`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(`[`get_indices`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)`(``)``$``label``, `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1900-01-01"``)``)`` `[`overview_table`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)`(`[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``all``)``)`` `` ``# one index since 2020: candlestick chart and monthly returns`` ``spx`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``"S&P 500"``, `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"2020-01-01"``)``)`` `[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``spx``)`` `[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``spx``, bollinger ``=`` ``TRUE``, show_rsi ``=`` ``TRUE``)`` ``# with the Bollinger bands and the RSI`` `[`plot_returns_calendar`](https://sedzinfo.github.io/golemstockindices/reference/plot_returns_calendar.md)`(`[`monthly_returns`](https://sedzinfo.github.io/golemstockindices/reference/monthly_returns.md)`(``spx``)``, ``"S&P 500"``, mode ``=`` ``"dark"``)`` `` ``# the whole history of the S&P 500, since 1927`` ``spx`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``"S&P 500"``, `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1900-01-01"``)``)`` `` ``# are some days, months or years of the presidential cycle better than others?`` ``seasons`` ``<-`` `[`seasonality_analysis`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_analysis.md)`(``spx``, ``"year"``)`` `[`seasonality_text`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_text.md)`(``seasons``)`` `[`plot_seasonality`](https://sedzinfo.github.io/golemstockindices/reference/plot_seasonality.md)`(``seasons``)`` `` ``# calendar effects: "turn" of the month, days before a "holiday", "santa" rally, Sell in May ("half")`` `[`seasonality_text`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_text.md)`(`[`seasonality_analysis`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_analysis.md)`(``spx``, ``"turn"``)``)`` `` ``# is the recent volatility normal? (needs more than a year of history)`` ``analysis`` ``<-`` `[`volatility_analysis`](https://sedzinfo.github.io/golemstockindices/reference/volatility_analysis.md)`(``spx``)`` `[`volatility_text`](https://sedzinfo.github.io/golemstockindices/reference/volatility_text.md)`(``analysis``)`` ``analysis``$``forecast``$``days`` ``# the 95% range of the next 5 closes`` `[`plot_volatility`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)`(``analysis``)`` `` ``# how far below its all-time high, against its earlier falls`` ``falls`` ``<-`` `[`drawdown_analysis`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_analysis.md)`(``spx``)`` `[`drawdown_text`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_text.md)`(``falls``)`` `[`plot_drawdowns`](https://sedzinfo.github.io/golemstockindices/reference/plot_drawdowns.md)`(``falls``)`` `` ``# several indices over the last year, starting at 100`` ``history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(`[`c`](https://rdrr.io/r/base/c.html)`(``"S&P 500"``, ``"Euro Stoxx 50"``, ``"Nikkei 225"``)``)`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(`[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history``)``)`` `` ``# the same, relative to the S&P 500: above 100, better than the S&P 500`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(`[`relative_prices`](https://sedzinfo.github.io/golemstockindices/reference/relative_prices.md)`(`[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history``)``, ``"S&P 500"``)``, base ``=`` ``"S&P 500"``)`
+[`library`](https://rdrr.io/r/base/library.html)`(`[`golemstockindices`](https://sedzinfo.github.io/golemstockindices/)`)`` `` ``# the indices, and where each stands`` `[`get_indices`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)`(``)`` ``all`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` `[`get_indices`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)`(``)``$``label``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1900-01-01"``)``)`` `[`overview_table`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)`(``summary ``=`` `[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``history ``=`` ``all``)``)`` `` ``# one index since 2020: candlestick chart and monthly returns`` ``spx`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` ``"S&P 500"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"2020-01-01"``)``)`` `[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``history ``=`` ``spx``)`` ``# with the Bollinger bands and the RSI`` `[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``history ``=`` ``spx``, bollinger ``=`` ``TRUE``, show_rsi ``=`` ``TRUE``)`` `[`plot_returns_calendar`](https://sedzinfo.github.io/golemstockindices/reference/plot_returns_calendar.md)`(``calendar ``=`` `[`monthly_returns`](https://sedzinfo.github.io/golemstockindices/reference/monthly_returns.md)`(``history ``=`` ``spx``)``, label ``=`` ``"S&P 500"``, mode ``=`` ``"dark"``)`` `` ``# the whole history of the S&P 500, since 1927`` ``spx`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` ``"S&P 500"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1900-01-01"``)``)`` `` ``# are some days, months or years of the presidential cycle better than others?`` ``seasons`` ``<-`` `[`seasonality_analysis`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_analysis.md)`(``history ``=`` ``spx``, period ``=`` ``"year"``)`` `[`seasonality_text`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_text.md)`(``analysis ``=`` ``seasons``)`` `[`plot_seasonality`](https://sedzinfo.github.io/golemstockindices/reference/plot_seasonality.md)`(``analysis ``=`` ``seasons``)`` `` ``# calendar effects: "turn" of the month, days before a "holiday", "santa" rally, Sell in May ("half")`` `[`seasonality_text`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_text.md)`(``analysis ``=`` `[`seasonality_analysis`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_analysis.md)`(``history ``=`` ``spx``, period ``=`` ``"turn"``)``)`` `` ``# is the recent volatility normal? (needs more than a year of history)`` ``analysis`` ``<-`` `[`volatility_analysis`](https://sedzinfo.github.io/golemstockindices/reference/volatility_analysis.md)`(``history ``=`` ``spx``)`` `[`volatility_text`](https://sedzinfo.github.io/golemstockindices/reference/volatility_text.md)`(``analysis ``=`` ``analysis``)`` ``analysis``$``forecast``$``days`` ``# the 95% range of the next 5 closes`` `[`plot_volatility`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)`(``analysis ``=`` ``analysis``)`` `` ``# how far below its all-time high, against its earlier falls`` ``falls`` ``<-`` `[`drawdown_analysis`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_analysis.md)`(``history ``=`` ``spx``)`` `[`drawdown_text`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_text.md)`(``analysis ``=`` ``falls``)`` `[`plot_drawdowns`](https://sedzinfo.github.io/golemstockindices/reference/plot_drawdowns.md)`(``analysis ``=`` ``falls``)`` `` ``# several indices over the last year, starting at 100`` ``history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"S&P 500"``, ``"Euro Stoxx 50"``, ``"Nikkei 225"``)``)`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` `[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history ``=`` ``history``)``)`` `` ``# the same, relative to the S&P 500: above 100, better than the S&P 500`` ``relative`` ``<-`` `[`relative_prices`](https://sedzinfo.github.io/golemstockindices/reference/relative_prices.md)`(``prices ``=`` `[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history ``=`` ``history``)``, base ``=`` ``"S&P 500"``)`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` ``relative``, base ``=`` ``"S&P 500"``)`
 
 Indices are picked by their label, such as `"S&P 500"`, and
 [`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)

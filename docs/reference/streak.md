@@ -24,8 +24,8 @@ only one.
 ## Examples
 
 ``` r
-golemstockindices:::streak(c(100, 99, 101, 102, 103))
+golemstockindices:::streak(close = c(100, 99, 101, 102, 103))
 #> [1] 3
-golemstockindices:::streak(c(100, 101, 99, 98))
+golemstockindices:::streak(close = c(100, 101, 99, 98))
 #> [1] -2
 ```

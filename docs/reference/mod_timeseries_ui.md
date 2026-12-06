@@ -30,6 +30,7 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemstockindices:::mod_timeseries_ui("timeseries", get_indices()))
+shiny::fluidPage(golemstockindices:::mod_timeseries_ui(id = "timeseries",
+                                                       indices = get_indices()))
 } # }
 ```

@@ -71,7 +71,7 @@ Holidays are not known, so a forecast day can fall on one.</p>
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># the Friday 6 November 2026, then the next 3 weekdays</span></span></span>
-<span class="r-in"><span><span class="fu">golemstockindices</span><span class="fu">:::</span><span class="fu">next_weekdays</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2026-11-06"</span><span class="op">)</span>, <span class="fl">3</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">golemstockindices</span><span class="fu">:::</span><span class="fu">next_weekdays</span><span class="op">(</span>date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2026-11-06"</span><span class="op">)</span>, n <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "2026-11-09" "2026-11-10" "2026-11-11"</span>
 </code></pre></div>
     </div>

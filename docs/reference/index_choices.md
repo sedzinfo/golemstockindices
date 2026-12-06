@@ -24,7 +24,7 @@ of
 ## Examples
 
 ``` r
-golemstockindices:::index_choices(get_indices())
+golemstockindices:::index_choices(indices = get_indices())
 #> $US
 #> [1] "S&P 500"          "Dow Jones"        "Nasdaq Composite" "Nasdaq-100"       "NYSE Composite"   "Russell 2000"     "VIX"             
 #> 

@@ -79,10 +79,10 @@ drawdown_analysis(history, min_depth = 20)
 
 ``` r
 if (FALSE) { # interactive()
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-analysis <- drawdown_analysis(spx)
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+analysis <- drawdown_analysis(history = spx)
 analysis$now$drawdown_pct
 analysis$episodes
-drawdown_text(analysis)
+drawdown_text(analysis = analysis)
 }
 ```

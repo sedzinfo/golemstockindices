@@ -24,6 +24,6 @@ check_one_index(history)
 
 ``` r
 history <- data.frame(label = c("Alpha (A)", "Beta (B)"))
-try(golemstockindices:::check_one_index(history))
+try(golemstockindices:::check_one_index(history = history))
 #> Error : history holds 2 indices, keep one of them first, for example history[history$label == "Alpha (A)", ]
 ```

@@ -22,6 +22,6 @@ A character string that can be used in a file name.
 ## Examples
 
 ``` r
-golemstockindices:::file_stem("S&P 500")
+golemstockindices:::file_stem(label = "S&P 500")
 #> [1] "s-p-500"
 ```

@@ -59,7 +59,7 @@ app_description <- paste(
   "where each stands, its history, seasonality, volatility and falls."
 )
 #' @noRd
-app_image <- "https://raw.githubusercontent.com/sedzinfo/golemstockindices/main/screenshots/stock1.png"
+app_image <- "https://raw.githubusercontent.com/sedzinfo/golemstockindices/main/man/figures/stock1.png"
 ##########################################################################################
 # 
 ##########################################################################################

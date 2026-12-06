@@ -21,7 +21,7 @@ downloads the prices of all of them. Start in 1900 to get all the
 history there is, because the highest close is that of the history you
 pass:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemstockindices`](https://sedzinfo.github.io/golemstockindices/)`)`` ``indices`` ``<-`` `[`get_indices`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)`(``)`` ``history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``indices``$``label``, `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1900-01-01"``)``)`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``indices``)`` ``#> [1] 55`
+[`library`](https://rdrr.io/r/base/library.html)`(`[`golemstockindices`](https://sedzinfo.github.io/golemstockindices/)`)`` ``indices`` ``<-`` `[`get_indices`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)`(``)`` ``history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` ``indices``$``label``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1900-01-01"``)``)`` `[`nrow`](https://rdrr.io/r/base/nrow.html)`(``indices``)`` ``#> [1] 55`
 
 The first download of all the indices takes a few seconds, as they are
 downloaded at the same time. After that they are kept on disk.
@@ -33,7 +33,7 @@ gives a row per index with its last close and its change in percent
 since the close before, a week, 1, 3, 6 and 9 months, the start of the
 year and a year before, and how far it is below its highest close:
 
-`summary`` ``<-`` `[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``history``)`` ``columns`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"date"``, ``"close"``, ``"day_pct"``, ``"ytd_pct"``, ``"year_pct"``,`` `` ``"from_high_pct"``)`` `[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(``summary``[``, ``columns``]``)``, digits ``=`` ``3``)`` ``#> label date close day_pct ytd_pct year_pct from_high_pct`` ``#> 1 AEX 2026-12-04 1118 0.114 17.57 18.00 -2.34`` ``#> 2 All Ordinaries 2026-12-04 9270 0.355 2.78 4.08 -1.93`` ``#> 3 ASX 200 2026-12-04 9162 0.442 5.14 6.31 -1.18`` ``#> 4 Athens General 2026-12-04 2612 0.412 23.17 24.94 -58.90`` ``#> 5 ATX 2026-12-04 6286 -1.732 18.02 23.44 -10.35`` ``#> 6 BEL 20 2026-12-04 6291 0.605 23.89 25.49 0.00`
+`summary`` ``<-`` `[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``history ``=`` ``history``)`` ``columns`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"date"``, ``"close"``, ``"day_pct"``, ``"ytd_pct"``, ``"year_pct"``,`` `` ``"from_high_pct"``)`` `[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(``summary``[``, ``columns``]``)``, digits ``=`` ``3``)`` ``#> label date close day_pct ytd_pct year_pct from_high_pct`` ``#> 1 AEX 2026-12-04 1118 0.114 17.57 18.00 -2.34`` ``#> 2 All Ordinaries 2026-12-04 9270 0.355 2.78 4.08 -1.93`` ``#> 3 ASX 200 2026-12-04 9162 0.442 5.14 6.31 -1.18`` ``#> 4 Athens General 2026-12-04 2612 0.412 23.17 24.94 -58.90`` ``#> 5 ATX 2026-12-04 6286 -1.732 18.02 23.44 -10.35`` ``#> 6 BEL 20 2026-12-04 6291 0.605 23.89 25.49 0.00`
 
 A change is empty when the history does not go back far enough.
 `from_high_pct` is 0 for an index that closed at its high.
@@ -56,7 +56,7 @@ shows as *3 up*, *2 down* or *flat*. The changes are shaded red for
 falls and green for rises, each column on its own scale, and the
 distance from the high is red, more strongly the further it is:
 
-[`overview_table`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)`(``summary``, ``indices``, ``history``)`
+[`overview_table`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, history ``=`` ``history``)`
 
 ## Performance chart
 
@@ -67,11 +67,11 @@ red for falls, the best at the top. The period is one of `"day"`,
 year to date) and `"year"`. The VIX is left out, as its swings of tens
 of percent would squeeze the others. Hover over a bar for the numbers:
 
-[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary``, ``indices``, ``"ytd"``)`
+[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, period ``=`` ``"ytd"``)`
 
 The other periods work the same way:
 
-[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary``, ``indices``, ``"year"``)`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary``, ``indices``, ``"month3"``)`
+[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, period ``=`` ``"year"``)`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, period ``=`` ``"month3"``)`
 
 To compare the indices in one currency, convert the prices first, as in
 [Get
@@ -81,7 +81,7 @@ and tell
 the currency, for the title. This chart is not drawn here, to keep the
 page light:
 
-`dollars`` ``<-`` `[`convert_prices`](https://sedzinfo.github.io/golemstockindices/reference/convert_prices.md)`(``history``, ``"USD"``)`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(`[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``dollars``)``, ``indices``, ``"ytd"``, currency ``=`` ``"USD"``)`
+`dollars`` ``<-`` `[`convert_prices`](https://sedzinfo.github.io/golemstockindices/reference/convert_prices.md)`(``history ``=`` ``history``, to ``=`` ``"USD"``)`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary ``=`` `[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``history ``=`` ``dollars``)``, indices ``=`` ``indices``,`` `` period ``=`` ``"ytd"``, currency ``=`` ``"USD"``)`
 
 ## Which exchanges are open
 
@@ -90,7 +90,7 @@ gives a row per exchange, from west to east, with its local time and
 whether it is open, at lunch or closed, and when that changes. Without
 an argument it judges the present. Here it judges a Monday at 15:00 UTC:
 
-`status`` ``<-`` `[`market_status`](https://sedzinfo.github.io/golemstockindices/reference/market_status.md)`(`[`as.POSIXct`](https://rdrr.io/r/base/as.POSIXlt.html)`(``"2026-11-09 15:00"``, tz ``=`` ``"UTC"``)``)`` ``cities`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"New York"``, ``"London"``, ``"Frankfurt"``, ``"Tokyo"``)`` ``columns`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"exchange"``, ``"local_time"``, ``"state"``, ``"text"``, ``"hours"``)`` ``status``[``status``$``exchange`` `[`%in%`](https://rdrr.io/r/base/match.html)` ``cities``, ``columns``]`` ``#> exchange local_time state text hours`` ``#> 3 New York 10:00 open closes 16:00 09:30–16:00`` ``#> 7 London 15:00 open closes 16:30 08:00–16:30`` ``#> 8 Frankfurt 16:00 open closes 17:30 09:00–17:30`` ``#> 33 Tokyo 00:00 closed opens 09:00 09:00–11:30, 12:30–15:30`
+`status`` ``<-`` `[`market_status`](https://sedzinfo.github.io/golemstockindices/reference/market_status.md)`(``now ``=`` `[`as.POSIXct`](https://rdrr.io/r/base/as.POSIXlt.html)`(``"2026-11-09 15:00"``, tz ``=`` ``"UTC"``)``)`` ``cities`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"New York"``, ``"London"``, ``"Frankfurt"``, ``"Tokyo"``)`` ``columns`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"exchange"``, ``"local_time"``, ``"state"``, ``"text"``, ``"hours"``)`` ``status``[``status``$``exchange`` `[`%in%`](https://rdrr.io/r/base/match.html)` ``cities``, ``columns``]`` ``#> exchange local_time state text hours`` ``#> 3 New York 10:00 open closes 16:00 09:30–16:00`` ``#> 7 London 15:00 open closes 16:30 08:00–16:30`` ``#> 8 Frankfurt 16:00 open closes 17:30 09:00–17:30`` ``#> 33 Tokyo 00:00 closed opens 09:00 09:00–11:30, 12:30–15:30`
 
 It knows the regular sessions on weekdays, but not the holidays, so on a
 holiday an exchange shows as open. Its `indices` column lists the
@@ -104,4 +104,4 @@ the table a DT table, so
 [`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)
 saves either as a web page:
 
-`chart`` ``<-`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary``, ``indices``, ``"ytd"``, mode ``=`` ``"dark"``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"performance.html"``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(`[`overview_table`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)`(``summary``, ``indices``, ``history``)``, ``"overview.html"``)`
+`chart`` ``<-`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, period ``=`` ``"ytd"``, mode ``=`` ``"dark"``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"performance.html"``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(`[`overview_table`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, history ``=`` ``history``)``,`` `` ``"overview.html"``)`

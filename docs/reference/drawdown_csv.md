@@ -23,7 +23,7 @@ The `episodes` of the analysis, with the depth renamed `fall_pct`.
 
 ``` r
 if (FALSE) { # interactive()
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-head(golemstockindices:::drawdown_csv(drawdown_analysis(spx)))
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+head(golemstockindices:::drawdown_csv(analysis = drawdown_analysis(history = spx)))
 }
 ```

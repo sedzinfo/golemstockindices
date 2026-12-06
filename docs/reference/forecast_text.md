@@ -28,7 +28,7 @@ A list with a `headline` and `points`, a character vector of sentences.
 
 ``` r
 if (FALSE) { # \dontrun{
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-golemstockindices:::forecast_text(volatility_analysis(spx), format)
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+golemstockindices:::forecast_text(analysis = volatility_analysis(history = spx), p_text = format)
 } # }
 ```

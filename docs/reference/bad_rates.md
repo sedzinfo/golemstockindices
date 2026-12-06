@@ -32,6 +32,6 @@ A logical vector as long as `rate`, `TRUE` for the rates to leave out.
 ``` r
 rate <- c(rep(1.02, 15), rep(0.86, 15))
 rate[22] <- 0.086
-which(golemstockindices:::bad_rates(rate))
+which(golemstockindices:::bad_rates(rate = rate))
 #> [1] 22
 ```

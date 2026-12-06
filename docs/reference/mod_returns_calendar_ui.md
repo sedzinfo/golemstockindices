@@ -23,6 +23,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemstockindices:::mod_returns_calendar_ui("returns_calendar"))
+shiny::fluidPage(golemstockindices:::mod_returns_calendar_ui(id = "returns_calendar"))
 } # }
 ```

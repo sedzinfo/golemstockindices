@@ -23,6 +23,6 @@ the 95th and "extreme" above it.
 ## Examples
 
 ``` r
-golemstockindices:::volatility_level(c(40, 70, 90, 99))
+golemstockindices:::volatility_level(percentile = c(40, 70, 90, 99))
 #> [1] "normal"   "elevated" "high"     "extreme" 
 ```

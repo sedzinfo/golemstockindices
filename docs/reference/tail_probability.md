@@ -28,6 +28,6 @@ A numeric vector of probabilities.
 ## Examples
 
 ``` r
-golemstockindices:::tail_probability(c(-4, 2), nu = 4)
+golemstockindices:::tail_probability(z = c(-4, 2), nu = 4)
 #> [1] 0.002406339 0.023710328
 ```

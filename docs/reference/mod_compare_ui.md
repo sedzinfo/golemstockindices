@@ -41,6 +41,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemstockindices:::mod_compare_ui("compare", get_indices()))
+shiny::fluidPage(golemstockindices:::mod_compare_ui(id = "compare", indices = get_indices()))
 } # }
 ```

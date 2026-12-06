@@ -27,6 +27,6 @@ The built plotly object.
 
 ``` r
 p <- plotly::plot_ly(x = 1:3, y = 1:3, type = "scatter", mode = "lines", hovertemplate = "%{y}")
-golemstockindices:::compact_traces(p)$x$data[[1]]$hovertemplate
+golemstockindices:::compact_traces(p = p)$x$data[[1]]$hovertemplate
 #> [1] "%{y}"
 ```

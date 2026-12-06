@@ -33,7 +33,7 @@ A plotly object.
 
 ``` r
 if (FALSE) { # interactive()
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-plot_returns_calendar(monthly_returns(spx), "S&P 500")
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+plot_returns_calendar(calendar = monthly_returns(history = spx), label = "S&P 500")
 }
 ```

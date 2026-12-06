@@ -33,6 +33,6 @@ currency whose rates cannot be downloaded has no rows.
 
 ``` r
 if (FALSE) { # \dontrun{
-golemstockindices:::currency_rates(c("EUR", "JPY"))
+golemstockindices:::currency_rates(currencies = c("EUR", "JPY"))
 } # }
 ```

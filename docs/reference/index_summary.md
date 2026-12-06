@@ -52,7 +52,7 @@ history <- data.frame(
   timestamp = as.Date(c("2024-12-31", "2025-06-30", "2025-12-31", "2026-01-02", "2026-01-05")),
   close = c(100, 150, 120, 126, 132)
 )
-index_summary(history)
+index_summary(history = history)
 #>   label       date close  day_pct week_pct month_pct month3_pct month6_pct month9_pct ytd_pct year_pct high  high_date from_high_pct first_date streak average200 from_average200_pct low52
 #> 1 Alpha 2026-01-05   132 4.761905      -12       -12        -12        -12         32      10       32  150 2025-06-30           -12 2024-12-31      2         NA                  NA   120
 #>   from_low52_pct high52 from_high52_pct

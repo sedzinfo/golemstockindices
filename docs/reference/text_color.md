@@ -21,6 +21,6 @@ A CSS color, the body text color of Bootstrap in that mode.
 ## Examples
 
 ``` r
-golemstockindices:::text_color("dark")
+golemstockindices:::text_color(mode = "dark")
 #> [1] "#dee2e6"
 ```

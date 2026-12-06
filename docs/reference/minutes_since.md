@@ -21,6 +21,6 @@ The number of minutes from `time` until now.
 ## Examples
 
 ``` r
-golemstockindices:::minutes_since(Sys.time() - 90)
+golemstockindices:::minutes_since(time = Sys.time() - 90)
 #> [1] 1.5
 ```

@@ -26,7 +26,7 @@ A
 ## Examples
 
 ``` r
-golemstockindices:::summary_card(list(
+golemstockindices:::summary_card(part = list(
   headline = "Last 2 days: +1.0% together, a normal rise",
   points = c("Day by day: 4 Nov +0.4%, 5 Nov +0.6%.", "...")
 ))

@@ -29,7 +29,7 @@ The JavaScript of
 ## Examples
 
 ``` r
-golemstockindices:::shade_interval(c(-3, 1, 2.5), 0)
+golemstockindices:::shade_interval(values = c(-3, 1, 2.5), middle = 0)
 #> [1] "isNaN(parseFloat(value)) ? '' : value <= -2.7 ? \"rgba(220,53,69,0.750)\" : value <= -2.1 ? \"rgba(220,53,69,0.600)\" : value <= -1.5 ? \"rgba(220,53,69,0.450)\" : value <= -0.9 ? \"rgba(220,53,69,0.300)\" : value <= -0.3 ? \"rgba(220,53,69,0.150)\" : value <= 0.3 ? \"rgba(25,135,84,0.000)\" : value <= 0.9 ? \"rgba(25,135,84,0.150)\" : value <= 1.5 ? \"rgba(25,135,84,0.300)\" : value <= 2.1 ? \"rgba(25,135,84,0.450)\" : value <= 2.7 ? \"rgba(25,135,84,0.600)\" : \"rgba(25,135,84,0.750)\""
 #> attr(,"class")
 #> [1] "JS_EVAL"

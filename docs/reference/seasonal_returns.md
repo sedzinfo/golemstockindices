@@ -60,12 +60,12 @@ the groups in their natural order, and `return_pct`.
 days <- as.Date("2024-01-01") + 0:120
 days <- days[as.POSIXlt(days)$wday %in% 1:5]
 history <- data.frame(timestamp = days, close = 100 * 1.001^seq_along(days))
-seasonal_returns(history, "month")
+seasonal_returns(history = history, period = "month")
 #>        start        end group return_pct
 #> 1 2024-02-01 2024-02-29   Feb   2.121134
 #> 2 2024-03-01 2024-03-31   Mar   2.121134
 #> 3 2024-04-01 2024-04-30   Apr   2.223255
-head(seasonal_returns(history, "day"))
+head(seasonal_returns(history = history, period = "day"))
 #>        start        end     group return_pct
 #> 1 2024-01-02 2024-01-02   Tuesday        0.1
 #> 2 2024-01-03 2024-01-03 Wednesday        0.1

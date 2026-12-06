@@ -26,6 +26,6 @@ message when the request could not be made.
 
 ``` r
 if (FALSE) { # \dontrun{
-golemstockindices:::fetch_all(c("https://example.com", "https://example.org"))
+golemstockindices:::fetch_all(urls = c("https://example.com", "https://example.org"))
 } # }
 ```

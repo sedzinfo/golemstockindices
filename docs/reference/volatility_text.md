@@ -26,7 +26,7 @@ A list with `month`, `recent` and `forecast`, each with a `headline` and
 
 ``` r
 if (FALSE) { # interactive()
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-volatility_text(volatility_analysis(spx))
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+volatility_text(analysis = volatility_analysis(history = spx))
 }
 ```

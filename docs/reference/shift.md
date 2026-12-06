@@ -26,6 +26,6 @@ holds the value of day t - days.
 ## Examples
 
 ``` r
-golemstockindices:::shift(1:5, 2)
+golemstockindices:::shift(x = 1:5, days = 2)
 #> [1] NA NA  1  2  3
 ```

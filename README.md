@@ -93,31 +93,31 @@ The application will open in your default web browser. No API key is needed. Any
 ## Screenshots
 
 ### Overview
-![The 35 exchanges, from Mexico City to Wellington, with a dot for open or closed, and where the 55 indices stand: the last close with a line of the last year, the change on the day, this year and over a year, the run of rises or falls, and the distance from the 200-day average, the 52-week low and high and the all-time high](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock1.png)
+![The 35 exchanges, from Mexico City to Wellington, with a dot for open or closed, and where the 55 indices stand: the last close with a line of the last year, the change on the day, this year and over a year, the run of rises or falls, and the distance from the 200-day average, the 52-week low and high and the all-time high](man/figures/stock1.png)
 
 ### Performance (dark mode)
-![The 54 stock indices side by side by their change this year, the best at the top, green for rises and red for falls, with the total return indices marked (TR)](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock2.png)
+![The 54 stock indices side by side by their change this year, the best at the top, green for rises and red for falls, with the total return indices marked (TR)](man/figures/stock2.png)
 
 ### Index Chart
-![Candlestick, volume and drawdown chart of the S&P 500 since 1927, on a log scale](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock3.png)
+![Candlestick, volume and drawdown chart of the S&P 500 since 1927, on a log scale](man/figures/stock3.png)
 
 ### Zoomed In (dark mode)
-![The last 3 months of the S&P 500, with the vertical axes fitted to the days in view](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock4.png)
+![The last 3 months of the S&P 500, with the vertical axes fitted to the days in view](man/figures/stock4.png)
 
 ### Index Comparison
-![The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year, each starting at 100](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock5.png)
+![The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year, each starting at 100](man/figures/stock5.png)
 
 ### Returns Calendar (dark mode)
-![Monthly returns of the S&P 500 by year since 1927](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock6.png)
+![Monthly returns of the S&P 500 by year since 1927](man/figures/stock6.png)
 
 ### Seasonality
-![S&P 500 returns by year of the US presidential cycle since 1928, with a table of the years, the best and the worst year, and a Kruskal-Wallis test of whether the differences could be chance](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock7.png)
+![S&P 500 returns by year of the US presidential cycle since 1928, with a table of the years, the best and the worst year, and a Kruskal-Wallis test of whether the differences could be chance](man/figures/stock7.png)
 
 ### Volatility (dark mode)
-![The volatility of the S&P 500 since 1927, its last 63 trading days in GARCH standard deviations and the forecast of its next 5 trading days, with whether the volatility of its last month and the move of its last 2 trading days are normal, and the value at risk](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock8.png)
+![The volatility of the S&P 500 since 1927, its last 63 trading days in GARCH standard deviations and the forecast of its next 5 trading days, with whether the volatility of its last month and the move of its last 2 trading days are normal, and the value at risk](man/figures/stock8.png)
 
 ### Drawdowns
-![How far the S&P 500 is below its all-time high and its 12 falls of 20% or more since 1927, on a log-scale chart, a chart of the distance from the high and a table of the falls](https://github.com/sedzinfo/golemstockindices/raw/main/screenshots/stock9.png)
+![How far the S&P 500 is below its all-time high and its 12 falls of 20% or more since 1927, on a log-scale chart, a chart of the distance from the high and a table of the falls](man/figures/stock9.png)
 
 ## Using the Functions in R
 

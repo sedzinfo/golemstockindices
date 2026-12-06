@@ -67,17 +67,17 @@ rates <- data.frame(
   timestamp = as.Date(c("2024-01-04", "2024-01-05", "2024-01-04", "2024-01-05")),
   per_usd = c(144.6, 144.6, 0.913, 0.915)
 )
-convert_prices(history, "USD", rates = rates)
+convert_prices(history = history, to = "USD", rates = rates)
 #>        label  timestamp     open     high      low    close volume
 #> 1 Nikkei 225 2024-01-04 228.2158 231.6736 226.8326 230.2075      0
 #> 2 Nikkei 225 2024-01-05 228.2158 231.6736 226.8326 230.8230      0
-convert_prices(history, "EUR", rates = rates)
+convert_prices(history = history, to = "EUR", rates = rates)
 #>        label  timestamp     open     high      low    close volume
 #> 1 Nikkei 225 2024-01-04 208.3610 211.5180 207.0982 210.1794      0
 #> 2 Nikkei 225 2024-01-05 208.8174 211.9813 207.5519 211.2030      0
 if (FALSE) { # interactive()
 # the S&P 500 and the DAX in euros, each starting at 100
-euros <- convert_prices(get_history(c("S&P 500", "DAX")), "EUR")
-plot_compare(normalize_prices(euros), currency = "EUR")
+euros <- convert_prices(history = get_history(labels = c("S&P 500", "DAX")), to = "EUR")
+plot_compare(prices = normalize_prices(history = euros), currency = "EUR")
 }
 ```

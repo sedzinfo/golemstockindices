@@ -48,7 +48,7 @@ A DT datatable.
 ``` r
 if (FALSE) { # interactive()
 indices <- get_indices()
-history <- get_history(indices$label[1:3], as.Date("1900-01-01"))
-overview_table(index_summary(history), indices, history)
+history <- get_history(labels = indices$label[1:3], start_date = as.Date("1900-01-01"))
+overview_table(summary = index_summary(history = history), indices = indices, history = history)
 }
 ```

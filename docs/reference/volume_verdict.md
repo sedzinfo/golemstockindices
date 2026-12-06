@@ -23,6 +23,6 @@ or `NA`.
 ## Examples
 
 ``` r
-golemstockindices:::volume_verdict(c(10, 100, 1000, 5000))
+golemstockindices:::volume_verdict(one_in_days = c(10, 100, 1000, 5000))
 #> [1] "normal"    "unusual"   "rare"      "very rare"
 ```

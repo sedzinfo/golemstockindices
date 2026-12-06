@@ -27,6 +27,6 @@ The `n` weekdays after `date`.
 
 ``` r
 # the Friday 6 November 2026, then the next 3 weekdays
-golemstockindices:::next_weekdays(as.Date("2026-11-06"), 3)
+golemstockindices:::next_weekdays(date = as.Date("2026-11-06"), n = 3)
 #> [1] "2026-11-09" "2026-11-10" "2026-11-11"
 ```

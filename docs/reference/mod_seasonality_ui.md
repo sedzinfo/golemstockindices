@@ -29,6 +29,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemstockindices:::mod_seasonality_ui("seasonality"))
+shiny::fluidPage(golemstockindices:::mod_seasonality_ui(id = "seasonality"))
 } # }
 ```

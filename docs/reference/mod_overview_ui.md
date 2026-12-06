@@ -29,6 +29,6 @@ A `tagList` of Shiny UI elements.
 
 ``` r
 if (FALSE) { # \dontrun{
-shiny::fluidPage(golemstockindices:::mod_overview_ui("overview"))
+shiny::fluidPage(golemstockindices:::mod_overview_ui(id = "overview"))
 } # }
 ```

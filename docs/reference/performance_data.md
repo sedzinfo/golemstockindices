@@ -58,7 +58,7 @@ summary <- data.frame(
   day_pct = c(0.4, -0.8, 5), week_pct = 1, month_pct = 2, month3_pct = 4, month6_pct = 8,
   month9_pct = 12, ytd_pct = c(14, 18, -10), year_pct = 15
 )
-golemstockindices:::performance_data(summary, get_indices(), "day")
+golemstockindices:::performance_data(summary = summary, indices = get_indices(), period = "day")
 #>     label region currency         type       date close change_pct
 #> 1 S&P 500     US      USD        price 2026-11-06  6700        0.4
 #> 2     DAX Europe      EUR total return 2026-11-06 23500       -0.8

@@ -31,6 +31,6 @@ The p-value of the test.
 ## Examples
 
 ``` r
-golemstockindices:::kupiec_test(c(13, 30), days = 252, p = 0.05)
+golemstockindices:::kupiec_test(exceedances = c(13, 30), days = 252, p = 0.05)
 #> [1] 9.084112e-01 1.658095e-05
 ```

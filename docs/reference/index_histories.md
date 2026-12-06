@@ -31,6 +31,6 @@ A list with an element per row: the whole price history of the index, or
 
 ``` r
 if (FALSE) { # \dontrun{
-golemstockindices:::index_histories(get_indices()[1:3, ])
+golemstockindices:::index_histories(indices = get_indices()[1:3, ])
 } # }
 ```

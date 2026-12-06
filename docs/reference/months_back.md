@@ -29,8 +29,8 @@ Dates, as many as `date`.
 ## Examples
 
 ``` r
-golemstockindices:::months_back(as.Date(c("2025-03-31", "2025-05-15")), 1)
+golemstockindices:::months_back(date = as.Date(c("2025-03-31", "2025-05-15")), n = 1)
 #> [1] "2025-02-28" "2025-04-15"
-golemstockindices:::months_back(as.Date("2024-02-29"), 12)
+golemstockindices:::months_back(date = as.Date("2024-02-29"), n = 12)
 #> [1] "2023-02-28"
 ```

@@ -35,7 +35,7 @@ A plotly object.
 
 ``` r
 if (FALSE) { # interactive()
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-plot_drawdowns(drawdown_analysis(spx))
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+plot_drawdowns(analysis = drawdown_analysis(history = spx))
 }
 ```
