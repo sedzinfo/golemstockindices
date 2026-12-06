@@ -24,7 +24,7 @@ used. The downloads of all the indices run at the same time (see
 }
 \examples{
 \dontrun{
-golemstockindices:::index_histories(get_indices()[1:3, ])
+golemstockindices:::index_histories(indices = get_indices()[1:3, ])
 }
 }
 \keyword{internal}

@@ -43,5 +43,5 @@ history <- data.frame(
   timestamp = as.Date(c("2024-12-31", "2025-06-30", "2025-12-31", "2026-01-02", "2026-01-05")),
   close = c(100, 150, 120, 126, 132)
 )
-index_summary(history)
+index_summary(history = history)
 }

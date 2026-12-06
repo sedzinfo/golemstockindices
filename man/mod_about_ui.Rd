@@ -19,7 +19,7 @@ tab where the text marks its place.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemstockindices:::mod_about_ui("about"))
+shiny::fluidPage(golemstockindices:::mod_about_ui(id = "about"))
 }
 }
 \keyword{internal}

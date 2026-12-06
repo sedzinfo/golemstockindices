@@ -19,6 +19,6 @@ time, whether it is open, at lunch or closed, with the dot of the strip of
 zone.
 }
 \examples{
-golemstockindices:::market_table(market_status())
+golemstockindices:::market_table(status = market_status())
 }
 \keyword{internal}

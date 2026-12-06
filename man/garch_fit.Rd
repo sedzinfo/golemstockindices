@@ -23,6 +23,6 @@ form that keeps \code{omega} positive, \code{alpha} and \code{beta} positive wit
 }
 \examples{
 set.seed(1)
-golemstockindices:::garch_fit(rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
+golemstockindices:::garch_fit(r = rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
 }
 \keyword{internal}

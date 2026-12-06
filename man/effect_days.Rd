@@ -35,6 +35,6 @@ holiday, as the next trading day is not known.
 \examples{
 days <- as.Date("2024-03-25") + 0:14
 days <- days[as.POSIXlt(days)$wday \%in\% 1:5 & days != as.Date("2024-03-29")]
-data.frame(days, group = golemstockindices:::effect_days(days, "holiday"))
+data.frame(days, group = golemstockindices:::effect_days(date = days, period = "holiday"))
 }
 \keyword{internal}

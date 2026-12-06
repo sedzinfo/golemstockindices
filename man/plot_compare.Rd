@@ -39,11 +39,13 @@ dividends that the others leave out, are marked (TR), for total return.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-history <- get_history(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
-plot_compare(normalize_prices(history))
+history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
+plot_compare(prices = normalize_prices(history = history))
 # in US dollars
-plot_compare(normalize_prices(convert_prices(history, "USD")), currency = "USD")
+plot_compare(prices = normalize_prices(history = convert_prices(history = history, to = "USD")),
+             currency = "USD")
 # against the S&P 500
-plot_compare(relative_prices(normalize_prices(history), "S&P 500"), base = "S&P 500")
+relative <- relative_prices(prices = normalize_prices(history = history), base = "S&P 500")
+plot_compare(prices = relative, base = "S&P 500")
 \dontshow{\}) # examplesIf}
 }

@@ -18,8 +18,9 @@ The table behind the CSV button of the Seasonality tab.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-golemstockindices:::seasonality_csv(seasonality_analysis(spx, "month"))
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+analysis <- seasonality_analysis(history = spx, period = "month")
+golemstockindices:::seasonality_csv(analysis = analysis)
 \dontshow{\}) # examplesIf}
 }
 \keyword{internal}

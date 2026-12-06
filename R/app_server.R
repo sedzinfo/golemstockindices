@@ -14,7 +14,7 @@
 #' @examples
 #' \dontrun{
 #' indices <- get_indices()
-#' shiny::shinyApp(ui = app_ui(indices), server = app_server(indices))
+#' shiny::shinyApp(ui = app_ui(indices = indices), server = app_server(indices = indices))
 #' }
 app_server <- function(indices) {
   function(input, output, session) {

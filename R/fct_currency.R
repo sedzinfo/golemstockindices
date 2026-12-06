@@ -40,7 +40,7 @@ rate_days <- 7
 #' @examples
 #' rate <- c(rep(1.02, 15), rep(0.86, 15))
 #' rate[22] <- 0.086
-#' which(golemstockindices:::bad_rates(rate))
+#' which(golemstockindices:::bad_rates(rate = rate))
 bad_rates <- function(rate) {
   away <- function(rate, days, limit) {
     if (length(rate) < days) {
@@ -71,7 +71,7 @@ bad_rates <- function(rate) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' golemstockindices:::currency_rates(c("EUR", "JPY"))
+#' golemstockindices:::currency_rates(currencies = c("EUR", "JPY"))
 #' }
 currency_rates <- function(currencies) {
   none <- data.frame(currency = character(), timestamp = as.Date(character()), per_usd = numeric())
@@ -136,12 +136,12 @@ currency_rates <- function(currencies) {
 #'   timestamp = as.Date(c("2024-01-04", "2024-01-05", "2024-01-04", "2024-01-05")),
 #'   per_usd = c(144.6, 144.6, 0.913, 0.915)
 #' )
-#' convert_prices(history, "USD", rates = rates)
-#' convert_prices(history, "EUR", rates = rates)
+#' convert_prices(history = history, to = "USD", rates = rates)
+#' convert_prices(history = history, to = "EUR", rates = rates)
 #' @examplesIf interactive()
 #' # the S&P 500 and the DAX in euros, each starting at 100
-#' euros <- convert_prices(get_history(c("S&P 500", "DAX")), "EUR")
-#' plot_compare(normalize_prices(euros), currency = "EUR")
+#' euros <- convert_prices(history = get_history(labels = c("S&P 500", "DAX")), to = "EUR")
+#' plot_compare(prices = normalize_prices(history = euros), currency = "EUR")
 convert_prices <- function(history, to = c("local", "USD", "EUR"), indices = get_indices(), rates = NULL) {
   to <- match.arg(to)
   if (to == "local" || is.null(history) || nrow(history) == 0) {

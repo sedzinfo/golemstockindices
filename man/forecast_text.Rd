@@ -20,8 +20,8 @@ The third card of the Volatility tab, see \code{\link[=volatility_text]{volatili
 }
 \examples{
 \dontrun{
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-golemstockindices:::forecast_text(volatility_analysis(spx), format)
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+golemstockindices:::forecast_text(analysis = volatility_analysis(history = spx), p_text = format)
 }
 }
 \keyword{internal}

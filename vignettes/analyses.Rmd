@@ -14,7 +14,7 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%", fig.w
 # made here first, out of sight, so the chunks below get it from the disk cache, and
 # without it the code is shown without its results instead of failing the build.
 online <- tryCatch(
-  !is.null(golemstockindices::get_history("S&P 500", as.Date("1950-01-01"))),
+  !is.null(golemstockindices::get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))),
   error = function(e) FALSE
 )
 knitr::opts_chunk$set(eval = online)
@@ -32,7 +32,7 @@ All three analyses compare the present with an index's past, so pass them the wh
 
 ```{r history}
 library(golemstockindices)
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
 ```
 
 ## Volatility
@@ -40,8 +40,8 @@ spx <- get_history("S&P 500", as.Date("1950-01-01"))
 `volatility_analysis()` asks whether the volatility of the last 21 trading days, and the move of the last 2 days, are normal for the index. It compares them with the index's history and with a GARCH(1,1) model, and forecasts the next 5 trading days. All its windows count trading days, and a year is 252 of them. It needs more than a year of history.
 
 ```{r volatility}
-analysis <- volatility_analysis(spx)
-text <- volatility_text(analysis)
+analysis <- volatility_analysis(history = spx)
+text <- volatility_text(analysis = analysis)
 text$month$headline
 writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
 ```
@@ -59,13 +59,13 @@ analysis$forecast$days
 - the last 21 closes, followed by the forecast.
 
 ```{r plot-volatility, fig.height = 7}
-plot_volatility(analysis)
+plot_volatility(analysis = analysis)
 ```
 
 `plot_forecast()` draws the lower panel on its own: the last 30 closes, then the median close of the next 5 trading days, with the ranges of the middle half and of 95% around it. The ranges start from the last close. Hover over the median line for the ranges of a day:
 
 ```{r plot-forecast}
-plot_forecast(analysis)
+plot_forecast(analysis = analysis)
 ```
 
 The GARCH model needs at least 500 days before the last days. Without one, `plot_volatility()` draws only its upper panel, and `plot_forecast()` stops with an error that says there is no forecast.
@@ -73,16 +73,16 @@ The GARCH model needs at least 500 days before the last days. Without one, `plot
 The arguments of `volatility_analysis()` change the periods. For example, `month_days = 5` and `recent_days = 1` ask about the last week and the last day:
 
 ```{r volatility-week}
-week <- volatility_analysis(spx, month_days = 5, recent_days = 1)
-volatility_text(week)$month$headline
-volatility_text(week)$recent$headline
+week <- volatility_analysis(history = spx, month_days = 5, recent_days = 1)
+volatility_text(analysis = week)$month$headline
+volatility_text(analysis = week)$recent$headline
 ```
 
 `plot_volatility()` takes `days` for the days of the middle panel and `context_days` for the closes before the forecast, which `plot_forecast()` takes too. The length and the probability of the forecast are set in `volatility_analysis()`, with `forecast_days` and `level`. For example, the next 10 trading days with 90% ranges, after the last 60 closes:
 
 ```{r forecast-options}
-ten_days <- volatility_analysis(spx, forecast_days = 10, level = 0.9)
-plot_forecast(ten_days, context_days = 60)
+ten_days <- volatility_analysis(history = spx, forecast_days = 10, level = 0.9)
+plot_forecast(analysis = ten_days, context_days = 60)
 ```
 
 ## Drawdowns
@@ -90,8 +90,8 @@ plot_forecast(ten_days, context_days = 60)
 `drawdown_analysis()` measures how far the index is below its all-time high, and lists its earlier falls of 20% or more with how long they took to recover:
 
 ```{r drawdowns}
-falls <- drawdown_analysis(spx)
-now <- drawdown_text(falls)$now
+falls <- drawdown_analysis(history = spx)
+now <- drawdown_text(analysis = falls)$now
 now$headline
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
 ```
@@ -107,18 +107,18 @@ head(falls$episodes[, columns])
 `plot_drawdowns()` draws the close on a log scale with the all-time high so far, and under it the drawdown. The falls are shaded from their peak to their recovery, the current one in amber, and their troughs are numbered by depth:
 
 ```{r plot-drawdowns, fig.height = 6}
-plot_drawdowns(falls)
+plot_drawdowns(analysis = falls)
 ```
 
 `drawdown_table()` shows the same falls as a sortable table:
 
 ::: {style="overflow-x: auto;"}
 ```{r drawdown-table}
-drawdown_table(falls)
+drawdown_table(analysis = falls)
 ```
 :::
 
-To list smaller falls as well, lower `min_depth`, for example `drawdown_analysis(spx, min_depth = 10)`.
+To list smaller falls as well, lower `min_depth`, for example `drawdown_analysis(history = spx, min_depth = 10)`.
 
 ## Seasonality
 
@@ -139,8 +139,8 @@ or a calendar effect, its returns against the rest:
 A Kruskal-Wallis test then asks whether the differences could be chance.
 
 ```{r seasonality}
-months <- seasonality_analysis(spx, "month")
-text <- seasonality_text(months)
+months <- seasonality_analysis(history = spx, period = "month")
+text <- seasonality_text(analysis = months)
 text$groups$headline
 text$chance$headline
 ```
@@ -150,29 +150,29 @@ The `$points` of each part give the details, such as the p-value of the test and
 `plot_seasonality()` shows the mean return of each group, with the median as a diamond, and under it the share of returns above 0. Hover over a bar for all the numbers of its group:
 
 ```{r plot-seasonality}
-plot_seasonality(months)
+plot_seasonality(analysis = months)
 ```
 
 `seasonality_table()` shows the numbers as a table:
 
 ::: {style="overflow-x: auto;"}
 ```{r seasonality-table}
-seasonality_table(months)
+seasonality_table(analysis = months)
 ```
 :::
 
 The other periods work the same way, for example the days of the week:
 
 ```{r seasonality-day}
-plot_seasonality(seasonality_analysis(spx, "day"))
+plot_seasonality(analysis = seasonality_analysis(history = spx, period = "day"))
 ```
 
 and the calendar effects, for example the turn of the month, whose two groups are the days of the turn and the rest of the month:
 
 ```{r seasonality-turn}
-turn <- seasonality_analysis(spx, "turn")
-seasonality_text(turn)$groups$headline
-seasonality_text(turn)$chance$headline
+turn <- seasonality_analysis(history = spx, period = "turn")
+seasonality_text(analysis = turn)$groups$headline
+seasonality_text(analysis = turn)$chance$headline
 ```
 
 ## Dark mode and saving
@@ -180,6 +180,6 @@ seasonality_text(turn)$chance$headline
 Like the price charts, every `plot_` function takes `mode = "dark"` for a dark page. The charts are plotly objects, and the tables are DT tables, so `htmlwidgets::saveWidget()` saves any of them as a web page:
 
 ```{r save, eval = FALSE}
-htmlwidgets::saveWidget(plot_drawdowns(falls), "drawdowns.html")
-htmlwidgets::saveWidget(drawdown_table(falls), "drawdowns_table.html")
+htmlwidgets::saveWidget(plot_drawdowns(analysis = falls), "drawdowns.html")
+htmlwidgets::saveWidget(drawdown_table(analysis = falls), "drawdowns_table.html")
 ```

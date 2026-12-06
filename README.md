@@ -128,43 +128,45 @@ library(golemstockindices)
 
 # the indices, and where each stands
 get_indices()
-all <- get_history(get_indices()$label, as.Date("1900-01-01"))
-overview_table(index_summary(all))
+all <- get_history(labels = get_indices()$label, start_date = as.Date("1900-01-01"))
+overview_table(summary = index_summary(history = all))
 
 # one index since 2020: candlestick chart and monthly returns
-spx <- get_history("S&P 500", as.Date("2020-01-01"))
-plot_timeseries(spx)
-plot_timeseries(spx, bollinger = TRUE, show_rsi = TRUE)   # with the Bollinger bands and the RSI
-plot_returns_calendar(monthly_returns(spx), "S&P 500", mode = "dark")
+spx <- get_history(labels = "S&P 500", start_date = as.Date("2020-01-01"))
+plot_timeseries(history = spx)
+# with the Bollinger bands and the RSI
+plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
+plot_returns_calendar(calendar = monthly_returns(history = spx), label = "S&P 500", mode = "dark")
 
 # the whole history of the S&P 500, since 1927
-spx <- get_history("S&P 500", as.Date("1900-01-01"))
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1900-01-01"))
 
 # are some days, months or years of the presidential cycle better than others?
-seasons <- seasonality_analysis(spx, "year")
-seasonality_text(seasons)
-plot_seasonality(seasons)
+seasons <- seasonality_analysis(history = spx, period = "year")
+seasonality_text(analysis = seasons)
+plot_seasonality(analysis = seasons)
 
 # calendar effects: "turn" of the month, days before a "holiday", "santa" rally, Sell in May ("half")
-seasonality_text(seasonality_analysis(spx, "turn"))
+seasonality_text(analysis = seasonality_analysis(history = spx, period = "turn"))
 
 # is the recent volatility normal? (needs more than a year of history)
-analysis <- volatility_analysis(spx)
-volatility_text(analysis)
+analysis <- volatility_analysis(history = spx)
+volatility_text(analysis = analysis)
 analysis$forecast$days   # the 95% range of the next 5 closes
-plot_volatility(analysis)
+plot_volatility(analysis = analysis)
 
 # how far below its all-time high, against its earlier falls
-falls <- drawdown_analysis(spx)
-drawdown_text(falls)
-plot_drawdowns(falls)
+falls <- drawdown_analysis(history = spx)
+drawdown_text(analysis = falls)
+plot_drawdowns(analysis = falls)
 
 # several indices over the last year, starting at 100
-history <- get_history(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
-plot_compare(normalize_prices(history))
+history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
+plot_compare(prices = normalize_prices(history = history))
 
 # the same, relative to the S&P 500: above 100, better than the S&P 500
-plot_compare(relative_prices(normalize_prices(history), "S&P 500"), base = "S&P 500")
+relative <- relative_prices(prices = normalize_prices(history = history), base = "S&P 500")
+plot_compare(prices = relative, base = "S&P 500")
 ```
 
 Indices are picked by their label, such as `"S&P 500"`, and `get_indices()` lists all of them with their Yahoo Finance symbols. The histories are kept on disk between R sessions (see [Data Source](#data-source)).

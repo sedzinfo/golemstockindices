@@ -43,6 +43,6 @@ summary <- data.frame(
   day_pct = c(0.4, -0.8, 5), week_pct = 1, month_pct = 2, month3_pct = 4, month6_pct = 8,
   month9_pct = 12, ytd_pct = c(14, 18, -10), year_pct = 15
 )
-golemstockindices:::performance_data(summary, get_indices(), "day")
+golemstockindices:::performance_data(summary = summary, indices = get_indices(), period = "day")
 }
 \keyword{internal}

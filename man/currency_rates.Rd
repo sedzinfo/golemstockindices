@@ -26,7 +26,7 @@ those far from the rates around them (see \code{\link[=bad_rates]{bad_rates()}})
 }
 \examples{
 \dontrun{
-golemstockindices:::currency_rates(c("EUR", "JPY"))
+golemstockindices:::currency_rates(currencies = c("EUR", "JPY"))
 }
 }
 \keyword{internal}

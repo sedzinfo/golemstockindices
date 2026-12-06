@@ -22,9 +22,10 @@
 #'   date while the fall goes on) and `ongoing`.
 #' @export
 #' @examples
-#' drawdown_episodes(c(100, 120, 90, 130, 65, 70), as.Date("2026-01-01") + 0:5)
+#' drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5)
 #' # only the falls of at least 40%
-#' drawdown_episodes(c(100, 120, 90, 130, 65, 70), as.Date("2026-01-01") + 0:5, min_depth = 40)
+#' drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5,
+#'                   min_depth = 40)
 drawdown_episodes <- function(close, date, min_depth = 0) {
   n <- length(close)
   date <- as.Date(date)
@@ -98,11 +99,11 @@ drawdown_episodes <- function(close, date, min_depth = 0) {
 #'   }
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' analysis <- drawdown_analysis(spx)
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' analysis <- drawdown_analysis(history = spx)
 #' analysis$now$drawdown_pct
 #' analysis$episodes
-#' drawdown_text(analysis)
+#' drawdown_text(analysis = analysis)
 drawdown_analysis <- function(history, min_depth = 20) {
   check_one_index(history)
   history <- history[is.finite(history$close) & history$close > 0, ]
@@ -180,8 +181,8 @@ falls_text <- function(count) if (count == 1) "1 fall" else paste(fmt(count, 0),
 #'   `points`, a character vector of sentences.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' drawdown_text(drawdown_analysis(spx))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' drawdown_text(analysis = drawdown_analysis(history = spx))
 drawdown_text <- function(analysis) {
   list(now = drawdown_now_text(analysis), history = drawdown_history_text(analysis))
 }
@@ -193,8 +194,8 @@ drawdown_text <- function(analysis) {
 #' @return A list with a `headline` and `points`.
 #' @keywords internal
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' golemstockindices:::drawdown_now_text(drawdown_analysis(spx))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' golemstockindices:::drawdown_now_text(analysis = drawdown_analysis(history = spx))
 drawdown_now_text <- function(analysis) {
   now <- analysis$now
   depth <- analysis$min_depth
@@ -246,8 +247,8 @@ drawdown_now_text <- function(analysis) {
 #' @return A list with a `headline` and `points`.
 #' @keywords internal
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' golemstockindices:::drawdown_history_text(drawdown_analysis(spx))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' golemstockindices:::drawdown_history_text(analysis = drawdown_analysis(history = spx))
 drawdown_history_text <- function(analysis) {
   episodes <- analysis$episodes
   depth <- analysis$min_depth
@@ -296,8 +297,8 @@ drawdown_history_text <- function(analysis) {
 #'   `fall_pct`.
 #' @keywords internal
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' head(golemstockindices:::drawdown_csv(drawdown_analysis(spx)))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' head(golemstockindices:::drawdown_csv(analysis = drawdown_analysis(history = spx)))
 drawdown_csv <- function(analysis) {
   episodes <- analysis$episodes
   names(episodes)[names(episodes) == "depth_pct"] <- "fall_pct"

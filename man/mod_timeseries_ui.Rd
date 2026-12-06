@@ -22,7 +22,8 @@ candlestick chart of those prices, with the trading volume underneath.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemstockindices:::mod_timeseries_ui("timeseries", get_indices()))
+shiny::fluidPage(golemstockindices:::mod_timeseries_ui(id = "timeseries",
+                                                       indices = get_indices()))
 }
 }
 \keyword{internal}

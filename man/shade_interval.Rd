@@ -22,6 +22,6 @@ to the largest distance from it, and no color near it, for
 \code{\link[DT:formatStyle]{DT::formatStyle()}}.
 }
 \examples{
-golemstockindices:::shade_interval(c(-3, 1, 2.5), 0)
+golemstockindices:::shade_interval(values = c(-3, 1, 2.5), middle = 0)
 }
 \keyword{internal}

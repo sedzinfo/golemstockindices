@@ -15,7 +15,7 @@
 #' @examples
 #' \dontrun{
 #' indices <- get_indices()
-#' shiny::shinyApp(ui = app_ui(indices), server = app_server(indices))
+#' shiny::shinyApp(ui = app_ui(indices = indices), server = app_server(indices = indices))
 #' }
 app_ui <- function(indices, analytics = FALSE, keep_alive = TRUE) {
   app_name <- "Stock Market Indices"

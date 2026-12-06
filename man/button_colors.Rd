@@ -18,6 +18,6 @@ plotly buttons default to a light background, which hides the
 light text of the dark mode.
 }
 \examples{
-golemstockindices:::button_colors("dark")
+golemstockindices:::button_colors(mode = "dark")
 }
 \keyword{internal}

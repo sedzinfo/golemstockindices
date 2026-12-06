@@ -11,7 +11,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemstockindices:::mod_performance_ui("performance"))
+#' shiny::fluidPage(golemstockindices:::mod_performance_ui(id = "performance"))
 #' }
 mod_performance_ui <- function(id) {
   ns <- NS(id)
@@ -66,8 +66,11 @@ mod_performance_ui <- function(id) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   overview <- mod_overview_server("overview", get_indices(), reactive(input$dark_mode))
-#'   mod_performance_server("performance", overview$summary, overview$history, get_indices(), reactive(input$dark_mode))
+#'   overview <- mod_overview_server(id = "overview", indices = get_indices(),
+#'                                   dark_mode = reactive(input$dark_mode))
+#'   mod_performance_server(id = "performance", summary = overview$summary,
+#'                          history = overview$history, indices = get_indices(),
+#'                          dark_mode = reactive(input$dark_mode))
 #' }
 #' }
 mod_performance_server <- function(id, summary, history, indices, dark_mode) {

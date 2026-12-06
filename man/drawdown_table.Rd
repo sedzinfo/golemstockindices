@@ -20,7 +20,7 @@ which has not got back to its high, is in bold.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-drawdown_table(drawdown_analysis(spx))
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+drawdown_table(analysis = drawdown_analysis(history = spx))
 \dontshow{\}) # examplesIf}
 }

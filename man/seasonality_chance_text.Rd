@@ -17,8 +17,9 @@ Whether the differences could be chance, in words
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-golemstockindices:::seasonality_chance_text(seasonality_analysis(spx, "month"))
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+analysis <- seasonality_analysis(history = spx, period = "month")
+golemstockindices:::seasonality_chance_text(analysis = analysis)
 \dontshow{\}) # examplesIf}
 }
 \keyword{internal}

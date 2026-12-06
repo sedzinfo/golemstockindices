@@ -21,6 +21,6 @@ on every axis of a chart with several panels.
 }
 \examples{
 p <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
-golemstockindices:::plot_theme(p, "dark")
+golemstockindices:::plot_theme(p = p, mode = "dark")
 }
 \keyword{internal}

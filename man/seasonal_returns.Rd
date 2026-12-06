@@ -49,6 +49,6 @@ November to April, of "Sell in May and go away".
 days <- as.Date("2024-01-01") + 0:120
 days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
 history <- data.frame(timestamp = days, close = 100 * 1.001^seq_along(days))
-seasonal_returns(history, "month")
-head(seasonal_returns(history, "day"))
+seasonal_returns(history = history, period = "month")
+head(seasonal_returns(history = history, period = "day"))
 }

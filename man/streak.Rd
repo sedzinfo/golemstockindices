@@ -19,7 +19,7 @@ How many closes in a row, up to the last one, rose or fell
 from the close before. A close equal to the one before ends a run.
 }
 \examples{
-golemstockindices:::streak(c(100, 99, 101, 102, 103))
-golemstockindices:::streak(c(100, 101, 99, 98))
+golemstockindices:::streak(close = c(100, 99, 101, 102, 103))
+golemstockindices:::streak(close = c(100, 101, 99, 98))
 }
 \keyword{internal}

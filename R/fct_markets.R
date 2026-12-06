@@ -75,7 +75,7 @@ exchanges <- list(
 #' @examples
 #' market_status()
 #' # a Monday at 15:00 UTC: New York, London and the euro area are open
-#' market_status(as.POSIXct("2026-11-09 15:00", tz = "UTC"))
+#' market_status(now = as.POSIXct("2026-11-09 15:00", tz = "UTC"))
 market_status <- function(now = Sys.time()) {
   minutes <- function(hhmm) {
     parts <- as.integer(strsplit(hhmm, ":")[[1]])
@@ -131,7 +131,7 @@ market_status <- function(now = Sys.time()) {
 #' @return A `div` of Shiny UI elements.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::market_strip(market_status())
+#' golemstockindices:::market_strip(status = market_status())
 market_strip <- function(status, table_id = NULL) {
   div(
     class = "market-strip",
@@ -159,7 +159,7 @@ market_strip <- function(status, table_id = NULL) {
 #' @return A `table` of Shiny UI elements.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::market_table(market_status())
+#' golemstockindices:::market_table(status = market_status())
 market_table <- function(status) {
   states <- c(open = "Open", lunch = "Lunch break", closed = "Closed")
   tags$table(
@@ -197,7 +197,8 @@ market_table <- function(status) {
 #' @return The SVG as a character string.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::sparkline_svg(Sys.Date() - 300:0, cumsum(rnorm(301)) + 100, "Alpha")
+#' golemstockindices:::sparkline_svg(date = Sys.Date() - 300:0, close = cumsum(rnorm(301)) + 100,
+#'                                   label = "Alpha")
 sparkline_svg <- function(date, close, label, width = 110, height = 26) {
   keep <- date >= max(date) - 365
   y <- close[keep]

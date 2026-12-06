@@ -24,8 +24,8 @@ group.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-plot_seasonality(seasonality_analysis(spx, "month"))
-plot_seasonality(seasonality_analysis(spx, "day"), mode = "dark")
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+plot_seasonality(analysis = seasonality_analysis(history = spx, period = "month"))
+plot_seasonality(analysis = seasonality_analysis(history = spx, period = "day"), mode = "dark")
 \dontshow{\}) # examplesIf}
 }

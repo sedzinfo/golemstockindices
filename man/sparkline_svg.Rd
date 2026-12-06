@@ -24,6 +24,7 @@ days, thinned to at most 100 points, green when the year ended higher
 than it started and red when lower.
 }
 \examples{
-golemstockindices:::sparkline_svg(Sys.Date() - 300:0, cumsum(rnorm(301)) + 100, "Alpha")
+golemstockindices:::sparkline_svg(date = Sys.Date() - 300:0, close = cumsum(rnorm(301)) + 100,
+                                  label = "Alpha")
 }
 \keyword{internal}

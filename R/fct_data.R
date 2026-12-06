@@ -198,7 +198,7 @@ get_indices <- function() {
 #'   '"high":[4754.3,4729.3],"low":[4722.7,4699.7],"close":[4742.8,4704.8],',
 #'   '"volume":[3743050000,3950760000]}]}}],"error":null}}'
 #' )
-#' golemstockindices:::parse_chart(json, golemstockindices::get_indices()[1, ])
+#' golemstockindices:::parse_chart(json = json, index = golemstockindices::get_indices()[1, ])
 parse_chart <- function(json, index, now = Sys.time()) {
   chart <- jsonlite::fromJSON(json)$chart
   if (!is.null(chart$error)) {
@@ -267,7 +267,7 @@ parallel_downloads <- 8
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' golemstockindices:::fetch_all(c("https://example.com", "https://example.org"))
+#' golemstockindices:::fetch_all(urls = c("https://example.com", "https://example.org"))
 #' }
 fetch_all <- function(urls) {
   answers <- vector("list", length(urls))
@@ -302,7 +302,8 @@ fetch_all <- function(urls) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' golemstockindices:::download_histories(get_indices()[1:3, ], rep(Sys.Date() - 30, 3))
+#' golemstockindices:::download_histories(indices = get_indices()[1:3, ],
+#'                                        starts = rep(Sys.Date() - 30, 3))
 #' }
 download_histories <- function(indices, starts) {
   if (nrow(indices) == 0) {
@@ -345,7 +346,7 @@ download_histories <- function(indices, starts) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' golemstockindices:::download_history(get_indices()[1, ], Sys.Date() - 30)
+#' golemstockindices:::download_history(index = get_indices()[1, ], start_date = Sys.Date() - 30)
 #' }
 download_history <- function(index, start_date) {
   download_histories(index, start_date)[[1]]
@@ -367,7 +368,7 @@ download_history <- function(index, start_date) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' golemstockindices:::index_histories(get_indices()[1:3, ])
+#' golemstockindices:::index_histories(indices = get_indices()[1:3, ])
 #' }
 index_histories <- function(indices) {
   if (nrow(indices) == 0) {
@@ -427,11 +428,11 @@ index_histories <- function(indices) {
 #'   nothing could be downloaded.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("2020-01-01"))
-#' plot_timeseries(spx)
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("2020-01-01"))
+#' plot_timeseries(history = spx)
 #'
-#' history <- get_history(c("S&P 500", "DAX", "Nikkei 225"))
-#' plot_compare(normalize_prices(history))
+#' history <- get_history(labels = c("S&P 500", "DAX", "Nikkei 225"))
+#' plot_compare(prices = normalize_prices(history = history))
 get_history <- function(labels, start_date = Sys.Date() - 365, indices = get_indices()) {
   unknown <- setdiff(labels, indices$label)
   if (length(unknown) > 0) {

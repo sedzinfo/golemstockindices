@@ -23,7 +23,7 @@ t - width + 1 to t, and the first \code{width - 1} days are \code{NA}. Computed 
 cumulative sums, so a long history takes no time.
 }
 \examples{
-golemstockindices:::rolling_sum(1:5, 2)
-golemstockindices:::rolling_sd(c(1, 3, 2, 5, 4), 3)
+golemstockindices:::rolling_sum(x = 1:5, width = 2)
+golemstockindices:::rolling_sd(x = c(1, 3, 2, 5, 4), width = 3)
 }
 \keyword{internal}

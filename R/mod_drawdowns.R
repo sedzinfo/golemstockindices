@@ -12,7 +12,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemstockindices:::mod_drawdowns_ui("drawdowns"))
+#' shiny::fluidPage(golemstockindices:::mod_drawdowns_ui(id = "drawdowns"))
 #' }
 mod_drawdowns_ui <- function(id) {
   ns <- NS(id)
@@ -64,8 +64,8 @@ mod_drawdowns_ui <- function(id) {
 #' # inside app_server():
 #' function(input, output, session) {
 #'   dark_mode <- reactive(input$dark_mode)
-#'   history <- mod_timeseries_server("timeseries", indices, dark_mode)
-#'   mod_drawdowns_server("drawdowns", history, dark_mode)
+#'   history <- mod_timeseries_server(id = "timeseries", indices = indices, dark_mode = dark_mode)
+#'   mod_drawdowns_server(id = "drawdowns", history = history, dark_mode = dark_mode)
 #' }
 #' }
 mod_drawdowns_server <- function(id, history, dark_mode) {

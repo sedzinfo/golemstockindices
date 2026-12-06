@@ -32,10 +32,10 @@ trades, so weekends and holidays have no prices.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history("S&P 500", as.Date("2020-01-01"))
-plot_timeseries(spx)
+spx <- get_history(labels = "S&P 500", start_date = as.Date("2020-01-01"))
+plot_timeseries(history = spx)
 
-history <- get_history(c("S&P 500", "DAX", "Nikkei 225"))
-plot_compare(normalize_prices(history))
+history <- get_history(labels = c("S&P 500", "DAX", "Nikkei 225"))
+plot_compare(prices = normalize_prices(history = history))
 \dontshow{\}) # examplesIf}
 }

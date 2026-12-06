@@ -18,8 +18,8 @@ The table behind the CSV button of the Drawdowns tab.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-head(golemstockindices:::drawdown_csv(drawdown_analysis(spx)))
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+head(golemstockindices:::drawdown_csv(analysis = drawdown_analysis(history = spx)))
 \dontshow{\}) # examplesIf}
 }
 \keyword{internal}

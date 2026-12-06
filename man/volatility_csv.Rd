@@ -22,8 +22,9 @@ of its forecast, for the CSV button of the Volatility tab.
 }
 \examples{
 \dontrun{
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-utils::tail(golemstockindices:::volatility_csv(volatility_analysis(spx)), 10)
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+analysis <- volatility_analysis(history = spx)
+utils::tail(golemstockindices:::volatility_csv(analysis = analysis), 10)
 }
 }
 \keyword{internal}

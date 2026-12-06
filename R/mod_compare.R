@@ -16,7 +16,7 @@
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemstockindices:::mod_compare_ui("compare", get_indices()))
+#' shiny::fluidPage(golemstockindices:::mod_compare_ui(id = "compare", indices = get_indices()))
 #' }
 mod_compare_ui <- function(id, indices, selected = c("S&P 500", "Euro Stoxx 50", "Nikkei 225")) {
   ns <- NS(id)
@@ -72,7 +72,7 @@ mod_compare_ui <- function(id, indices, selected = c("S&P 500", "Euro Stoxx 50",
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   mod_compare_server("compare", indices, reactive(input$dark_mode))
+#'   mod_compare_server(id = "compare", indices = indices, dark_mode = reactive(input$dark_mode))
 #' }
 #' }
 mod_compare_server <- function(id, indices, dark_mode) {

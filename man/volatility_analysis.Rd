@@ -104,13 +104,14 @@ year's daily returns are given without the model too.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-analysis <- volatility_analysis(spx)
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+analysis <- volatility_analysis(history = spx)
 analysis$month$level
 analysis$recent$days
 analysis$forecast$days
-volatility_text(analysis)
+volatility_text(analysis = analysis)
 # the volatility of the last week, and the move of the last day
-volatility_text(volatility_analysis(spx, month_days = 5, recent_days = 1))$month$headline
+week <- volatility_analysis(history = spx, month_days = 5, recent_days = 1)
+volatility_text(analysis = week)$month$headline
 \dontshow{\}) # examplesIf}
 }

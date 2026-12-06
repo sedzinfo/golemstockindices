@@ -11,7 +11,7 @@
 #' @return CSS `rgba()` colors, one per `strength`.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::change_color(c(0, 0.5, 1), gain = TRUE)
+#' golemstockindices:::change_color(strength = c(0, 0.5, 1), gain = TRUE)
 change_color <- function(strength, gain) {
   rgb <- if (gain) "25,135,84" else "220,53,69"
   sprintf("rgba(%s,%.3f)", rgb, 0.75 * strength)
@@ -30,7 +30,7 @@ change_color <- function(strength, gain) {
 #' @return The JavaScript of [DT::styleInterval()].
 #' @keywords internal
 #' @examples
-#' golemstockindices:::shade_interval(c(-3, 1, 2.5), 0)
+#' golemstockindices:::shade_interval(values = c(-3, 1, 2.5), middle = 0)
 shade_interval <- function(values, middle) {
   limit <- max(abs(values - middle), 1e-9, na.rm = TRUE)
   steps <- c(1, 0.8, 0.6, 0.4, 0.2)
@@ -54,7 +54,7 @@ shade_interval <- function(values, middle) {
 #' @keywords internal
 #' @examples
 #' p <- plotly::plot_ly(x = 1:3, y = 1:3, type = "scatter", mode = "lines", hovertemplate = "%{y}")
-#' golemstockindices:::compact_traces(p)$x$data[[1]]$hovertemplate
+#' golemstockindices:::compact_traces(p = p)$x$data[[1]]$hovertemplate
 compact_traces <- function(p) {
   built <- plotly::plotly_build(p)
   built$x$data <- lapply(built$x$data, function(trace) {
@@ -89,7 +89,7 @@ colorscale_change <- list(
 #' @return A CSS color, the body text color of Bootstrap in that mode.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::text_color("dark")
+#' golemstockindices:::text_color(mode = "dark")
 text_color <- function(mode) {
   if (identical(mode, "dark")) "#dee2e6" else "#212529"
 }
@@ -106,7 +106,7 @@ text_color <- function(mode) {
 #' @keywords internal
 #' @examples
 #' p <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
-#' golemstockindices:::plot_theme(p, "dark")
+#' golemstockindices:::plot_theme(p = p, mode = "dark")
 plot_theme <- function(p, mode) {
   grid <- list(gridcolor = if (identical(mode, "dark")) "rgba(255,255,255,0.1)" else "rgba(0,0,0,0.1)")
   # a chart made with subplot() has an axis per panel: yaxis2, yaxis3, ...
@@ -131,7 +131,7 @@ plot_theme <- function(p, mode) {
 #'   used by a plotly `rangeselector`.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::button_colors("dark")
+#' golemstockindices:::button_colors(mode = "dark")
 button_colors <- function(mode) {
   if (identical(mode, "dark")) {
     list(bgcolor = "#343a40", activecolor = "#6c757d")
@@ -150,7 +150,7 @@ button_colors <- function(mode) {
 #' @keywords internal
 #' @examples
 #' history <- data.frame(label = c("Alpha (A)", "Beta (B)"))
-#' try(golemstockindices:::check_one_index(history))
+#' try(golemstockindices:::check_one_index(history = history))
 check_one_index <- function(history) {
   indices <- unique(history$label)
   if (length(indices) > 1) {
@@ -170,7 +170,7 @@ check_one_index <- function(history) {
 #' @return The number of minutes from `time` until now.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::minutes_since(Sys.time() - 90)
+#' golemstockindices:::minutes_since(time = Sys.time() - 90)
 minutes_since <- function(time) {
   as.numeric(difftime(Sys.time(), time, units = "mins"))
 }
@@ -185,7 +185,7 @@ minutes_since <- function(time) {
 #' @return A `bslib::card()`.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::summary_card(list(
+#' golemstockindices:::summary_card(part = list(
 #'   headline = "Last 2 days: +1.0% together, a normal rise",
 #'   points = c("Day by day: 4 Nov +0.4%, 5 Nov +0.6%.", "...")
 #' ))

@@ -21,7 +21,7 @@ slowest few instead of the sum of all of them.
 }
 \examples{
 \dontrun{
-golemstockindices:::fetch_all(c("https://example.com", "https://example.org"))
+golemstockindices:::fetch_all(urls = c("https://example.com", "https://example.org"))
 }
 }
 \keyword{internal}

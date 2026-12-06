@@ -17,6 +17,6 @@ A named list of index labels, one element per region, for the
 The index pickers' choices, grouped by region
 }
 \examples{
-golemstockindices:::index_choices(get_indices())
+golemstockindices:::index_choices(indices = get_indices())
 }
 \keyword{internal}

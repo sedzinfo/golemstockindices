@@ -26,5 +26,5 @@ shows as open.
 \examples{
 market_status()
 # a Monday at 15:00 UTC: New York, London and the euro area are open
-market_status(as.POSIXct("2026-11-09 15:00", tz = "UTC"))
+market_status(now = as.POSIXct("2026-11-09 15:00", tz = "UTC"))
 }

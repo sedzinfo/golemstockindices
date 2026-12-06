@@ -37,7 +37,7 @@ later than the prices would.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  mod_compare_server("compare", indices, reactive(input$dark_mode))
+  mod_compare_server(id = "compare", indices = indices, dark_mode = reactive(input$dark_mode))
 }
 }
 }

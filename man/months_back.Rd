@@ -21,7 +21,7 @@ before 31 March is 28 February (29 in a leap year), where \code{\link[=seq]{seq(
 overflow to 3 March, and a year before 29 February is 28 February.
 }
 \examples{
-golemstockindices:::months_back(as.Date(c("2025-03-31", "2025-05-15")), 1)
-golemstockindices:::months_back(as.Date("2024-02-29"), 12)
+golemstockindices:::months_back(date = as.Date(c("2025-03-31", "2025-05-15")), n = 1)
+golemstockindices:::months_back(date = as.Date("2024-02-29"), n = 12)
 }
 \keyword{internal}

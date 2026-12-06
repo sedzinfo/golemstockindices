@@ -32,8 +32,8 @@ a row per group.
 # inside app_server():
 function(input, output, session) {
   dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server("timeseries", indices, dark_mode)
-  mod_seasonality_server("seasonality", history, dark_mode)
+  history <- mod_timeseries_server(id = "timeseries", indices = indices, dark_mode = dark_mode)
+  mod_seasonality_server(id = "seasonality", history = history, dark_mode = dark_mode)
 }
 }
 }

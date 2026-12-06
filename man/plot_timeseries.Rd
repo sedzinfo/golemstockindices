@@ -54,11 +54,11 @@ history.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-plot_timeseries(spx)
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+plot_timeseries(history = spx)
 # shorter averages, and no drawdown chart
-plot_timeseries(spx, averages = c(20, 100), show_drawdown = FALSE)
+plot_timeseries(history = spx, averages = c(20, 100), show_drawdown = FALSE)
 # with the Bollinger bands and the RSI
-plot_timeseries(spx, bollinger = TRUE, show_rsi = TRUE)
+plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
 \dontshow{\}) # examplesIf}
 }

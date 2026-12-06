@@ -18,6 +18,6 @@ history of several indices gives a clear error instead of a wrong result.
 }
 \examples{
 history <- data.frame(label = c("Alpha (A)", "Beta (B)"))
-try(golemstockindices:::check_one_index(history))
+try(golemstockindices:::check_one_index(history = history))
 }
 \keyword{internal}

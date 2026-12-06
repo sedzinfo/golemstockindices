@@ -16,6 +16,6 @@ A CSS color, the body text color of Bootstrap in that mode.
 Text color of the light or dark mode
 }
 \examples{
-golemstockindices:::text_color("dark")
+golemstockindices:::text_color(mode = "dark")
 }
 \keyword{internal}

@@ -7,7 +7,7 @@
 #'   `choices` of [shiny::selectInput()].
 #' @keywords internal
 #' @examples
-#' golemstockindices:::index_choices(get_indices())
+#' golemstockindices:::index_choices(indices = get_indices())
 index_choices <- function(indices) {
   split(indices$label, factor(indices$region, levels = unique(indices$region)))
 }
@@ -25,7 +25,8 @@ index_choices <- function(indices) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemstockindices:::mod_timeseries_ui("timeseries", get_indices()))
+#' shiny::fluidPage(golemstockindices:::mod_timeseries_ui(id = "timeseries",
+#'                                                        indices = get_indices()))
 #' }
 mod_timeseries_ui <- function(id, indices) {
   ns <- NS(id)
@@ -65,7 +66,8 @@ mod_timeseries_ui <- function(id, indices) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   history <- mod_timeseries_server("timeseries", indices, reactive(input$dark_mode))
+#'   history <- mod_timeseries_server(id = "timeseries", indices = indices,
+#'                                    dark_mode = reactive(input$dark_mode))
 #' }
 #' }
 mod_timeseries_server <- function(id, indices, dark_mode) {

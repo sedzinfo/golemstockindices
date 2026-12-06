@@ -48,10 +48,10 @@ rest, for which the test is the same as a Wilcoxon rank-sum test.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history("S&P 500", as.Date("1950-01-01"))
-analysis <- seasonality_analysis(spx, "month")
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+analysis <- seasonality_analysis(history = spx, period = "month")
 analysis$groups
 analysis$p_value
-seasonality_text(analysis)
+seasonality_text(analysis = analysis)
 \dontshow{\}) # examplesIf}
 }

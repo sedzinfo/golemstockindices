@@ -20,7 +20,7 @@ when there are any, and the chart of the performance of the indices from
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemstockindices:::mod_performance_ui("performance"))
+shiny::fluidPage(golemstockindices:::mod_performance_ui(id = "performance"))
 }
 }
 \keyword{internal}

@@ -28,6 +28,6 @@ sides, are kept.
 \examples{
 rate <- c(rep(1.02, 15), rep(0.86, 15))
 rate[22] <- 0.086
-which(golemstockindices:::bad_rates(rate))
+which(golemstockindices:::bad_rates(rate = rate))
 }
 \keyword{internal}

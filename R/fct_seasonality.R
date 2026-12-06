@@ -57,7 +57,7 @@ cycle_years <- c("Election year", "Post-election", "Midterm", "Pre-election")
 #' @return A list with the `start` and the `end` of the period of each date.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::period_bounds(as.Date(c("2024-02-14", "2024-12-31")), "week")
+#' golemstockindices:::period_bounds(date = as.Date(c("2024-02-14", "2024-12-31")), period = "week")
 period_bounds <- function(date, period) {
   date <- as.Date(date)
   year <- as.POSIXlt(date)$year + 1900
@@ -93,7 +93,7 @@ period_bounds <- function(date, period) {
 #' @return Integers from 1 to 53.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::iso_week(as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+#' golemstockindices:::iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
 iso_week <- function(date) {
   date <- as.Date(date)
   thursday <- date - (as.POSIXlt(date)$wday + 6) %% 7 + 3
@@ -140,7 +140,7 @@ weekday_count <- function(date) {
 #' @examples
 #' days <- as.Date("2024-03-25") + 0:14
 #' days <- days[as.POSIXlt(days)$wday %in% 1:5 & days != as.Date("2024-03-29")]
-#' data.frame(days, group = golemstockindices:::effect_days(days, "holiday"))
+#' data.frame(days, group = golemstockindices:::effect_days(date = days, period = "holiday"))
 effect_days <- function(date, period = c("turn", "holiday", "santa")) {
   period <- match.arg(period)
   date <- as.Date(date)
@@ -203,8 +203,8 @@ effect_days <- function(date, period = c("turn", "holiday", "santa")) {
 #' days <- as.Date("2024-01-01") + 0:120
 #' days <- days[as.POSIXlt(days)$wday %in% 1:5]
 #' history <- data.frame(timestamp = days, close = 100 * 1.001^seq_along(days))
-#' seasonal_returns(history, "month")
-#' head(seasonal_returns(history, "day"))
+#' seasonal_returns(history = history, period = "month")
+#' head(seasonal_returns(history = history, period = "day"))
 seasonal_returns <- function(history, period = c("day", "week", "month", "year", "turn", "holiday", "santa", "half")) {
   period <- match.arg(period)
   check_one_index(history)
@@ -300,11 +300,11 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
 #'   }
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' analysis <- seasonality_analysis(spx, "month")
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' analysis <- seasonality_analysis(history = spx, period = "month")
 #' analysis$groups
 #' analysis$p_value
-#' seasonality_text(analysis)
+#' seasonality_text(analysis = analysis)
 seasonality_analysis <- function(history, period = c("day", "week", "month", "year", "turn", "holiday", "santa", "half")) {
   period <- match.arg(period)
   returns <- seasonal_returns(history, period)
@@ -375,8 +375,8 @@ group_line <- function(row, period) {
 #'   `points`, a character vector of sentences.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' seasonality_text(seasonality_analysis(spx, "day"))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' seasonality_text(analysis = seasonality_analysis(history = spx, period = "day"))
 seasonality_text <- function(analysis) {
   list(groups = seasonality_groups_text(analysis), chance = seasonality_chance_text(analysis))
 }
@@ -393,8 +393,9 @@ seasonality_text <- function(analysis) {
 #' @return A list with a `headline` and `points`.
 #' @keywords internal
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' golemstockindices:::seasonality_groups_text(seasonality_analysis(spx, "month"))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' analysis <- seasonality_analysis(history = spx, period = "month")
+#' golemstockindices:::seasonality_groups_text(analysis = analysis)
 seasonality_groups_text <- function(analysis) {
   words <- seasonality_periods[[analysis$period]]
   digits <- return_digits(analysis$period)
@@ -459,8 +460,9 @@ seasonality_groups_text <- function(analysis) {
 #' @return A list with a `headline` and `points`.
 #' @keywords internal
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' golemstockindices:::seasonality_chance_text(seasonality_analysis(spx, "month"))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' analysis <- seasonality_analysis(history = spx, period = "month")
+#' golemstockindices:::seasonality_chance_text(analysis = analysis)
 seasonality_chance_text <- function(analysis) {
   words <- seasonality_periods[[analysis$period]]
   groups <- analysis$groups
@@ -509,8 +511,9 @@ seasonality_chance_text <- function(analysis) {
 #'   group column named after the period, such as `month`.
 #' @keywords internal
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' golemstockindices:::seasonality_csv(seasonality_analysis(spx, "month"))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' analysis <- seasonality_analysis(history = spx, period = "month")
+#' golemstockindices:::seasonality_csv(analysis = analysis)
 seasonality_csv <- function(analysis) {
   groups <- analysis$groups
   names(groups)[1] <- gsub(" ", "_", tolower(seasonality_periods[[analysis$period]]$group))

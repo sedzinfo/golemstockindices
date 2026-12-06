@@ -20,7 +20,7 @@ nothing could be downloaded.
 }
 \examples{
 \dontrun{
-golemstockindices:::download_history(get_indices()[1, ], Sys.Date() - 30)
+golemstockindices:::download_history(index = get_indices()[1, ], start_date = Sys.Date() - 30)
 }
 }
 \keyword{internal}

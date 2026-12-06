@@ -54,12 +54,12 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 #' @return A plotly object.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' plot_timeseries(spx)
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' plot_timeseries(history = spx)
 #' # shorter averages, and no drawdown chart
-#' plot_timeseries(spx, averages = c(20, 100), show_drawdown = FALSE)
+#' plot_timeseries(history = spx, averages = c(20, 100), show_drawdown = FALSE)
 #' # with the Bollinger bands and the RSI
-#' plot_timeseries(spx, bollinger = TRUE, show_rsi = TRUE)
+#' plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
 plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show_drawdown = TRUE,
                             bollinger = FALSE, show_rsi = FALSE) {
   check_one_index(history)
@@ -223,12 +223,14 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 #' @return A plotly object.
 #' @export
 #' @examplesIf interactive()
-#' history <- get_history(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
-#' plot_compare(normalize_prices(history))
+#' history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
+#' plot_compare(prices = normalize_prices(history = history))
 #' # in US dollars
-#' plot_compare(normalize_prices(convert_prices(history, "USD")), currency = "USD")
+#' plot_compare(prices = normalize_prices(history = convert_prices(history = history, to = "USD")),
+#'              currency = "USD")
 #' # against the S&P 500
-#' plot_compare(relative_prices(normalize_prices(history), "S&P 500"), base = "S&P 500")
+#' relative <- relative_prices(prices = normalize_prices(history = history), base = "S&P 500")
+#' plot_compare(prices = relative, base = "S&P 500")
 plot_compare <- function(prices, mode = "light", indices = get_indices(), currency = "local", base = NULL) {
   total <- indices$type[match(prices$label, indices$label)] %in% "total return"
   prices$name <- prices$label
@@ -347,8 +349,8 @@ plot_scales <- function(mode = "light") {
 #' @return A plotly object.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' plot_returns_calendar(monthly_returns(spx), "S&P 500")
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' plot_returns_calendar(calendar = monthly_returns(history = spx), label = "S&P 500")
 plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
   limit <- unname(stats::quantile(abs(calendar), .95, na.rm = TRUE))
   plotly::plot_ly(
@@ -390,8 +392,8 @@ plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
 #' @return A plotly object.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' plot_volatility(volatility_analysis(spx))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' plot_volatility(analysis = volatility_analysis(history = spx))
 plot_volatility <- function(analysis, mode = "light", days = 63, context_days = 21) {
   series <- analysis$series
   month <- analysis$settings$month_days
@@ -468,10 +470,11 @@ plot_volatility <- function(analysis, mode = "light", days = 63, context_days = 
 #' @return A plotly object.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' plot_forecast(volatility_analysis(spx))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' plot_forecast(analysis = volatility_analysis(history = spx))
 #' # the next 14 days after the last 60 closes
-#' plot_forecast(volatility_analysis(spx, forecast_days = 14), context_days = 60)
+#' plot_forecast(analysis = volatility_analysis(history = spx, forecast_days = 14),
+#'               context_days = 60)
 plot_forecast <- function(analysis, mode = "light", context_days = 30) {
   if (is.null(analysis$forecast)) {
     stop("The analysis has no forecast, as the GARCH model could not be fitted: see volatility_analysis().", call. = FALSE)
@@ -530,8 +533,8 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
 #' @return A plotly object.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' plot_drawdowns(drawdown_analysis(spx))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' plot_drawdowns(analysis = drawdown_analysis(history = spx))
 plot_drawdowns <- function(analysis, mode = "light") {
   series <- analysis$series
   episodes <- analysis$episodes
@@ -628,8 +631,8 @@ plot_drawdowns <- function(analysis, mode = "light") {
 #' @return A DT datatable.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' drawdown_table(drawdown_analysis(spx))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' drawdown_table(analysis = drawdown_analysis(history = spx))
 drawdown_table <- function(analysis) {
   episodes <- analysis$episodes
   table <- data.frame(
@@ -690,9 +693,9 @@ drawdown_table <- function(analysis) {
 #' @return A plotly object.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' plot_seasonality(seasonality_analysis(spx, "month"))
-#' plot_seasonality(seasonality_analysis(spx, "day"), mode = "dark")
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' plot_seasonality(analysis = seasonality_analysis(history = spx, period = "month"))
+#' plot_seasonality(analysis = seasonality_analysis(history = spx, period = "day"), mode = "dark")
 plot_seasonality <- function(analysis, mode = "light") {
   groups <- analysis$groups
   words <- seasonality_periods[[analysis$period]]
@@ -766,8 +769,8 @@ plot_seasonality <- function(analysis, mode = "light") {
 #' @return A DT datatable.
 #' @export
 #' @examplesIf interactive()
-#' spx <- get_history("S&P 500", as.Date("1950-01-01"))
-#' seasonality_table(seasonality_analysis(spx, "month"))
+#' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
+#' seasonality_table(analysis = seasonality_analysis(history = spx, period = "month"))
 seasonality_table <- function(analysis) {
   groups <- analysis$groups
   digits <- return_digits(analysis$period)
@@ -814,8 +817,8 @@ seasonality_table <- function(analysis) {
 #' @export
 #' @examplesIf interactive()
 #' indices <- get_indices()
-#' history <- get_history(indices$label[1:3], as.Date("1900-01-01"))
-#' overview_table(index_summary(history), indices, history)
+#' history <- get_history(labels = indices$label[1:3], start_date = as.Date("1900-01-01"))
+#' overview_table(summary = index_summary(history = history), indices = indices, history = history)
 overview_table <- function(summary, indices = get_indices(), history = NULL) {
   info <- indices[match(summary$label, indices$label), ]
   table <- data.frame(
@@ -890,10 +893,12 @@ overview_table <- function(summary, indices = get_indices(), history = NULL) {
 #' @export
 #' @examplesIf interactive()
 #' indices <- get_indices()
-#' history <- get_history(indices$label, as.Date("2020-01-01"))
-#' plot_performance(index_summary(history), indices, "ytd")
+#' history <- get_history(labels = indices$label, start_date = as.Date("2020-01-01"))
+#' plot_performance(summary = index_summary(history = history), indices = indices, period = "ytd")
 #' # in US dollars
-#' plot_performance(index_summary(convert_prices(history, "USD")), indices, "ytd", currency = "USD")
+#' dollars <- convert_prices(history = history, to = "USD")
+#' plot_performance(summary = index_summary(history = dollars), indices = indices,
+#'                  period = "ytd", currency = "USD")
 plot_performance <- function(summary, indices = get_indices(), period = performance_periods, mode = "light", currency = "local") {
   period <- match.arg(period)
   titles <- c(day = "Change on the day", week = "Change over the last week", month = "Change over the last month",

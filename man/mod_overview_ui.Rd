@@ -21,7 +21,7 @@ chart of their performance is in the Performance tab.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemstockindices:::mod_overview_ui("overview"))
+shiny::fluidPage(golemstockindices:::mod_overview_ui(id = "overview"))
 }
 }
 \keyword{internal}

@@ -18,7 +18,7 @@ heatmap of the monthly returns of the index selected in the Timeseries tab.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemstockindices:::mod_returns_calendar_ui("returns_calendar"))
+shiny::fluidPage(golemstockindices:::mod_returns_calendar_ui(id = "returns_calendar"))
 }
 }
 \keyword{internal}

@@ -42,9 +42,11 @@ the dividends that the others leave out, are marked (TR), for total return.
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 indices <- get_indices()
-history <- get_history(indices$label, as.Date("2020-01-01"))
-plot_performance(index_summary(history), indices, "ytd")
+history <- get_history(labels = indices$label, start_date = as.Date("2020-01-01"))
+plot_performance(summary = index_summary(history = history), indices = indices, period = "ytd")
 # in US dollars
-plot_performance(index_summary(convert_prices(history, "USD")), indices, "ytd", currency = "USD")
+dollars <- convert_prices(history = history, to = "USD")
+plot_performance(summary = index_summary(history = dollars), indices = indices,
+                 period = "ytd", currency = "USD")
 \dontshow{\}) # examplesIf}
 }

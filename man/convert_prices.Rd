@@ -50,11 +50,11 @@ rates <- data.frame(
   timestamp = as.Date(c("2024-01-04", "2024-01-05", "2024-01-04", "2024-01-05")),
   per_usd = c(144.6, 144.6, 0.913, 0.915)
 )
-convert_prices(history, "USD", rates = rates)
-convert_prices(history, "EUR", rates = rates)
+convert_prices(history = history, to = "USD", rates = rates)
+convert_prices(history = history, to = "EUR", rates = rates)
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 # the S&P 500 and the DAX in euros, each starting at 100
-euros <- convert_prices(get_history(c("S&P 500", "DAX")), "EUR")
-plot_compare(normalize_prices(euros), currency = "EUR")
+euros <- convert_prices(history = get_history(labels = c("S&P 500", "DAX")), to = "EUR")
+plot_compare(prices = normalize_prices(history = euros), currency = "EUR")
 \dontshow{\}) # examplesIf}
 }

@@ -31,7 +31,7 @@ chart of the indices' closes normalized to 100.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemstockindices:::mod_compare_ui("compare", get_indices()))
+shiny::fluidPage(golemstockindices:::mod_compare_ui(id = "compare", indices = get_indices()))
 }
 }
 \keyword{internal}

@@ -37,6 +37,6 @@ json <- paste0(
   '"high":[4754.3,4729.3],"low":[4722.7,4699.7],"close":[4742.8,4704.8],',
   '"volume":[3743050000,3950760000]}]}}],"error":null}}'
 )
-golemstockindices:::parse_chart(json, golemstockindices::get_indices()[1, ])
+golemstockindices:::parse_chart(json = json, index = golemstockindices::get_indices()[1, ])
 }
 \keyword{internal}

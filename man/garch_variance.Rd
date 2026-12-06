@@ -22,7 +22,7 @@ started at \code{start}. Each day's variance depends only on the days before it,
 so it is the variance the model expects for that day.
 }
 \examples{
-golemstockindices:::garch_variance(c(1, -2, 0.5, 3),
+golemstockindices:::garch_variance(e = c(1, -2, 0.5, 3),
   omega = 0.1, alpha = 0.1, beta = 0.8, start = 2)
 }
 \keyword{internal}

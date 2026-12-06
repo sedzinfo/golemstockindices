@@ -17,6 +17,6 @@ Lower case, with every run of characters other than letters and
 digits replaced by a hyphen, so that "S&P 500" becomes "s-p-500".
 }
 \examples{
-golemstockindices:::file_stem("S&P 500")
+golemstockindices:::file_stem(label = "S&P 500")
 }
 \keyword{internal}

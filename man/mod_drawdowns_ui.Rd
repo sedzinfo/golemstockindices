@@ -21,7 +21,7 @@ of the falls.
 }
 \examples{
 \dontrun{
-shiny::fluidPage(golemstockindices:::mod_drawdowns_ui("drawdowns"))
+shiny::fluidPage(golemstockindices:::mod_drawdowns_ui(id = "drawdowns"))
 }
 }
 \keyword{internal}

@@ -16,6 +16,6 @@ The number of minutes from \code{time} until now.
 Minutes since a time
 }
 \examples{
-golemstockindices:::minutes_since(Sys.time() - 90)
+golemstockindices:::minutes_since(time = Sys.time() - 90)
 }
 \keyword{internal}

@@ -22,6 +22,6 @@ Hovering over a label gives its local time, when that changes and its
 indices; the table of \code{\link[=market_table]{market_table()}} has them all.
 }
 \examples{
-golemstockindices:::market_strip(market_status())
+golemstockindices:::market_strip(status = market_status())
 }
 \keyword{internal}
