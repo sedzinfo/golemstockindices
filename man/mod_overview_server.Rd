@@ -32,8 +32,10 @@ like \verb{overview-2026-11-07.csv}, holds the summary unrounded.
 \dontrun{
 # inside app_server():
 function(input, output, session) {
-  overview <- mod_overview_server(id = "overview", indices = get_indices(),
-                                  dark_mode = reactive(input$dark_mode))
+  overview <- mod_overview_server(
+    id = "overview", indices = get_indices(),
+    dark_mode = reactive(input$dark_mode)
+  )
 }
 }
 }

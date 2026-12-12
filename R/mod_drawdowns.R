@@ -39,7 +39,7 @@ mod_drawdowns_ui <- function(id) {
       )
     ),
     div(class = "mt-3 mb-4", DT::DTOutput(ns("table"))),
-  div(class = "mt-3 mb-4", uiOutput(ns("summary")))
+    div(class = "mt-3 mb-4", uiOutput(ns("summary")))
   )
 }
 ##########################################################################################

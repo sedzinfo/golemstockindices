@@ -25,8 +25,10 @@ index_choices <- function(indices) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' shiny::fluidPage(golemstockindices:::mod_timeseries_ui(id = "timeseries",
-#'                                                        indices = get_indices()))
+#' shiny::fluidPage(golemstockindices:::mod_timeseries_ui(
+#'   id = "timeseries",
+#'   indices = get_indices()
+#' ))
 #' }
 mod_timeseries_ui <- function(id, indices) {
   ns <- NS(id)
@@ -34,8 +36,10 @@ mod_timeseries_ui <- function(id, indices) {
     div(
       class = "d-flex flex-wrap align-items-end gap-3",
       selectInput(ns("index"), label = "Index", choices = index_choices(indices), selectize = FALSE, width = "14rem"),
-      checkboxGroupInput(ns("indicators"), label = "Indicators", inline = TRUE,
-                         choices = c("Bollinger bands" = "bollinger", "RSI" = "rsi")),
+      checkboxGroupInput(ns("indicators"),
+        label = "Indicators", inline = TRUE,
+        choices = c("Bollinger bands" = "bollinger", "RSI" = "rsi")
+      ),
       div(class = "mb-3 csv-beside-inputs", downloadButton(ns("csv"), "CSV", class = "btn-sm"))
     ),
     shinycssloaders::withSpinner(
@@ -66,8 +70,10 @@ mod_timeseries_ui <- function(id, indices) {
 #' \dontrun{
 #' # inside app_server():
 #' function(input, output, session) {
-#'   history <- mod_timeseries_server(id = "timeseries", indices = indices,
-#'                                    dark_mode = reactive(input$dark_mode))
+#'   history <- mod_timeseries_server(
+#'     id = "timeseries", indices = indices,
+#'     dark_mode = reactive(input$dark_mode)
+#'   )
 #' }
 #' }
 mod_timeseries_server <- function(id, indices, dark_mode) {

@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Date range buttons of the timeseries chart
 #' @noRd
@@ -13,7 +13,7 @@ range_buttons <- list(
   list(step = "all")
 )
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Colors of the moving average lines, in the order of the averages
 #' @description Blue and purple first, which stand out from the orange close
@@ -178,8 +178,10 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     # overbought above 70 and oversold below 30; set directly, as layout() drops a list of shapes
     # without names
     chart$x$layout$shapes <- lapply(c(30, 70), function(level) {
-      list(type = "line", xref = "paper", x0 = 0, x1 = 1, yref = "y2", y0 = level, y1 = level,
-           line = list(width = 1, dash = "dash", color = text_color(mode)))
+      list(
+        type = "line", xref = "paper", x0 = 0, x1 = 1, yref = "y2", y0 = level, y1 = level,
+        line = list(width = 1, dash = "dash", color = text_color(mode))
+      )
     })
   }
   chart %>%
@@ -204,7 +206,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     htmlwidgets::onRender(paste(readLines(app_sys("js/fit_y_axes.js"), warn = FALSE), collapse = "\n"))
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Line chart of normalized close prices
 #' @description One line per index, with buttons that switch the y axis between
@@ -226,8 +228,10 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 #' history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
 #' plot_compare(prices = normalize_prices(history = history))
 #' # in US dollars
-#' plot_compare(prices = normalize_prices(history = convert_prices(history = history, to = "USD")),
-#'              currency = "USD")
+#' plot_compare(
+#'   prices = normalize_prices(history = convert_prices(history = history, to = "USD")),
+#'   currency = "USD"
+#' )
 #' # against the S&P 500
 #' relative <- relative_prices(prices = normalize_prices(history = history), base = "S&P 500")
 #' plot_compare(prices = relative, base = "S&P 500")
@@ -337,7 +341,7 @@ plot_scales <- function(mode = "light") {
     plot_theme(mode)
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Heatmap of monthly returns by year
 #' @description Months are colored from red to green by their return. The color
@@ -473,8 +477,10 @@ plot_volatility <- function(analysis, mode = "light", days = 63, context_days = 
 #' spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
 #' plot_forecast(analysis = volatility_analysis(history = spx))
 #' # the next 14 days after the last 60 closes
-#' plot_forecast(analysis = volatility_analysis(history = spx, forecast_days = 14),
-#'               context_days = 60)
+#' plot_forecast(
+#'   analysis = volatility_analysis(history = spx, forecast_days = 14),
+#'   context_days = 60
+#' )
 plot_forecast <- function(analysis, mode = "light", context_days = 30) {
   if (is.null(analysis$forecast)) {
     stop("The analysis has no forecast, as the GARCH model could not be fitted: see volatility_analysis().", call. = FALSE)
@@ -864,7 +870,8 @@ overview_table <- function(summary, indices = get_indices(), history = NULL) {
     DT::formatRound(c("Close", "High"), digits = 2) %>%
     DT::formatCurrency(c("Day", "Year to date", "1 year"), currency = "%", before = FALSE, digits = 2) %>%
     DT::formatCurrency(c("From 200-day average", "From 52-week low", "From 52-week high", "From high"),
-                       currency = "%", before = FALSE, digits = 1)
+      currency = "%", before = FALSE, digits = 1
+    )
   for (column in c(changes, "Streak")) {
     out <- DT::formatStyle(out, column, backgroundColor = shade_interval(table[[column]], 0))
   }
@@ -897,13 +904,17 @@ overview_table <- function(summary, indices = get_indices(), history = NULL) {
 #' plot_performance(summary = index_summary(history = history), indices = indices, period = "ytd")
 #' # in US dollars
 #' dollars <- convert_prices(history = history, to = "USD")
-#' plot_performance(summary = index_summary(history = dollars), indices = indices,
-#'                  period = "ytd", currency = "USD")
+#' plot_performance(
+#'   summary = index_summary(history = dollars), indices = indices,
+#'   period = "ytd", currency = "USD"
+#' )
 plot_performance <- function(summary, indices = get_indices(), period = performance_periods, mode = "light", currency = "local") {
   period <- match.arg(period)
-  titles <- c(day = "Change on the day", week = "Change over the last week", month = "Change over the last month",
-              month3 = "Change over the last 3 months", month6 = "Change over the last 6 months",
-              month9 = "Change over the last 9 months", ytd = "Change this year", year = "Change over the last year")
+  titles <- c(
+    day = "Change on the day", week = "Change over the last week", month = "Change over the last month",
+    month3 = "Change over the last 3 months", month6 = "Change over the last 6 months",
+    month9 = "Change over the last 9 months", ytd = "Change this year", year = "Change over the last year"
+  )
   # plotly draws the first category at the bottom, so the best comes last
   data <- performance_data(summary, indices, period, currency)
   data <- data[rev(seq_len(nrow(data))), ]

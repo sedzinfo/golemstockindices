@@ -30,7 +30,9 @@ lower panel of \code{\link[=plot_volatility]{plot_volatility()}}, on its own.
 spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
 plot_forecast(analysis = volatility_analysis(history = spx))
 # the next 14 days after the last 60 closes
-plot_forecast(analysis = volatility_analysis(history = spx, forecast_days = 14),
-              context_days = 60)
+plot_forecast(
+  analysis = volatility_analysis(history = spx, forecast_days = 14),
+  context_days = 60
+)
 \dontshow{\}) # examplesIf}
 }

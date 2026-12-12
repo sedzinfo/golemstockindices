@@ -15,13 +15,19 @@
 #' Friday lunch of Jakarta, are not known.
 #' @noRd
 exchanges <- list(
-  list(name = "Mexico City", tz = "America/Mexico_City", sessions = "08:30-15:00", sessions_us_summer = "07:30-14:00",
-       indices = "IPC Mexico"),
+  list(
+    name = "Mexico City", tz = "America/Mexico_City", sessions = "08:30-15:00", sessions_us_summer = "07:30-14:00",
+    indices = "IPC Mexico"
+  ),
   list(name = "Toronto", tz = "America/Toronto", sessions = "09:30-16:00", indices = "S&P/TSX Composite"),
-  list(name = "New York", tz = "America/New_York", sessions = "09:30-16:00",
-       indices = c("S&P 500", "Dow Jones", "Nasdaq Composite", "Nasdaq-100", "NYSE Composite", "Russell 2000", "VIX")),
-  list(name = "S\u00e3o Paulo", tz = "America/Sao_Paulo", sessions = "10:00-18:00", sessions_us_summer = "10:00-17:00",
-       indices = "Bovespa"),
+  list(
+    name = "New York", tz = "America/New_York", sessions = "09:30-16:00",
+    indices = c("S&P 500", "Dow Jones", "Nasdaq Composite", "Nasdaq-100", "NYSE Composite", "Russell 2000", "VIX")
+  ),
+  list(
+    name = "S\u00e3o Paulo", tz = "America/Sao_Paulo", sessions = "10:00-18:00", sessions_us_summer = "10:00-17:00",
+    indices = "Bovespa"
+  ),
   list(name = "Lisbon", tz = "Europe/Lisbon", sessions = "08:00-16:30", indices = "PSI"),
   list(name = "Dublin", tz = "Europe/Dublin", sessions = "08:00-16:30", indices = "ISEQ All Share"),
   list(name = "London", tz = "Europe/London", sessions = "08:00-16:30", indices = c("FTSE 100", "FTSE 250", "FTSE All-Share")),
@@ -43,13 +49,17 @@ exchanges <- list(
   list(name = "Istanbul", tz = "Europe/Istanbul", sessions = "10:00-18:00", indices = "BIST 100"),
   list(name = "Mumbai", tz = "Asia/Kolkata", sessions = "09:15-15:30", indices = "Sensex"),
   list(name = "Jakarta", tz = "Asia/Jakarta", sessions = c("09:00-12:00", "13:30-15:50"), indices = "IDX Composite"),
-  list(name = "Kuala Lumpur", tz = "Asia/Kuala_Lumpur", sessions = c("09:00-12:30", "14:30-17:00"),
-       indices = "FTSE Bursa Malaysia KLCI"),
+  list(
+    name = "Kuala Lumpur", tz = "Asia/Kuala_Lumpur", sessions = c("09:00-12:30", "14:30-17:00"),
+    indices = "FTSE Bursa Malaysia KLCI"
+  ),
   list(name = "Singapore", tz = "Asia/Singapore", sessions = "09:00-17:00", indices = "Straits Times"),
   list(name = "Shanghai", tz = "Asia/Shanghai", sessions = c("09:30-11:30", "13:00-15:00"), indices = "Shanghai Composite"),
   list(name = "Shenzhen", tz = "Asia/Shanghai", sessions = c("09:30-11:30", "13:00-15:00"), indices = "Shenzhen Component"),
-  list(name = "Hong Kong", tz = "Asia/Hong_Kong", sessions = c("09:30-12:00", "13:00-16:00"),
-       indices = c("Hang Seng", "Hang Seng China Enterprises")),
+  list(
+    name = "Hong Kong", tz = "Asia/Hong_Kong", sessions = c("09:30-12:00", "13:00-16:00"),
+    indices = c("Hang Seng", "Hang Seng China Enterprises")
+  ),
   list(name = "Taipei", tz = "Asia/Taipei", sessions = "09:00-13:30", indices = "Taiwan Weighted"),
   list(name = "Seoul", tz = "Asia/Seoul", sessions = "09:00-15:30", indices = c("KOSPI", "KOSDAQ")),
   list(name = "Tokyo", tz = "Asia/Tokyo", sessions = c("09:00-11:30", "12:30-15:30"), indices = "Nikkei 225"),
@@ -197,8 +207,10 @@ market_table <- function(status) {
 #' @return The SVG as a character string.
 #' @keywords internal
 #' @examples
-#' golemstockindices:::sparkline_svg(date = Sys.Date() - 300:0, close = cumsum(rnorm(301)) + 100,
-#'                                   label = "Alpha")
+#' golemstockindices:::sparkline_svg(
+#'   date = Sys.Date() - 300:0, close = cumsum(rnorm(301)) + 100,
+#'   label = "Alpha"
+#' )
 sparkline_svg <- function(date, close, label, width = 110, height = 26) {
   keep <- date >= max(date) - 365
   y <- close[keep]

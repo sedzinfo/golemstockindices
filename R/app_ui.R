@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title The application user interface
 #' @description A navbar page with one tab per module, a light/dark mode toggle
@@ -45,7 +45,7 @@ app_ui <- function(indices, analytics = FALSE, keep_alive = TRUE) {
   )
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Where the app lives, and how it describes itself to search engines and link previews
 #' @description The address of the live app, a sentence of at most 160
@@ -61,7 +61,7 @@ app_description <- paste(
 #' @noRd
 app_image <- "https://raw.githubusercontent.com/sedzinfo/golemstockindices/main/man/figures/stock1.png"
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Add external resources to the application
 #' @description Serves `inst/app/www` under the `www/` path and adds the

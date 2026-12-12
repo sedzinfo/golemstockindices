@@ -23,8 +23,10 @@ error, and the other indices are still read.
 }
 \examples{
 \dontrun{
-golemstockindices:::download_histories(indices = get_indices()[1:3, ],
-                                       starts = rep(Sys.Date() - 30, 3))
+golemstockindices:::download_histories(
+  indices = get_indices()[1:3, ],
+  starts = rep(Sys.Date() - 30, 3)
+)
 }
 }
 \keyword{internal}

@@ -30,21 +30,21 @@ mod_seasonality_ui <- function(id) {
           class = "d-flex align-items-center gap-2",
           tags$label(`for` = ns("period"), class = "form-label mb-0", "Returns of"),
           selectInput(ns("period"), NULL,
-                      choices = list(
-                        "Grouped" = c(
-                          "days, by day of the week" = "day",
-                          "weeks, by week of the year" = "week",
-                          "months, by month" = "month",
-                          "years, by presidential cycle" = "year"
-                        ),
-                        "Calendar effects" = c(
-                          "days, turn of the month" = "turn",
-                          "days, before a holiday" = "holiday",
-                          "days, Santa rally" = "santa",
-                          "half-years, Sell in May" = "half"
-                        )
-                      ),
-                      selected = "month", selectize = FALSE, width = "17rem"
+            choices = list(
+              "Grouped" = c(
+                "days, by day of the week" = "day",
+                "weeks, by week of the year" = "week",
+                "months, by month" = "month",
+                "years, by presidential cycle" = "year"
+              ),
+              "Calendar effects" = c(
+                "days, turn of the month" = "turn",
+                "days, before a holiday" = "holiday",
+                "days, Santa rally" = "santa",
+                "half-years, Sell in May" = "half"
+              )
+            ),
+            selected = "month", selectize = FALSE, width = "17rem"
           )
         ),
         downloadButton(ns("csv"), "CSV", class = "btn-sm")
@@ -87,7 +87,7 @@ mod_seasonality_ui <- function(id) {
 mod_seasonality_server <- function(id, history, dark_mode) {
   moduleServer(id, function(input, output, session) {
     period <- reactive(if (is.null(input$period)) "month" else input$period)
-    
+
     analysis <- reactive({
       validate(need(history(), "Data not available for this index"))
       analysis <- seasonality_analysis(history(), period())
@@ -95,7 +95,7 @@ mod_seasonality_server <- function(id, history, dark_mode) {
       validate(need(analysis, paste0("Not enough history: the returns need at least two complete ", units, " in a row")))
       analysis
     })
-    
+
     output$summary <- renderUI({
       text <- seasonality_text(analysis())
       bslib::layout_columns(
@@ -105,11 +105,11 @@ mod_seasonality_server <- function(id, history, dark_mode) {
         summary_card(text$chance)
       )
     })
-    
+
     output$plot <- plotly::renderPlotly(plot_seasonality(analysis(), dark_mode()))
-    
+
     output$table <- DT::renderDT(seasonality_table(analysis()))
-    
+
     output$csv <- csv_download(
       reactive(seasonality_csv(analysis())),
       reactive(paste0(file_stem(analysis()$index), "-seasonality-", analysis()$period))

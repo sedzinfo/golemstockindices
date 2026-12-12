@@ -23,11 +23,15 @@ test_that("get_indices() lists the indices with their Yahoo Finance symbols", {
   # the columns line up: the indices added later, and those just after them, have their own
   # symbol, region and currency
   check <- data.frame(
-    label = c("Nasdaq-100", "NYSE Composite", "FTSE All-Share", "DAX", "FTSE/JSE Top 40", "Nikkei 225",
-              "Shenzhen Component", "Hang Seng", "Hang Seng China Enterprises", "KOSPI", "KOSDAQ",
-              "Taiwan Weighted", "FTSE Bursa Malaysia KLCI"),
-    symbol = c("^NDX", "^NYA", "^FTAS", "^GDAXI", "^J200.JO", "^N225", "399001.SZ", "^HSI", "^HSCE",
-               "^KS11", "^KQ11", "^TWII", "^KLSE"),
+    label = c(
+      "Nasdaq-100", "NYSE Composite", "FTSE All-Share", "DAX", "FTSE/JSE Top 40", "Nikkei 225",
+      "Shenzhen Component", "Hang Seng", "Hang Seng China Enterprises", "KOSPI", "KOSDAQ",
+      "Taiwan Weighted", "FTSE Bursa Malaysia KLCI"
+    ),
+    symbol = c(
+      "^NDX", "^NYA", "^FTAS", "^GDAXI", "^J200.JO", "^N225", "399001.SZ", "^HSI", "^HSCE",
+      "^KS11", "^KQ11", "^TWII", "^KLSE"
+    ),
     region = c("US", "US", "Europe", "Europe", "Africa", rep("Asia-Pacific", 8)),
     currency = c("USD", "USD", "GBP", "EUR", "ZAR", "JPY", "CNY", "HKD", "HKD", "KRW", "KRW", "TWD", "MYR")
   )

@@ -99,8 +99,10 @@ writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
 The falls are in `falls$episodes`, the deepest first. A fall that has not got back to its high yet is marked `ongoing`:
 
 ```{r episodes}
-columns <- c("peak_date", "trough_date", "depth_pct",
-             "recovery_date", "days_total", "ongoing")
+columns <- c(
+  "peak_date", "trough_date", "depth_pct",
+  "recovery_date", "days_total", "ongoing"
+)
 head(falls$episodes[, columns])
 ```
 

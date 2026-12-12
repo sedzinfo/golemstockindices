@@ -30,6 +30,3 @@ system("R CMD build . --resave-data")
 # rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")
 
 golemstockindices::run_app()
-
-
-

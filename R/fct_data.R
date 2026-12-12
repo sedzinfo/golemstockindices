@@ -72,72 +72,66 @@ disk_cache <- function() {
 #' get_indices()
 get_indices <- function() {
   indices <- data.frame(
-    label = c("S&P 500", "Dow Jones", "Nasdaq Composite", "Nasdaq-100", "NYSE Composite",
-              "Russell 2000", "VIX",
-
-              "S&P/TSX Composite", "Bovespa", "IPC Mexico",
-
-              "STOXX Europe 600", "Euro Stoxx 50", "FTSE 100", "FTSE 250", "FTSE All-Share",
-              "DAX", "MDAX", "SDAX", "TecDAX",
-              "CAC 40", "IBEX 35", "FTSE MIB", "SMI",
-              "Euronext 100", "Next 150", "BEL 20", "AEX", "ATX",
-              "ISEQ All Share", "PSI",
-              "OMX Stockholm 30", "OMX Copenhagen 25", "OMX Helsinki 25", "OSEBX",
-              "OMX Tallinn", "OMX Riga", "OMX Vilnius",
-              "Athens General", "BIST 100",
-
-              "FTSE/JSE Top 40",
-
-              "Nikkei 225", "Shanghai Composite", "Shenzhen Component", "Hang Seng", "Hang Seng China Enterprises",
-              "KOSPI", "KOSDAQ", "Taiwan Weighted", "Sensex",
-              "Straits Times", "ASX 200", "All Ordinaries",
-              "NZX 50", "IDX Composite", "FTSE Bursa Malaysia KLCI"),
-
-    symbol = c("^GSPC", "^DJI", "^IXIC", "^NDX", "^NYA",
-               "^RUT", "^VIX",
-
-               "^GSPTSE", "^BVSP", "^MXX",
-
-               "^STOXX", "^STOXX50E", "^FTSE", "^FTMC", "^FTAS",
-               "^GDAXI", "^MDAXI", "^SDAXI", "^TECDAX",
-               "^FCHI", "^IBEX", "FTSEMIB.MI", "^SSMI",
-               "^N100", "^N150", "^BFX", "^AEX", "^ATX",
-               "^ISEQ", "PSI20.LS",
-               "^OMX", "^OMXC25", "^OMXH25", "OSEBX.OL",
-               "^OMXTGI", "^OMXRGI", "^OMXVGI",
-               "GD.AT", "XU100.IS",
-
-               "^J200.JO",
-
-               "^N225", "000001.SS", "399001.SZ", "^HSI", "^HSCE",
-               "^KS11", "^KQ11", "^TWII", "^BSESN",
-               "^STI", "^AXJO", "^AORD",
-               "^NZ50", "^JKSE", "^KLSE"),
-
-    region = c(rep("US", 7),
-               rep("Americas", 3),
-               rep("Europe", 29),
-               rep("Africa", 1),
-               rep("Asia-Pacific", 15)),
-
-    currency = c("USD", "USD", "USD", "USD", "USD", "USD", NA,
-                 "CAD", "BRL", "MXN",
-                 "EUR", "EUR", "GBP", "GBP", "GBP",
-                 "EUR", "EUR", "EUR", "EUR",
-                 "EUR", "EUR", "EUR", "CHF",
-                 "EUR", "EUR", "EUR", "EUR", "EUR",
-                 "EUR", "EUR",
-                 "SEK", "DKK", "EUR", "NOK",
-                 "EUR", "EUR", "EUR",
-                 "EUR", "TRY",
-
-                 "ZAR",
-
-                 "JPY", "CNY", "CNY", "HKD", "HKD",
-                 "KRW", "KRW", "TWD", "INR",
-                 "SGD", "AUD", "AUD",
-                 "NZD", "IDR", "MYR"),
-    
+    label = c(
+      "S&P 500", "Dow Jones", "Nasdaq Composite", "Nasdaq-100", "NYSE Composite",
+      "Russell 2000", "VIX",
+      "S&P/TSX Composite", "Bovespa", "IPC Mexico",
+      "STOXX Europe 600", "Euro Stoxx 50", "FTSE 100", "FTSE 250", "FTSE All-Share",
+      "DAX", "MDAX", "SDAX", "TecDAX",
+      "CAC 40", "IBEX 35", "FTSE MIB", "SMI",
+      "Euronext 100", "Next 150", "BEL 20", "AEX", "ATX",
+      "ISEQ All Share", "PSI",
+      "OMX Stockholm 30", "OMX Copenhagen 25", "OMX Helsinki 25", "OSEBX",
+      "OMX Tallinn", "OMX Riga", "OMX Vilnius",
+      "Athens General", "BIST 100",
+      "FTSE/JSE Top 40",
+      "Nikkei 225", "Shanghai Composite", "Shenzhen Component", "Hang Seng", "Hang Seng China Enterprises",
+      "KOSPI", "KOSDAQ", "Taiwan Weighted", "Sensex",
+      "Straits Times", "ASX 200", "All Ordinaries",
+      "NZX 50", "IDX Composite", "FTSE Bursa Malaysia KLCI"
+    ),
+    symbol = c(
+      "^GSPC", "^DJI", "^IXIC", "^NDX", "^NYA",
+      "^RUT", "^VIX",
+      "^GSPTSE", "^BVSP", "^MXX",
+      "^STOXX", "^STOXX50E", "^FTSE", "^FTMC", "^FTAS",
+      "^GDAXI", "^MDAXI", "^SDAXI", "^TECDAX",
+      "^FCHI", "^IBEX", "FTSEMIB.MI", "^SSMI",
+      "^N100", "^N150", "^BFX", "^AEX", "^ATX",
+      "^ISEQ", "PSI20.LS",
+      "^OMX", "^OMXC25", "^OMXH25", "OSEBX.OL",
+      "^OMXTGI", "^OMXRGI", "^OMXVGI",
+      "GD.AT", "XU100.IS",
+      "^J200.JO",
+      "^N225", "000001.SS", "399001.SZ", "^HSI", "^HSCE",
+      "^KS11", "^KQ11", "^TWII", "^BSESN",
+      "^STI", "^AXJO", "^AORD",
+      "^NZ50", "^JKSE", "^KLSE"
+    ),
+    region = c(
+      rep("US", 7),
+      rep("Americas", 3),
+      rep("Europe", 29),
+      rep("Africa", 1),
+      rep("Asia-Pacific", 15)
+    ),
+    currency = c(
+      "USD", "USD", "USD", "USD", "USD", "USD", NA,
+      "CAD", "BRL", "MXN",
+      "EUR", "EUR", "GBP", "GBP", "GBP",
+      "EUR", "EUR", "EUR", "EUR",
+      "EUR", "EUR", "EUR", "CHF",
+      "EUR", "EUR", "EUR", "EUR", "EUR",
+      "EUR", "EUR",
+      "SEK", "DKK", "EUR", "NOK",
+      "EUR", "EUR", "EUR",
+      "EUR", "TRY",
+      "ZAR",
+      "JPY", "CNY", "CNY", "HKD", "HKD",
+      "KRW", "KRW", "TWD", "INR",
+      "SGD", "AUD", "AUD",
+      "NZD", "IDR", "MYR"
+    ),
     stringsAsFactors = FALSE
   )
 
@@ -149,7 +143,7 @@ get_indices <- function() {
   indices$from <- as.Date(
     ifelse(indices$label == "Bovespa", "1995-01-01", NA)
   )
-  
+
   indices
 }
 # get_indices <- function() {
@@ -278,7 +272,8 @@ fetch_all <- function(urls) {
       handle <- curl::new_handle()
       curl::handle_setheaders(handle, "User-Agent" = user_agent)
       curl::curl_fetch_multi(
-        urls[j], handle = handle, pool = pool,
+        urls[j],
+        handle = handle, pool = pool,
         done = function(response) answers[[j]] <<- list(status_code = response$status_code, content = response$content),
         fail = function(message) answers[[j]] <<- list(error = message)
       )
@@ -302,8 +297,10 @@ fetch_all <- function(urls) {
 #' @keywords internal
 #' @examples
 #' \dontrun{
-#' golemstockindices:::download_histories(indices = get_indices()[1:3, ],
-#'                                        starts = rep(Sys.Date() - 30, 3))
+#' golemstockindices:::download_histories(
+#'   indices = get_indices()[1:3, ],
+#'   starts = rep(Sys.Date() - 30, 3)
+#' )
 #' }
 download_histories <- function(indices, starts) {
   if (nrow(indices) == 0) {

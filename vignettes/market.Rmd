@@ -16,8 +16,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>", out.width = "100%", fig.w
 online <- tryCatch(
   {
     indices <- golemstockindices::get_indices()
-    history <- golemstockindices::get_history(labels = indices$label,
-                                              start_date = as.Date("1900-01-01"))
+    history <- golemstockindices::get_history(
+      labels = indices$label,
+      start_date = as.Date("1900-01-01")
+    )
     !is.null(history) && length(unique(history$label)) == nrow(indices)
   },
   error = function(e) FALSE
@@ -48,8 +50,10 @@ The first download of all the indices takes a few seconds, as they are downloade
 
 ```{r summary}
 summary <- index_summary(history = history)
-columns <- c("label", "date", "close", "day_pct", "ytd_pct", "year_pct",
-             "from_high_pct")
+columns <- c(
+  "label", "date", "close", "day_pct", "ytd_pct", "year_pct",
+  "from_high_pct"
+)
 print(head(summary[, columns]), digits = 3)
 ```
 
@@ -92,8 +96,10 @@ To compare the indices in one currency, convert the prices first, as in [Get sta
 
 ```{r performance-usd, eval = FALSE}
 dollars <- convert_prices(history = history, to = "USD")
-plot_performance(summary = index_summary(history = dollars), indices = indices,
-                 period = "ytd", currency = "USD")
+plot_performance(
+  summary = index_summary(history = dollars), indices = indices,
+  period = "ytd", currency = "USD"
+)
 ```
 
 ## Which exchanges are open
@@ -116,6 +122,8 @@ It knows the regular sessions on weekdays, but not the holidays, so on a holiday
 ```{r save, eval = FALSE}
 chart <- plot_performance(summary = summary, indices = indices, period = "ytd", mode = "dark")
 htmlwidgets::saveWidget(chart, "performance.html")
-htmlwidgets::saveWidget(overview_table(summary = summary, indices = indices, history = history),
-                        "overview.html")
+htmlwidgets::saveWidget(
+  overview_table(summary = summary, indices = indices, history = history),
+  "overview.html"
+)
 ```

@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Normalize close prices to 100
 #' @description Every index starts at 100 on the first date on which all of them
@@ -65,7 +65,7 @@ relative_prices <- function(prices, base) {
   others
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Monthly returns of an index
 #' @description Each month's return is its last close relative to the last close

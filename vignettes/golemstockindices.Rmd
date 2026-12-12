@@ -42,7 +42,8 @@ This article shows the price charts. [Volatility, drawdowns and seasonality](ana
 
 ```{r install, eval = FALSE}
 install.packages("golemstockindices",
-  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org"))
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
 ```
 
 ```{r library}
@@ -101,8 +102,10 @@ plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
 `bollinger_bands()` and `rsi()` calculate them, for your own charts or tables:
 
 ```{r indicators}
-indicators <- data.frame(date = spx$timestamp, close = spx$close,
-                         bollinger_bands(close = spx$close), rsi = rsi(close = spx$close))
+indicators <- data.frame(
+  date = spx$timestamp, close = spx$close,
+  bollinger_bands(close = spx$close), rsi = rsi(close = spx$close)
+)
 tail(indicators, 3)
 ```
 
@@ -173,5 +176,6 @@ To change the layout, for example to add a title:
 
 ```{r layout, eval = FALSE}
 plotly::layout(chart,
-  title = "The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year")
+  title = "The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year"
+)
 ```

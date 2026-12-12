@@ -1,5 +1,5 @@
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Color of a price change
 #' @description Losses are red and gains green, more opaque the larger the
@@ -94,7 +94,7 @@ text_color <- function(mode) {
   if (identical(mode, "dark")) "#dee2e6" else "#212529"
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Match a plotly chart to the light or dark mode of the app
 #' @description plotly ignores the Bootstrap theme, so the backgrounds are
@@ -121,7 +121,7 @@ plot_theme <- function(p, mode) {
   ))
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Background colors of plotly buttons for the light or dark mode
 #' @description plotly buttons default to a light background, which hides the
@@ -140,7 +140,7 @@ button_colors <- function(mode) {
   }
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Stop when a price history holds more than one index
 #' @description For the functions that work on one index at a time, so that a
@@ -163,7 +163,7 @@ check_one_index <- function(history) {
   invisible(history)
 }
 ##########################################################################################
-# 
+#
 ##########################################################################################
 #' @title Minutes since a time
 #' @param time POSIXct.

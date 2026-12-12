@@ -156,7 +156,10 @@ effect_days <- function(date, period = c("turn", "holiday", "santa")) {
   from_start <- stats::ave(seq_len(n), month, FUN = seq_along)
   from_end <- stats::ave(seq_len(n), month, FUN = function(i) rev(seq_along(i)))
   calendar_month <- as.POSIXlt(date)$mon + 1
-  levels <- switch(period, turn = c("Turn of the month", "Rest of the month"), santa = c("Santa rally", "Other days"))
+  levels <- switch(period,
+    turn = c("Turn of the month", "Rest of the month"),
+    santa = c("Santa rally", "Other days")
+  )
   inside <- switch(period,
     turn = from_start <= 3 | from_end == 1,
     santa = (calendar_month == 12 & from_end <= 5) | (calendar_month == 1 & from_start <= 2)
@@ -257,7 +260,8 @@ seasonal_returns <- function(history, period = c("day", "week", "month", "year",
     month = factor(month.abb[as.POSIXlt(returns$start)$mon + 1], levels = month.abb),
     year = factor(cycle_years[(as.POSIXlt(returns$start)$year + 1900) %% 4 + 1], levels = cycle_names),
     half = factor(ifelse(as.POSIXlt(returns$start)$mon == 4, "May to October", "November to April"),
-                  levels = c("May to October", "November to April"))
+      levels = c("May to October", "November to April")
+    )
   )
   # a price on a weekend, which some old histories have, belongs to no weekday
   returns <- returns[!is.na(returns$group), ]
@@ -312,8 +316,10 @@ seasonality_analysis <- function(history, period = c("day", "week", "month", "ye
     return(NULL)
   }
   summarise <- function(x) {
-    list(returns = length(x), mean_pct = mean(x), median_pct = stats::median(x), up_pct = mean(x > 0) * 100,
-         best_pct = max(x), worst_pct = min(x))
+    list(
+      returns = length(x), mean_pct = mean(x), median_pct = stats::median(x), up_pct = mean(x > 0) * 100,
+      best_pct = max(x), worst_pct = min(x)
+    )
   }
   groups <- droplevels(returns$group)
   rows <- lapply(split(returns$return_pct, groups), function(x) as.data.frame(summarise(x)))
