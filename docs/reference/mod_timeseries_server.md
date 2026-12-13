@@ -41,8 +41,10 @@ reuse.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  history <- mod_timeseries_server(id = "timeseries", indices = indices,
-                                   dark_mode = reactive(input$dark_mode))
+  history <- mod_timeseries_server(
+    id = "timeseries", indices = indices,
+    dark_mode = reactive(input$dark_mode)
+  )
 }
 } # }
 ```

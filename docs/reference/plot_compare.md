@@ -59,8 +59,10 @@ if (FALSE) { # interactive()
 history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
 plot_compare(prices = normalize_prices(history = history))
 # in US dollars
-plot_compare(prices = normalize_prices(history = convert_prices(history = history, to = "USD")),
-             currency = "USD")
+plot_compare(
+  prices = normalize_prices(history = convert_prices(history = history, to = "USD")),
+  currency = "USD"
+)
 # against the S&P 500
 relative <- relative_prices(prices = normalize_prices(history = history), base = "S&P 500")
 plot_compare(prices = relative, base = "S&P 500")

@@ -33,7 +33,7 @@ gives a row per index with its last close and its change in percent
 since the close before, a week, 1, 3, 6 and 9 months, the start of the
 year and a year before, and how far it is below its highest close:
 
-`summary`` ``<-`` `[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``history ``=`` ``history``)`` ``columns`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"date"``, ``"close"``, ``"day_pct"``, ``"ytd_pct"``, ``"year_pct"``,`` `` ``"from_high_pct"``)`` `[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(``summary``[``, ``columns``]``)``, digits ``=`` ``3``)`` ``#> label date close day_pct ytd_pct year_pct from_high_pct`` ``#> 1 AEX 2026-12-04 1118 0.114 17.57 18.00 -2.34`` ``#> 2 All Ordinaries 2026-12-04 9270 0.355 2.78 4.08 -1.93`` ``#> 3 ASX 200 2026-12-04 9162 0.442 5.14 6.31 -1.18`` ``#> 4 Athens General 2026-12-04 2612 0.412 23.17 24.94 -58.90`` ``#> 5 ATX 2026-12-04 6286 -1.732 18.02 23.44 -10.35`` ``#> 6 BEL 20 2026-12-04 6291 0.605 23.89 25.49 0.00`
+`summary`` ``<-`` `[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``history ``=`` ``history``)`` ``columns`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(`` `` ``"label"``, ``"date"``, ``"close"``, ``"day_pct"``, ``"ytd_pct"``, ``"year_pct"``,`` `` ``"from_high_pct"`` ``)`` `[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(``summary``[``, ``columns``]``)``, digits ``=`` ``3``)`` ``#> label date close day_pct ytd_pct year_pct from_high_pct`` ``#> 1 AEX 2026-12-11 1102 -0.614 15.840 16.36 -3.77`` ``#> 2 All Ordinaries 2026-12-11 8986 -2.423 -0.363 1.22 -4.93`` ``#> 3 ASX 200 2026-12-11 8875 -2.437 1.842 3.29 -4.28`` ``#> 4 Athens General 2026-12-11 2540 -2.776 19.755 20.60 -60.04`` ``#> 5 ATX 2026-12-11 6198 -2.507 16.375 19.82 -11.60`` ``#> 6 BEL 20 2026-12-11 6169 -0.345 21.478 23.37 -1.94`
 
 A change is empty when the history does not go back far enough.
 `from_high_pct` is 0 for an index that closed at its high.
@@ -43,7 +43,7 @@ rises (positive) or falls (negative) up to the last close, and how far
 the last close is from its 200-day average and from its lowest and
 highest close of the last 52 weeks:
 
-`trend`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"streak"``, ``"from_average200_pct"``, ``"from_low52_pct"``, ``"from_high52_pct"``)`` `[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(``summary``[``, ``trend``]``)``, digits ``=`` ``3``)`` ``#> label streak from_average200_pct from_low52_pct from_high52_pct`` ``#> 1 AEX 7 4.438 20.31 -2.34`` ``#> 2 All Ordinaries 7 2.795 8.38 -1.93`` ``#> 3 ASX 200 7 3.754 9.51 -1.18`` ``#> 4 Athens General 1 6.428 30.15 -4.61`` ``#> 5 ATX -2 0.502 23.70 -10.35`` ``#> 6 BEL 20 7 12.011 27.96 0.00`
+`trend`` ``<-`` `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"streak"``, ``"from_average200_pct"``, ``"from_low52_pct"``, ``"from_high52_pct"``)`` `[`print`](https://rdrr.io/r/base/print.html)`(`[`head`](https://rdrr.io/r/utils/head.html)`(``summary``[``, ``trend``]``)``, digits ``=`` ``3``)`` ``#> label streak from_average200_pct from_low52_pct from_high52_pct`` ``#> 1 AEX -4 2.669 18.54 -3.77`` ``#> 2 All Ordinaries -1 -0.292 5.07 -4.93`` ``#> 3 ASX 200 -1 0.527 6.08 -4.28`` ``#> 4 Athens General -1 3.168 26.54 -7.26`` ``#> 5 ATX -2 -1.132 21.46 -11.60`` ``#> 6 BEL 20 -2 9.439 25.47 -1.94`
 
 ## Table
 
@@ -81,7 +81,7 @@ and tell
 the currency, for the title. This chart is not drawn here, to keep the
 page light:
 
-`dollars`` ``<-`` `[`convert_prices`](https://sedzinfo.github.io/golemstockindices/reference/convert_prices.md)`(``history ``=`` ``history``, to ``=`` ``"USD"``)`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary ``=`` `[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``history ``=`` ``dollars``)``, indices ``=`` ``indices``,`` `` period ``=`` ``"ytd"``, currency ``=`` ``"USD"``)`
+`dollars`` ``<-`` `[`convert_prices`](https://sedzinfo.github.io/golemstockindices/reference/convert_prices.md)`(``history ``=`` ``history``, to ``=`` ``"USD"``)`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(`` `` summary ``=`` `[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``history ``=`` ``dollars``)``, indices ``=`` ``indices``,`` `` period ``=`` ``"ytd"``, currency ``=`` ``"USD"`` ``)`
 
 ## Which exchanges are open
 
@@ -104,4 +104,4 @@ the table a DT table, so
 [`htmlwidgets::saveWidget()`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)
 saves either as a web page:
 
-`chart`` ``<-`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, period ``=`` ``"ytd"``, mode ``=`` ``"dark"``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"performance.html"``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(`[`overview_table`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, history ``=`` ``history``)``,`` `` ``"overview.html"``)`
+`chart`` ``<-`` `[`plot_performance`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, period ``=`` ``"ytd"``, mode ``=`` ``"dark"``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"performance.html"``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(`` `` `[`overview_table`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)`(``summary ``=`` ``summary``, indices ``=`` ``indices``, history ``=`` ``history``)``,`` `` ``"overview.html"`` ``)`

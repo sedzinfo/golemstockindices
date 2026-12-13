@@ -33,7 +33,9 @@ or `NULL` when nothing could be downloaded.
 
 ``` r
 if (FALSE) { # \dontrun{
-golemstockindices:::download_histories(indices = get_indices()[1:3, ],
-                                       starts = rep(Sys.Date() - 30, 3))
+golemstockindices:::download_histories(
+  indices = get_indices()[1:3, ],
+  starts = rep(Sys.Date() - 30, 3)
+)
 } # }
 ```

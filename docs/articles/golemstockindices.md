@@ -16,7 +16,7 @@ shows the table and the chart that put all the indices side by side.
 
 ## Install and load the package
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemstockindices"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)``)`
+[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemstockindices"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
 
 [`library`](https://rdrr.io/r/base/library.html)`(`[`golemstockindices`](https://sedzinfo.github.io/golemstockindices/)`)`
 
@@ -44,7 +44,7 @@ downloads the daily prices of one or more indices from a start date on,
 a year ago by default. They are in index points, and there is a row per
 day on which the exchange traded:
 
-`spx`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` ``"S&P 500"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1990-01-01"``)``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``spx``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"timestamp"``, ``"open"``, ``"high"``, ``"low"``, ``"close"``, ``"volume"``)``]``)`` ``#> label timestamp open high low close volume`` ``#> 9295 S&P 500 2026-11-27 7262.61 7304.10 7211.46 7297.49 2936150000`` ``#> 9296 S&P 500 2026-11-30 7328.27 7372.70 7304.94 7344.73 6776830000`` ``#> 9297 S&P 500 2026-12-01 7368.47 7417.36 7350.23 7404.20 5674420000`` ``#> 9298 S&P 500 2026-12-02 7390.68 7427.36 7381.75 7401.26 5130180000`` ``#> 9299 S&P 500 2026-12-03 7356.76 7421.78 7345.47 7405.98 5473540000`` ``#> 9300 S&P 500 2026-12-04 7351.69 7372.14 7269.20 7297.07 4973020000`
+`spx`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` ``"S&P 500"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1990-01-01"``)``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``spx``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"timestamp"``, ``"open"``, ``"high"``, ``"low"``, ``"close"``, ``"volume"``)``]``)`` ``#> label timestamp open high low close volume`` ``#> 9300 S&P 500 2026-12-04 7351.69 7372.14 7269.20 7297.07 4973020000`` ``#> 9301 S&P 500 2026-12-07 7259.10 7265.63 7200.67 7222.54 5126310000`` ``#> 9302 S&P 500 2026-12-08 7235.29 7270.10 7204.89 7257.08 4994790000`` ``#> 9303 S&P 500 2026-12-09 7239.39 7287.51 7157.31 7258.07 5412050000`` ``#> 9304 S&P 500 2026-12-10 7206.08 7266.13 7038.67 7046.57 5421020000`` ``#> 9305 S&P 500 2026-12-11 7035.73 7124.74 7029.13 7066.17 6409710000`
 
 Each index’s prices are kept on disk between R sessions. Once they are
 more than an hour old, only the last two weeks are downloaded again, so
@@ -91,7 +91,7 @@ and
 [`rsi()`](https://sedzinfo.github.io/golemstockindices/reference/rsi.md)
 calculate them, for your own charts or tables:
 
-`indicators`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(``date ``=`` ``spx``$``timestamp``, close ``=`` ``spx``$``close``,`` `` `[`bollinger_bands`](https://sedzinfo.github.io/golemstockindices/reference/bollinger_bands.md)`(``close ``=`` ``spx``$``close``)``, rsi ``=`` `[`rsi`](https://sedzinfo.github.io/golemstockindices/reference/rsi.md)`(``close ``=`` ``spx``$``close``)``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``indicators``, ``3``)`` ``#> date close middle upper lower rsi`` ``#> 9298 2026-12-02 7401.26 7374.961 7735.041 7014.881 49.24169`` ``#> 9299 2026-12-03 7405.98 7360.829 7691.547 7030.111 49.45997`` ``#> 9300 2026-12-04 7297.07 7357.996 7689.878 7026.114 44.68484`
+`indicators`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` date ``=`` ``spx``$``timestamp``, close ``=`` ``spx``$``close``,`` `` `[`bollinger_bands`](https://sedzinfo.github.io/golemstockindices/reference/bollinger_bands.md)`(``close ``=`` ``spx``$``close``)``, rsi ``=`` `[`rsi`](https://sedzinfo.github.io/golemstockindices/reference/rsi.md)`(``close ``=`` ``spx``$``close``)`` ``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``indicators``, ``3``)`` ``#> date close middle upper lower rsi`` ``#> 9303 2026-12-09 7258.07 7322.494 7638.814 7006.174 43.64268`` ``#> 9304 2026-12-10 7046.57 7293.854 7601.060 6986.647 35.54976`` ``#> 9305 2026-12-11 7066.17 7267.542 7557.626 6977.458 36.72084`
 
 ## Compare indices
 
@@ -100,7 +100,7 @@ To compare several indices, download them together and pass them through
 It starts every index at 100 on the first date on which all of them have
 data, so 150 means the price rose by half since that date:
 
-`history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"S&P 500"``, ``"Euro Stoxx 50"``, ``"Nikkei 225"``)``)`` ``prices`` ``<-`` `[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history ``=`` ``history``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``prices``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"timestamp"``, ``"close"``, ``"index"``)``]``)`` ``#> label timestamp close index`` ``#> 735 S&P 500 2026-11-27 7297.49 106.5870`` ``#> 736 S&P 500 2026-11-30 7344.73 107.2770`` ``#> 737 S&P 500 2026-12-01 7404.20 108.1456`` ``#> 738 S&P 500 2026-12-02 7401.26 108.1027`` ``#> 739 S&P 500 2026-12-03 7405.98 108.1716`` ``#> 740 S&P 500 2026-12-04 7297.07 106.5809`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` ``prices``)`
+`history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"S&P 500"``, ``"Euro Stoxx 50"``, ``"Nikkei 225"``)``)`` ``prices`` ``<-`` `[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history ``=`` ``history``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``prices``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"timestamp"``, ``"close"``, ``"index"``)``]``)`` ``#> label timestamp close index`` ``#> 738 S&P 500 2026-12-04 7297.07 106.8790`` ``#> 739 S&P 500 2026-12-07 7222.54 105.7874`` ``#> 740 S&P 500 2026-12-08 7257.08 106.2933`` ``#> 741 S&P 500 2026-12-09 7258.07 106.3078`` ``#> 742 S&P 500 2026-12-10 7046.57 103.2100`` ``#> 743 S&P 500 2026-12-11 7066.17 103.4971`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` ``prices``)`
 
 The Linear and Log buttons switch the vertical axis. On the log axis
 equal distances are equal percentages. The history is the last year,
@@ -149,7 +149,7 @@ per year and a column per month.
 [`plot_returns_calendar()`](https://sedzinfo.github.io/golemstockindices/reference/plot_returns_calendar.md)
 draws it as a heatmap, from red for falls to green for rises:
 
-`returns`` ``<-`` `[`monthly_returns`](https://sedzinfo.github.io/golemstockindices/reference/monthly_returns.md)`(``history ``=`` ``spx``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``returns``, ``3``)`` ``#> Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec`` ``#> 2024 1.59 5.17 3.10 -4.16 4.80 3.47 1.13 2.28 2.02 -0.99 5.73 -2.50`` ``#> 2025 2.70 -1.42 -5.75 -0.76 6.15 4.96 2.17 1.91 3.53 2.27 0.13 -0.05`` ``#> 2026 1.37 -0.87 -5.09 10.42 5.15 -1.06 -0.13 2.62 -0.45 -0.93 -3.10 -0.65`` `[`plot_returns_calendar`](https://sedzinfo.github.io/golemstockindices/reference/plot_returns_calendar.md)`(``calendar ``=`` ``returns``, label ``=`` ``"S&P 500"``)`
+`returns`` ``<-`` `[`monthly_returns`](https://sedzinfo.github.io/golemstockindices/reference/monthly_returns.md)`(``history ``=`` ``spx``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``returns``, ``3``)`` ``#> Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec`` ``#> 2024 1.59 5.17 3.10 -4.16 4.80 3.47 1.13 2.28 2.02 -0.99 5.73 -2.50`` ``#> 2025 2.70 -1.42 -5.75 -0.76 6.15 4.96 2.17 1.91 3.53 2.27 0.13 -0.05`` ``#> 2026 1.37 -0.87 -5.09 10.42 5.15 -1.06 -0.13 2.62 -0.45 -0.93 -3.10 -3.79`` `[`plot_returns_calendar`](https://sedzinfo.github.io/golemstockindices/reference/plot_returns_calendar.md)`(``calendar ``=`` ``returns``, label ``=`` ``"S&P 500"``)`
 
 Each month’s return is its last close relative to the last close of the
 month before. The first month and the months still to come are empty.
@@ -173,4 +173,4 @@ opens in any browser:
 
 To change the layout, for example to add a title:
 
-`plotly``::``layout``(``chart``,`` `` title ``=`` ``"The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year"``)`
+`plotly``::``layout``(``chart``,`` `` title ``=`` ``"The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year"`` ``)`

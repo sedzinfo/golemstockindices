@@ -10,13 +10,6 @@ Ideas for golemstockindices. Unless noted, each uses only the daily prices the a
 - [ ] **Return distribution**: histogram of the daily returns against the normal curve, with the skew, the fat tails and the biggest up and down days
 - [ ] **What happened next**: the returns 1, 3 and 12 months after the index fell X% from its high, or after the VIX rose above 30 (builds on `drawdown_episodes()`)
 
-## Existing tabs
-
-- [x] **Seasonality**: turn of the month, days before holidays, "Sell in May" (May–October against November–April), the Santa rally
-- [x] **Compare**: ratio mode (A ÷ B) for relative strength, such as Nasdaq/S&P 500, Russell 2000/S&P 500, Euro Stoxx 50/S&P 500
-- [x] **Overview**: distance from the 52-week high and low, above or below the 200-day average, the current up or down streak
-- [x] **Timeseries**: optional RSI and Bollinger bands (the log scale was already there)
-
 ## New data
 
 - [ ] **Dividends included**: total-return indices from Yahoo Finance, such as `^SP500TR`, to show the price return against the total return

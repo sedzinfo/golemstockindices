@@ -57,11 +57,15 @@ None. Called for its side effect of registering the module server.
 if (FALSE) { # \dontrun{
 # inside app_server():
 function(input, output, session) {
-  overview <- mod_overview_server(id = "overview", indices = get_indices(),
-                                  dark_mode = reactive(input$dark_mode))
-  mod_performance_server(id = "performance", summary = overview$summary,
-                         history = overview$history, indices = get_indices(),
-                         dark_mode = reactive(input$dark_mode))
+  overview <- mod_overview_server(
+    id = "overview", indices = get_indices(),
+    dark_mode = reactive(input$dark_mode)
+  )
+  mod_performance_server(
+    id = "performance", summary = overview$summary,
+    history = overview$history, indices = get_indices(),
+    dark_mode = reactive(input$dark_mode)
+  )
 }
 } # }
 ```

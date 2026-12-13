@@ -62,7 +62,9 @@ history <- get_history(labels = indices$label, start_date = as.Date("2020-01-01"
 plot_performance(summary = index_summary(history = history), indices = indices, period = "ytd")
 # in US dollars
 dollars <- convert_prices(history = history, to = "USD")
-plot_performance(summary = index_summary(history = dollars), indices = indices,
-                 period = "ytd", currency = "USD")
+plot_performance(
+  summary = index_summary(history = dollars), indices = indices,
+  period = "ytd", currency = "USD"
+)
 }
 ```

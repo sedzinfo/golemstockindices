@@ -24,20 +24,6 @@ days
 fell X% from its high, or after the VIX rose above 30 (builds on
 [`drawdown_episodes()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_episodes.md))
 
-## Existing tabs
-
-**Seasonality**: turn of the month, days before holidays, “Sell in May”
-(May–October against November–April), the Santa rally
-
-**Compare**: ratio mode (A ÷ B) for relative strength, such as
-Nasdaq/S&P 500, Russell 2000/S&P 500, Euro Stoxx 50/S&P 500
-
-**Overview**: distance from the 52-week high and low, above or below the
-200-day average, the current up or down streak
-
-**Timeseries**: optional RSI and Bollinger bands (the log scale was
-already there)
-
 ## New data
 
 **Dividends included**: total-return indices from Yahoo Finance, such as

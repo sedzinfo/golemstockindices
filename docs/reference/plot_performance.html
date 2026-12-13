@@ -111,8 +111,10 @@ index, or the currency they were converted to with <code><a href="convert_prices
 <span class="r-in"><span><span class="fu">plot_performance</span><span class="op">(</span>summary <span class="op">=</span> <span class="fu"><a href="index_summary.html">index_summary</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">history</span><span class="op">)</span>, indices <span class="op">=</span> <span class="va">indices</span>, period <span class="op">=</span> <span class="st">"ytd"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="co"># in US dollars</span></span></span>
 <span class="r-in"><span><span class="va">dollars</span> <span class="op">&lt;-</span> <span class="fu"><a href="convert_prices.html">convert_prices</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">history</span>, to <span class="op">=</span> <span class="st">"USD"</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">plot_performance</span><span class="op">(</span>summary <span class="op">=</span> <span class="fu"><a href="index_summary.html">index_summary</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">dollars</span><span class="op">)</span>, indices <span class="op">=</span> <span class="va">indices</span>,</span></span>
-<span class="r-in"><span>                 period <span class="op">=</span> <span class="st">"ytd"</span>, currency <span class="op">=</span> <span class="st">"USD"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plot_performance</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  summary <span class="op">=</span> <span class="fu"><a href="index_summary.html">index_summary</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">dollars</span><span class="op">)</span>, indices <span class="op">=</span> <span class="va">indices</span>,</span></span>
+<span class="r-in"><span>  period <span class="op">=</span> <span class="st">"ytd"</span>, currency <span class="op">=</span> <span class="st">"USD"</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>
