@@ -52,13 +52,25 @@ app_ui <- function(indices, analytics = FALSE, keep_alive = TRUE) {
 #' characters for the description and Open Graph tags of the page, and the
 #' screenshot of the Overview tab on GitHub for the preview image.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' app_url
+#' }
 app_url <- "https://sedzinfo-golemstockindices.share.connect.posit.cloud/"
 #' @noRd
+#' @examples
+#' \dontrun{
+#' nchar(app_description)
+#' }
 app_description <- paste(
   "Follow the major stock market indices of the Americas, Europe, Africa and Asia-Pacific:",
   "where each stands, its history, seasonality, volatility and falls."
 )
 #' @noRd
+#' @examples
+#' \dontrun{
+#' app_image
+#' }
 app_image <- "https://raw.githubusercontent.com/sedzinfo/golemstockindices/main/man/figures/stock1.png"
 ##########################################################################################
 #

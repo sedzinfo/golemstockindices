@@ -3,12 +3,20 @@
 ##########################################################################################
 #' @title Minutes before a kept price history is brought up to date
 #' @noRd
+#' @examples
+#' \dontrun{
+#' history_minutes
+#' }
 history_minutes <- 60
 ##########################################################################################
 #
 ##########################################################################################
 #' @title Address of the daily prices of Yahoo Finance
 #' @noRd
+#' @examples
+#' \dontrun{
+#' paste0(yahoo_url, "%5EGSPC")
+#' }
 yahoo_url <- "https://query1.finance.yahoo.com/v8/finance/chart/"
 ##########################################################################################
 #
@@ -17,12 +25,20 @@ yahoo_url <- "https://query1.finance.yahoo.com/v8/finance/chart/"
 #' @description Yahoo Finance refuses requests that do not look like they
 #' come from a browser.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' user_agent
+#' }
 user_agent <- "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 ##########################################################################################
 #
 ##########################################################################################
 #' @title Folder and object of the disk cache, see `disk_cache()`
 #' @noRd
+#' @examples
+#' \dontrun{
+#' ls(disk)
+#' }
 disk <- new.env(parent = emptyenv())
 ##########################################################################################
 #
@@ -246,6 +262,10 @@ parse_chart <- function(json, index, now = Sys.time()) {
 #' @description How many requests go to Yahoo Finance at once. More finish
 #' sooner, but too many in a row can make it answer 429 (too many requests).
 #' @noRd
+#' @examples
+#' \dontrun{
+#' parallel_downloads
+#' }
 parallel_downloads <- 8
 ##########################################################################################
 #

@@ -335,6 +335,10 @@ index_summary <- function(history) {
 #' and [plot_performance()] take, shortest first, with "ytd", this year,
 #' before the year.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' performance_periods
+#' }
 performance_periods <- c("day", "week", "month", "month3", "month6", "month9", "ytd", "year")
 ##########################################################################################
 #
@@ -394,6 +398,16 @@ performance_data <- function(summary, indices, period = performance_periods, cur
 #' @return A string, such as "Daily closes from Yahoo Finance, up to 6 Nov
 #'   2026; 8 Nov 2026 for Sensex".
 #' @noRd
+#' @examples
+#' \dontrun{
+#' summary <- data.frame(
+#'   label = c("S&P 500", "Nikkei 225", "DAX"),
+#'   date = as.Date(c("2026-11-06", "2026-11-06", "2026-11-05"))
+#' )
+#' indices <- data.frame(label = summary$label, region = c("US", "Asia-Pacific", "Europe"))
+#' # the index a day behind is named
+#' closes_text(summary = summary, indices = indices)
+#' }
 closes_text <- function(summary, indices) {
   dates <- summary$date
   counts <- table(format(dates))

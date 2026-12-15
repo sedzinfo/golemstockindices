@@ -7,8 +7,16 @@
 #' day, so the windows and the "1 in N days" of the analysis count trading
 #' days.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' year_days
+#' }
 year_days <- 252
 #' @noRd
+#' @examples
+#' \dontrun{
+#' month_days_default
+#' }
 month_days_default <- 21
 ##########################################################################################
 #
@@ -50,6 +58,10 @@ rolling_sum <- function(x, width) {
 }
 #' @rdname rolling_sum
 #' @keywords internal
+#' @examples
+#' # a flat series has no spread, and a window longer than the data gives NA
+#' golemstockindices:::rolling_sd(x = c(5, 5, 5, 5), width = 2)
+#' golemstockindices:::rolling_sd(x = c(5, 6), width = 3)
 rolling_sd <- function(x, width) {
   # centered first, so the sums of squares stay small and exact enough
   x <- x - mean(x)
@@ -641,35 +653,71 @@ volatility_csv <- function(analysis) {
 ##########################################################################################
 #' @title Number formats of the volatility text
 #' @noRd
+#' @examples
+#' \dontrun{
+#' fmt(x = 1234.567)
+#' fmt(x = 1234.567, digits = 0)
+#' }
 fmt <- function(x, digits = 1) formatC(x, format = "f", digits = digits, big.mark = ",")
 #' @noRd
+#' @examples
+#' \dontrun{
+#' signed(x = c(1.26, -0.5, 0), digits = 1)
+#' }
 signed <- function(x, digits = 1) {
   x <- round(x, digits)
   paste0(ifelse(x > 0, "+", ifelse(x < 0, "\u2212", "")), fmt(abs(x), digits))
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' ordinal(x = c(1, 2, 3, 4, 11, 22))
+#' }
 ordinal <- function(x) {
   x <- round(x)
   suffix <- ifelse(x %% 100 %in% 11:13, "th", c("th", "st", "nd", "rd", rep("th", 6))[x %% 10 + 1])
   paste0(x, suffix)
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' with_article(x = c("index", "fall"))
+#' }
 with_article <- function(x) paste(ifelse(grepl("^[aeiou]", x), "an", "a"), x)
 #' @noRd
+#' @examples
+#' \dontrun{
+#' and_list(x = c("DAX", "CAC 40", "FTSE 100"))
+#' and_list(x = c("DAX", "CAC 40"))
+#' }
 and_list <- function(x) {
   if (length(x) <= 2) paste(x, collapse = " and ") else paste0(paste(utils::head(x, -1), collapse = ", "), " and ", utils::tail(x, 1))
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' short_date(date = as.Date("2026-11-06"))
+#' }
 short_date <- function(date) paste(as.integer(format(date, "%d")), month.abb[as.integer(format(date, "%m"))])
 #' @title Volume of an index, as the shares traded in its stocks
 #' @noRd
+#' @examples
+#' \dontrun{
+#' volume_text(x = c(3.2e6, 1.5e9))
+#' }
 volume_text <- function(x) {
   units <- c(tn = 1e12, bn = 1e9, m = 1e6, k = 1e3)
-  i <- which(x >= units)[1]
-  paste(if (is.na(i)) fmt(x, 0) else paste0(fmt(x / units[i]), names(units)[i]), "shares")
+  vapply(x, function(value) {
+    i <- which(value >= units)[1]
+    paste(if (is.na(i)) fmt(value, 0) else paste0(fmt(value / units[i]), names(units)[i]), "shares")
+  }, character(1), USE.NAMES = FALSE)
 }
 #' @title Level of an index, in points
 #' @noRd
+#' @examples
+#' \dontrun{
+#' price_text(x = 6851.5)
+#' }
 price_text <- function(x) fmt(x, 2)
 ##########################################################################################
 #
@@ -802,7 +850,7 @@ volatility_text <- function(analysis) {
     points <- c(points, if (k <= 3) {
       sprintf(
         "Volume: %s, %s times the median of the %d trading days before; %s is %s",
-        and_list(paste(short_date(v$date), vapply(v$volume, volume_text, character(1)))),
+        and_list(paste(short_date(v$date), volume_text(v$volume))),
         and_list(fmt(v$volume_ratio)), analysis$settings$volume_days, short_date(d$date), verdict
       )
     } else {

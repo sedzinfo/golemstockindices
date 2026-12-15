@@ -14,6 +14,10 @@
 #' `sessions_us_summer` while New York is on it. Holidays, and the longer
 #' Friday lunch of Jakarta, are not known.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' vapply(exchanges, function(exchange) exchange$name, character(1))
+#' }
 exchanges <- list(
   list(
     name = "Mexico City", tz = "America/Mexico_City", sessions = "08:30-15:00", sessions_us_summer = "07:30-14:00",

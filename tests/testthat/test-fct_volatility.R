@@ -242,3 +242,7 @@ test_that("plot_forecast() draws the last closes and the forecast from the last 
 test_that("plot_forecast() says why an analysis without a model has no forecast", {
   expect_error(plot_forecast(volatility_analysis(garch_history(450))), "no forecast")
 })
+
+test_that("volume_text() writes each number of a vector in its own unit", {
+  expect_equal(volume_text(x = c(2.5e9, 950)), c("2.5bn shares", "950 shares"))
+})

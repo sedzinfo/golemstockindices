@@ -5,6 +5,11 @@
 #' @description For each period: the name of its groups, in the chart, the
 #' table and the CSV file, and the words of the text.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' names(seasonality_periods)
+#' seasonality_periods$month$groups
+#' }
 seasonality_periods <- list(
   day = list(group = "Day of the week", unit = "day", units = "days", groups = "days of the week", title = "returns by day of the week", digits = 2),
   week = list(group = "Week of the year", unit = "week", units = "weeks", groups = "weeks of the year", title = "returns by week of the year", digits = 1),
@@ -35,15 +40,32 @@ seasonality_periods <- list(
 #' @description The effects of single days, whose returns are those of the
 #' days, put in two groups by [effect_days()].
 #' @noRd
+#' @examples
+#' \dontrun{
+#' effect_day_periods
+#' }
 effect_day_periods <- c("turn", "holiday", "santa")
 #' @noRd
+#' @examples
+#' \dontrun{
+#' weekday_names
+#' }
 weekday_names <- c("Monday", "Tuesday", "Wednesday", "Thursday", "Friday")
 #' @title The years of the US presidential cycle, in the order of a term
 #' @description An election year is divisible by 4, so the year %% 4 picks
 #' the name from `cycle_years`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' cycle_names
+#' }
 cycle_names <- c("Post-election", "Midterm", "Pre-election", "Election year")
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # position 1 is the election year, as year %% 4 is 0
+#' cycle_years[2026 %% 4 + 1]
+#' }
 cycle_years <- c("Election year", "Post-election", "Midterm", "Pre-election")
 ##########################################################################################
 #
@@ -108,6 +130,11 @@ iso_week <- function(date) {
 #' @param date Dates, before 1970 too.
 #' @return Numbers, as many as `date`.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' # 5 weekdays a week: Monday 6 Jan 1970 to Monday 13 Jan 1970
+#' weekday_count(date = as.Date("1970-01-13")) - weekday_count(date = as.Date("1970-01-06"))
+#' }
 weekday_count <- function(date) {
   # days since Monday 5 January 1970; %/% and %% round down, before 1970 too
   days <- as.numeric(as.Date(date) - as.Date("1970-01-05"))
@@ -345,12 +372,26 @@ seasonality_analysis <- function(history, period = c("day", "week", "month", "ye
 ##########################################################################################
 #' @title Number formats of the seasonality text
 #' @noRd
+#' @examples
+#' \dontrun{
+#' p_text(p = 0.0004)
+#' p_text(p = 0.0345)
+#' }
 p_text <- function(p) {
   if (p < 0.001) "p < 0.001" else paste("p =", format(signif(p, 2), scientific = FALSE))
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' return_digits(period = "week")
+#' }
 return_digits <- function(period) seasonality_periods[[period]]$digits
 #' @noRd
+#' @examples
+#' \dontrun{
+#' group_label(group = "Mar", period = "month")
+#' group_label(group = 7, period = "week")
+#' }
 group_label <- function(group, period) {
   switch(period,
     week = paste("week", group),
@@ -359,6 +400,13 @@ group_label <- function(group, period) {
   )
 }
 #' @noRd
+#' @examples
+#' \dontrun{
+#' row <- data.frame(
+#'   group = "Mar", mean_pct = 1.2, median_pct = 1.5, up_pct = 60, returns = 30
+#' )
+#' group_line(row = row, period = "month")
+#' }
 group_line <- function(row, period) {
   digits <- return_digits(period)
   label <- group_label(row$group, period)

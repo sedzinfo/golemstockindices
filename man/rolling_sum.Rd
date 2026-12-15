@@ -25,5 +25,8 @@ cumulative sums, so a long history takes no time.
 \examples{
 golemstockindices:::rolling_sum(x = 1:5, width = 2)
 golemstockindices:::rolling_sd(x = c(1, 3, 2, 5, 4), width = 3)
+# a flat series has no spread, and a window longer than the data gives NA
+golemstockindices:::rolling_sd(x = c(5, 5, 5, 5), width = 2)
+golemstockindices:::rolling_sd(x = c(5, 6), width = 3)
 }
 \keyword{internal}

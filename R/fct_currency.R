@@ -5,8 +5,16 @@
 #' @description The choices of their currency pickers, and the names of the
 #' currencies in the titles of the charts.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' currency_choices
+#' }
 currency_choices <- c("Local currencies" = "local", "US dollars" = "USD", "Euros" = "EUR")
 #' @noRd
+#' @examples
+#' \dontrun{
+#' currency_names[["EUR"]]
+#' }
 currency_names <- c(USD = "US dollars", EUR = "euros")
 ##########################################################################################
 #
@@ -18,6 +26,10 @@ currency_names <- c(USD = "US dollars", EUR = "euros")
 #' months, such as that of the Brazilian real from September 2004 to February
 #' 2006, across which the last rate would be far off.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' rate_days
+#' }
 rate_days <- 7
 ##########################################################################################
 #
@@ -191,6 +203,12 @@ convert_prices <- function(history, to = c("local", "USD", "EUR"), indices = get
 #' @param converted The labels of the indices after it.
 #' @return A sentence, or `NULL` when no index was left out.
 #' @noRd
+#' @examples
+#' \dontrun{
+#' missing_rates_text(labels = c("DAX", "Bovespa", "DAX"), converted = "DAX")
+#' # NULL when nothing was left out
+#' missing_rates_text(labels = "DAX", converted = "DAX")
+#' }
 missing_rates_text <- function(labels, converted) {
   missing <- setdiff(unique(labels), unique(converted))
   if (length(missing) == 0) {
