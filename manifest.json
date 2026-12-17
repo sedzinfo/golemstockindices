@@ -2412,7 +2412,7 @@
       "checksum": "4244c26b56f58b43afdd70961e1a58ee"
     },
     "NAMESPACE": {
-      "checksum": "107b4a614c9f27b3200cf5c6fb6fe33a"
+      "checksum": "acd45f3d77ac5de989382b08600aa8c9"
     },
     "R/_disable_autoload.R": {
       "checksum": "1178c335d6c11555fd1c4ec6098dfee6"
@@ -2427,55 +2427,55 @@
       "checksum": "f560256a55e0678d23740d1b2a735f69"
     },
     "R/fct_calc.R": {
-      "checksum": "a5b388f613b7c54ac3457bbd36be3020"
+      "checksum": "087ed62c46c16d58c7122b061d5d0dad"
     },
     "R/fct_currency.R": {
-      "checksum": "a06583e3d226e0cbc1a6645115f86da5"
+      "checksum": "fcb921c27e8af2753b270c5384bf8a70"
     },
     "R/fct_data.R": {
-      "checksum": "28845dcd26c7958b956821a14e060ab9"
+      "checksum": "f6030b1d7de85a0b2b167a687e32147c"
     },
     "R/fct_drawdown.R": {
-      "checksum": "43c16561e8927c4be84efab56bd1d98c"
+      "checksum": "8ce0dbbe4e001d83c3924f0e99988f5f"
     },
     "R/fct_markets.R": {
-      "checksum": "afcab039c5aad4fd2811931e3f87883c"
+      "checksum": "72b7ac7e0d4dab962208baf6816ea874"
     },
     "R/fct_plots.R": {
-      "checksum": "6c10e97a54c4e97371758c1d960e36da"
+      "checksum": "c1f91e523f7bc13001567dbf9f3426ce"
     },
     "R/fct_seasonality.R": {
-      "checksum": "30fcd617c0efaa0ae1ab29277175f343"
+      "checksum": "bc3616f6e9861ea4ea827bcb25985ea8"
     },
     "R/fct_volatility.R": {
-      "checksum": "735aad27ae8b787721873467d80bddb3"
+      "checksum": "220824d19d8a4a2a19bac8dea7426455"
     },
     "R/mod_about.R": {
       "checksum": "18bad1e16e9b8351a6740b683b851ef5"
     },
     "R/mod_compare.R": {
-      "checksum": "aff8adcc1914acb3133a3bdea1310e16"
+      "checksum": "2c1826d630510f08b0f1e23caca1de73"
     },
     "R/mod_drawdowns.R": {
-      "checksum": "269bfb8557169f5a52b917dbacea5555"
+      "checksum": "cb13656cbaf63281f233cdcf9b625cdf"
     },
     "R/mod_overview.R": {
-      "checksum": "9c287e65909b8e60441fdfb0b5a166e1"
+      "checksum": "dc45f0aa376b3d32cab418f5d2681baf"
     },
     "R/mod_performance.R": {
-      "checksum": "63818a4f050f0d8d3bc31b2744500f15"
+      "checksum": "59a5a1174a89d9077aaa1302d8a8a6ef"
     },
     "R/mod_returns_calendar.R": {
-      "checksum": "621e196570610e14c6c45d912ff6ef1d"
+      "checksum": "11ee7cedba522927cdc51bb741bede64"
     },
     "R/mod_seasonality.R": {
-      "checksum": "27a180a83439ba5c01db53c494565ad1"
+      "checksum": "6fec032c2e4e6e49b4d3dadb33d8e0c8"
     },
     "R/mod_timeseries.R": {
-      "checksum": "7ca4481b1328594587615daa2628aa3a"
+      "checksum": "52a1f7c7235712127269c403e625a3db"
     },
     "R/mod_volatility.R": {
-      "checksum": "94a73f187685934a5c6dae88f4e0d07d"
+      "checksum": "d541a9f1010f2d783a61ca2fbf285a62"
     },
     "R/run_app.R": {
       "checksum": "f11857233cb83dcdb0815f84311c1a80"
@@ -2484,10 +2484,10 @@
       "checksum": "d99570ca6ba52e66b009e7484855e9f7"
     },
     "R/utils_download.R": {
-      "checksum": "49b4cd150296a0e8839a6e4a2cc9cda4"
+      "checksum": "4e6a1a790ed4c8984096d57cfad175e6"
     },
     "R/utils_helpers.R": {
-      "checksum": "291051f08ef5d87d304d64880844f5bd"
+      "checksum": "cfd3e9fc69813ab6cd2ca65b763ef981"
     }
   },
   "users": null
