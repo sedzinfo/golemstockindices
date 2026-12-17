@@ -1,10 +1,7 @@
 # Download the daily prices of several indices at the same time
 
 Asks Yahoo Finance for the daily prices of each index from its start
-date to now, one request per index, all sent at once (see
-[`fetch_all()`](https://sedzinfo.github.io/golemstockindices/reference/fetch_all.md)).
-A failed download is reported as a message instead of an error, and the
-other indices are still read.
+date to now.
 
 ## Usage
 
@@ -16,26 +13,40 @@ download_histories(indices, starts)
 
 - indices:
 
-  Rows of
-  [`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md).
+  rows of
+  [`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)
 
 - starts:
 
-  Dates, one per row: the first day to download.
+  dates, one per row: the first day to download
 
 ## Value
 
-A list with an element per row: the prices, as described in
+list with an element per row: the prices, as described in
 [`parse_chart()`](https://sedzinfo.github.io/golemstockindices/reference/parse_chart.md),
-or `NULL` when nothing could be downloaded.
+or `NULL` when nothing could be downloaded
+
+## Details
+
+There is one request per index, all sent at once (see
+[`fetch_all()`](https://sedzinfo.github.io/golemstockindices/reference/fetch_all.md)).
+A failed download is reported as a message instead of an error, and the
+other indices are still read.
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
+# a failed download gives a message and NULL
 golemstockindices:::download_histories(
-  indices = get_indices()[1:3, ],
-  starts = rep(Sys.Date() - 30, 3)
+  indices = get_indices()[1, ],
+  starts = Sys.Date() - 7
 )
-} # }
+#> [[1]]
+#>     label  timestamp    open    high     low   close     volume
+#> 1 S&P 500 2026-12-10 7206.08 7266.13 7038.67 7046.57 5421020000
+#> 2 S&P 500 2026-12-11 7035.73 7124.74 7029.13 7066.17 6409710000
+#> 3 S&P 500 2026-12-14 7081.46 7126.60 6983.69 6984.58 5560250000
+#> 4 S&P 500 2026-12-15 7019.08 7025.14 6893.32 6893.46 5800150000
+#> 5 S&P 500 2026-12-16 6929.51 6993.77 6885.91 6974.08 6076920000
+#> 
 ```

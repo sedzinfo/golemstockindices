@@ -1,15 +1,6 @@
 # Read the daily prices of a Yahoo Finance answer
 
-Days without a close, which Yahoo Finance has for some holidays, are
-left out, and so is the last day while its market is still open, as its
-close is not final yet. The dates are those of the exchange. Yahoo
-Finance keeps the levels with the rounding errors of single precision,
-such as 4554.97998046875 for 4554.98, so they are rounded to the 7
-significant digits single precision holds, and to at least the 2
-decimals indices are published with: 4554.98 for an index, and 0.90496
-for the euros a dollar buys (see
-[`currency_rates()`](https://sedzinfo.github.io/golemstockindices/reference/currency_rates.md)),
-which 2 decimals would turn into 0.9.
+Reads the daily prices of the JSON text that Yahoo Finance answers with.
 
 ## Usage
 
@@ -21,22 +12,37 @@ parse_chart(json, index, now = Sys.time())
 
 - json:
 
-  The JSON text of the answer.
+  JSON text of the answer
 
 - index:
 
-  One row of
-  [`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md).
+  one row of
+  [`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)
 
 - now:
 
-  The time to judge whether the market is open, now by default.
+  time to judge whether the market is open, now by default
 
 ## Value
 
-A data frame with a row per day, sorted by date: `label`, `timestamp` (a
+data frame with a row per day, sorted by date: `label`, `timestamp` (a
 Date), `open`, `high`, `low`, `close` and `volume`, or `NULL` when the
-answer has no days.
+answer has no days
+
+## Details
+
+Days without a close, which Yahoo Finance has for some holidays, are
+left out, and so is the last day while its market is still open, as its
+close is not final yet. The dates are those of the exchange. Yahoo
+Finance keeps the levels with the rounding errors of single precision,
+such as 4554.97998046875 for 4554.98, so they are rounded to the 7
+significant digits single precision holds, and to at least the 2
+decimals indices are published with: 4554.98 for an index, and 0.90496
+for the euros a dollar buys (see
+[`get_currency_rates()`](https://sedzinfo.github.io/golemstockindices/reference/get_currency_rates.md)),
+which 2 decimals would turn into 0.9. With \\v\\ a level, it is rounded
+to \\\min(\max(2, 6 - \lfloor \log\_{10} \|v\| \rfloor), 15)\\ decimals;
+the volume is rounded to whole numbers.
 
 ## Examples
 

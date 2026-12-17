@@ -1,4 +1,4 @@
-# Stock Market Indices
+# golemstockindices: an interactive explorer of the major stock market indices
 
 **[Open the live
 app](https://sedzinfo-golemstockindices.share.connect.posit.cloud/)** ·
@@ -40,6 +40,9 @@ below its all-time high.
 - **Index Comparison**: Compare up to 10 indices, each starting at 100,
   on a linear or log scale, or relative to one of them, such as the
   Nasdaq-100 against the S&P 500
+- **Currency Conversion**: Show the indices in US dollars or euros
+  instead of the money of their shares, with the exchange rates from
+  Yahoo Finance
 - **Returns Calendar**: Monthly returns by year
 - **Seasonality**: Whether some days of the week, weeks of the year,
   months or years of the US presidential cycle bring better returns than
@@ -82,7 +85,13 @@ installs the packages golemstockindices needs.
 
 #### From R-universe (recommended)
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(`` `` ``"golemstockindices"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
+
+install.packages(
+  "golemstockindices",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
 
 [R-universe](https://sedzinfo.r-universe.dev/golemstockindices) builds
 golemstockindices from this repository after every change, ready to
@@ -91,7 +100,11 @@ needs.
 
 #### From GitHub
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"sedzinfo/golemstockindices"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("sedzinfo/golemstockindices")
+```
 
 #### From the release tarball
 
@@ -100,7 +113,11 @@ release](https://github.com/sedzinfo/golemstockindices/releases/tag/latest)
 has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`pak`](https://pak.r-lib.org/reference/pak.html)`(``"url::https://github.com/sedzinfo/golemstockindices/releases/download/latest/golemstockindices_0.1.0.tar.gz"``)`
+``` r
+
+install.packages("pak")   # once
+pak::pak("url::https://github.com/sedzinfo/golemstockindices/releases/download/latest/golemstockindices_0.1.0.tar.gz")
+```
 
 #### From a clone of the repository
 
@@ -111,19 +128,90 @@ plain clone with [Git](https://git-scm.com/downloads) has everything:
 git clone https://github.com/sedzinfo/golemstockindices.git
 ```
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"pak"``)`` ``# once`` ``pak``::`[`local_install`](https://pak.r-lib.org/reference/local_install.html)`(``"path/to/golemstockindices"``)`
+``` r
+
+install.packages("pak")   # once
+pak::local_install("path/to/golemstockindices")
+```
 
 ## Usage
 
+### Start the app
+
 Launch the Shiny app with just two lines of code:
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemstockindices`](https://sedzinfo.github.io/golemstockindices/)`)`` `[`run_app`](https://sedzinfo.github.io/golemstockindices/reference/run_app.md)`(``)`
+``` r
+
+library(golemstockindices)
+run_app()
+```
 
 The application will open in your default web browser. No API key is
 needed. Any
 [`shiny::shinyApp()`](https://shiny.posit.co/r/reference/shiny/latest/shinyapp.html)
 option can be passed on, for example
 `run_app(options = list(port = 8080))`.
+
+### Use the functions in R
+
+The data, calculations and charts of the app are also available as
+functions, for scripts and R Markdown reports:
+
+``` r
+
+library(golemstockindices)
+
+# the indices, and where each stands
+get_indices()
+histories <- get_history(labels = get_indices()$label, start_date = as.Date("1900-01-01"))
+overview_table(summary = compute_index_summary(history = histories))
+
+# one index since 2020: candlestick chart and monthly returns
+spx <- get_history(labels = "S&P 500", start_date = as.Date("2020-01-01"))
+plot_timeseries(history = spx)
+# with the Bollinger bands and the RSI
+plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
+plot_returns_calendar(calendar = compute_monthly_returns(history = spx), label = "S&P 500", mode = "dark")
+
+# the whole history of the S&P 500, since 1927
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1900-01-01"))
+
+# are some days, months or years of the presidential cycle better than others?
+seasons <- compute_seasonality_analysis(history = spx, period = "year")
+seasonality_text(analysis = seasons)
+plot_seasonality(analysis = seasons)
+
+# calendar effects: "turn" of the month, days before a "holiday", "santa" rally, Sell in May ("half")
+seasonality_text(analysis = compute_seasonality_analysis(history = spx, period = "turn"))
+
+# is the recent volatility normal? (needs more than a year of history)
+analysis <- compute_volatility_analysis(history = spx)
+volatility_text(analysis = analysis)
+analysis$forecast$days   # the 95% range of the next 5 closes
+plot_volatility(analysis = analysis)
+
+# how far below its all-time high, against its earlier falls
+falls <- compute_drawdown_analysis(history = spx)
+drawdown_text(analysis = falls)
+plot_drawdowns(analysis = falls)
+
+# several indices over the last year, starting at 100
+history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
+plot_compare(prices = compute_normalized_prices(history = history))
+
+# the same, relative to the S&P 500: above 100, better than the S&P 500
+relative <- compute_relative_prices(prices = compute_normalized_prices(history = history), base = "S&P 500")
+plot_compare(prices = relative, base = "S&P 500")
+
+# the same indices in euros instead of the money of their shares
+euros <- convert_prices(history = history, to = "EUR")
+plot_compare(prices = compute_normalized_prices(history = euros), currency = "EUR")
+```
+
+Indices are picked by their label, such as `"S&P 500"`, and
+[`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)
+lists all of them with their Yahoo Finance symbols. The histories are
+kept on disk between R sessions (see [Data Source](#data-source)).
 
 ## Screenshots
 
@@ -217,18 +305,6 @@ How far the S&P 500 is below its all-time high and its 12 falls of 20%
 or more since 1927, on a log-scale chart, a chart of the distance from
 the high and a table of the falls
 
-## Using the Functions in R
-
-The data, calculations and charts of the app are also available as
-functions, for scripts and R Markdown reports:
-
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemstockindices`](https://sedzinfo.github.io/golemstockindices/)`)`` `` ``# the indices, and where each stands`` `[`get_indices`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)`(``)`` ``all`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` `[`get_indices`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)`(``)``$``label``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1900-01-01"``)``)`` `[`overview_table`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)`(``summary ``=`` `[`index_summary`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)`(``history ``=`` ``all``)``)`` `` ``# one index since 2020: candlestick chart and monthly returns`` ``spx`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` ``"S&P 500"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"2020-01-01"``)``)`` `[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``history ``=`` ``spx``)`` ``# with the Bollinger bands and the RSI`` `[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``history ``=`` ``spx``, bollinger ``=`` ``TRUE``, show_rsi ``=`` ``TRUE``)`` `[`plot_returns_calendar`](https://sedzinfo.github.io/golemstockindices/reference/plot_returns_calendar.md)`(``calendar ``=`` `[`monthly_returns`](https://sedzinfo.github.io/golemstockindices/reference/monthly_returns.md)`(``history ``=`` ``spx``)``, label ``=`` ``"S&P 500"``, mode ``=`` ``"dark"``)`` `` ``# the whole history of the S&P 500, since 1927`` ``spx`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` ``"S&P 500"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1900-01-01"``)``)`` `` ``# are some days, months or years of the presidential cycle better than others?`` ``seasons`` ``<-`` `[`seasonality_analysis`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_analysis.md)`(``history ``=`` ``spx``, period ``=`` ``"year"``)`` `[`seasonality_text`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_text.md)`(``analysis ``=`` ``seasons``)`` `[`plot_seasonality`](https://sedzinfo.github.io/golemstockindices/reference/plot_seasonality.md)`(``analysis ``=`` ``seasons``)`` `` ``# calendar effects: "turn" of the month, days before a "holiday", "santa" rally, Sell in May ("half")`` `[`seasonality_text`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_text.md)`(``analysis ``=`` `[`seasonality_analysis`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_analysis.md)`(``history ``=`` ``spx``, period ``=`` ``"turn"``)``)`` `` ``# is the recent volatility normal? (needs more than a year of history)`` ``analysis`` ``<-`` `[`volatility_analysis`](https://sedzinfo.github.io/golemstockindices/reference/volatility_analysis.md)`(``history ``=`` ``spx``)`` `[`volatility_text`](https://sedzinfo.github.io/golemstockindices/reference/volatility_text.md)`(``analysis ``=`` ``analysis``)`` ``analysis``$``forecast``$``days`` ``# the 95% range of the next 5 closes`` `[`plot_volatility`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)`(``analysis ``=`` ``analysis``)`` `` ``# how far below its all-time high, against its earlier falls`` ``falls`` ``<-`` `[`drawdown_analysis`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_analysis.md)`(``history ``=`` ``spx``)`` `[`drawdown_text`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_text.md)`(``analysis ``=`` ``falls``)`` `[`plot_drawdowns`](https://sedzinfo.github.io/golemstockindices/reference/plot_drawdowns.md)`(``analysis ``=`` ``falls``)`` `` ``# several indices over the last year, starting at 100`` ``history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"S&P 500"``, ``"Euro Stoxx 50"``, ``"Nikkei 225"``)``)`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` `[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history ``=`` ``history``)``)`` `` ``# the same, relative to the S&P 500: above 100, better than the S&P 500`` ``relative`` ``<-`` `[`relative_prices`](https://sedzinfo.github.io/golemstockindices/reference/relative_prices.md)`(``prices ``=`` `[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history ``=`` ``history``)``, base ``=`` ``"S&P 500"``)`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` ``relative``, base ``=`` ``"S&P 500"``)`
-
-Indices are picked by their label, such as `"S&P 500"`, and
-[`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)
-lists all of them with their Yahoo Finance symbols. The histories are
-kept on disk between R sessions (see [Data Source](#data-source)).
-
 ## Application Overview
 
 ### Overview Tab
@@ -276,6 +352,7 @@ kept on disk between R sessions (see [Data Source](#data-source)).
 - Switch between a linear and a log scale
 - Show the indices relative to one of them: a line that rises did better
   than that index
+- Pick the currency: the money of each index, US dollars or euros
 
 ### Returns Calendar Tab
 
@@ -334,6 +411,7 @@ This package relies on several R packages:
 - `DT` - Interactive tables
 - `shinycssloaders` - Loading spinners
 - `curl` and `jsonlite` - Downloads from Yahoo Finance
+- `htmlwidgets` - Saving the charts
 - `cachem` - The histories kept on disk
 
 All dependencies will be automatically installed with the package.
@@ -356,6 +434,12 @@ Markets close at weekends and on holidays, so the histories have a price
 for each trading day of the index’s exchange, on the exchange’s own
 dates. The last day counts once its exchange has closed.
 
+## Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to
+check the [issues
+page](https://github.com/sedzinfo/golemstockindices/issues).
+
 ## Development
 
 The package follows the layout of a
@@ -374,8 +458,13 @@ trading days:
 | `R/fct_seasonality.R` | The returns by day, week, month and year of the presidential cycle, and their text |
 | `R/fct_volatility.R` | The volatility analysis, with its GARCH model, forecast and value at risk, and its text |
 | `R/fct_drawdown.R` | The falls from the all-time high and their text |
+| `R/fct_currency.R` | The exchange rates and the conversion of prices |
+| `R/fct_markets.R` | Which exchanges are open, and the strip and table of them |
 | `R/fct_plots.R` | The plotly charts and the tables |
-| `R/utils_helpers.R` | Color scales and light/dark mode helpers |
+| `R/utils_helpers.R` | Colors, light/dark mode helpers and the summary cards |
+| `R/utils_analytics.R` | `shared_css()` for the shared stylesheet, and the cookie banner and Google Analytics |
+| `R/utils_download.R` | The CSV download buttons |
+| `R/app_config.R` | Paths inside the installed package |
 | `inst/app/www/` | Favicon, styles and the keep-alive script |
 | `inst/app/about.md` | The text of the About tab |
 | `tests/testthat/` | Tests, which run offline on small sample data |
@@ -403,11 +492,27 @@ the files the app needs.
   `rsconnect::deployApp(appName = "golemstockindices")` from the package
   folder.
 
-## Contributing
+## Acknowledgments
 
-Contributions, issues, and feature requests are welcome! Feel free to
-check the [issues
-page](https://github.com/sedzinfo/golemstockindices/issues).
+The daily prices and exchange rates are from [Yahoo
+Finance](https://finance.yahoo.com/), used for personal exploration of
+market data: see Data Source. The Bollinger bands, the RSI, the GARCH
+model and the Kupiec test follow the sources under References. The
+analysis code is adapted from
+[golemcrypto](https://github.com/sedzinfo/golemcrypto).
+
+## References
+
+- Bollerslev, T. (1986). Generalized autoregressive conditional
+  heteroskedasticity. *Journal of Econometrics*, 31(3), 307-327.
+- Bollinger, J. (2001). *Bollinger on Bollinger Bands*. McGraw-Hill.
+- Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion
+  variance analysis. *Journal of the American Statistical Association*,
+  47(260), 583-621.
+- Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk
+  measurement models. *Journal of Derivatives*, 3(2), 73-84.
+- Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*.
+  Trend Research.
 
 ------------------------------------------------------------------------
 
@@ -430,71 +535,71 @@ Status](https://img.shields.io/github/actions/workflow/status/sedzinfo/golemstoc
 - [`get_history()`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)
   : Get the daily price history of indices
 - [`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)
-  : The stock market indices of the app
+  : Get the stock market indices of the app
 
 ## Calculations
 
-- [`bollinger_bands()`](https://sedzinfo.github.io/golemstockindices/reference/bollinger_bands.md)
-  : Bollinger bands of prices
+- [`compute_bollinger_bands()`](https://sedzinfo.github.io/golemstockindices/reference/compute_bollinger_bands.md)
+  : Compute the Bollinger bands of prices
 - [`convert_prices()`](https://sedzinfo.github.io/golemstockindices/reference/convert_prices.md)
   : Convert the prices of indices to one currency
-- [`drawdown()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown.md)
-  : Drawdown of prices
-- [`drawdown_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_analysis.md)
-  : Drawdown analysis of an index
-- [`drawdown_episodes()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_episodes.md)
-  : Falls of the price from its all-time high
+- [`compute_drawdown()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown.md)
+  : Compute the drawdown of prices
+- [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_analysis.md)
+  : Analyze the drawdowns of an index
+- [`compute_drawdown_episodes()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_episodes.md)
+  : Find the falls of the price from its all-time high
 - [`drawdown_text()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_text.md)
-  : The drawdown analysis in words
-- [`index_summary()`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)
-  : Where each index stands
-- [`market_status()`](https://sedzinfo.github.io/golemstockindices/reference/market_status.md)
-  : Which exchanges are open
-- [`monthly_returns()`](https://sedzinfo.github.io/golemstockindices/reference/monthly_returns.md)
-  : Monthly returns of an index
-- [`moving_average()`](https://sedzinfo.github.io/golemstockindices/reference/moving_average.md)
-  : Moving average of prices
-- [`normalize_prices()`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)
+  : Write the drawdown analysis in words
+- [`compute_index_summary()`](https://sedzinfo.github.io/golemstockindices/reference/compute_index_summary.md)
+  : Compute where each index stands
+- [`compute_market_status()`](https://sedzinfo.github.io/golemstockindices/reference/compute_market_status.md)
+  : Compute which exchanges are open
+- [`compute_monthly_returns()`](https://sedzinfo.github.io/golemstockindices/reference/compute_monthly_returns.md)
+  : Compute monthly returns of an index
+- [`compute_moving_average()`](https://sedzinfo.github.io/golemstockindices/reference/compute_moving_average.md)
+  : Compute the moving average of prices
+- [`compute_normalized_prices()`](https://sedzinfo.github.io/golemstockindices/reference/compute_normalized_prices.md)
   : Normalize close prices to 100
-- [`relative_prices()`](https://sedzinfo.github.io/golemstockindices/reference/relative_prices.md)
-  : Normalized prices relative to one of the indices
-- [`rsi()`](https://sedzinfo.github.io/golemstockindices/reference/rsi.md)
-  : Relative strength index of prices
-- [`seasonal_returns()`](https://sedzinfo.github.io/golemstockindices/reference/seasonal_returns.md)
-  : The return of each complete period of an index
-- [`seasonality_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_analysis.md)
-  : Seasonality analysis of an index
+- [`compute_relative_prices()`](https://sedzinfo.github.io/golemstockindices/reference/compute_relative_prices.md)
+  : Compute prices relative to one index
+- [`compute_rsi()`](https://sedzinfo.github.io/golemstockindices/reference/compute_rsi.md)
+  : Compute the relative strength index of prices
+- [`compute_seasonal_returns()`](https://sedzinfo.github.io/golemstockindices/reference/compute_seasonal_returns.md)
+  : Compute the returns of the complete periods of an index
+- [`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_seasonality_analysis.md)
+  : Analyze the seasonality of an index
 - [`seasonality_text()`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_text.md)
-  : The seasonality analysis in words
-- [`volatility_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/volatility_analysis.md)
-  : Volatility analysis of an index
+  : Write the seasonality analysis in words
+- [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_volatility_analysis.md)
+  : Analyze the volatility of an index
 - [`volatility_text()`](https://sedzinfo.github.io/golemstockindices/reference/volatility_text.md)
-  : The volatility analysis in words
+  : Describe the volatility analysis in words
 
 ## Charts and tables
 
 - [`drawdown_table()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_table.md)
-  : Table of the falls of an index
+  : Tabulate the falls of an index
 - [`overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)
-  : Table of where the indices stand
+  : Tabulate where the indices stand
 - [`plot_compare()`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)
-  : Line chart of normalized close prices
+  : Plot normalized close prices
 - [`plot_drawdowns()`](https://sedzinfo.github.io/golemstockindices/reference/plot_drawdowns.md)
-  : Drawdown chart of an index
+  : Plot the falls of an index
 - [`plot_performance()`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)
-  : Performance of the indices over a period
+  : Plot the performance of the indices over a period
 - [`plot_returns_calendar()`](https://sedzinfo.github.io/golemstockindices/reference/plot_returns_calendar.md)
-  : Heatmap of monthly returns by year
+  : Plot monthly returns by year
 - [`plot_seasonality()`](https://sedzinfo.github.io/golemstockindices/reference/plot_seasonality.md)
-  : Seasonality chart of an index
+  : Plot the seasonality of an index
 - [`plot_timeseries()`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)
-  : Candlestick chart of an index's prices
+  : Plot an index as candlesticks
 - [`plot_forecast()`](https://sedzinfo.github.io/golemstockindices/reference/plot_forecast.md)
-  : Forecast chart of an index
+  : Plot the forecast of an index
 - [`plot_volatility()`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)
-  : Volatility chart of an index
+  : Plot the volatility of an index
 - [`seasonality_table()`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_table.md)
-  : Table of the seasonality of an index
+  : Tabulate the seasonality of an index
 
 # Articles
 

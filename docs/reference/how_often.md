@@ -1,6 +1,7 @@
-# How often something happens, in words
+# Describe how often something happens
 
-How often something happens, in words
+Describes a frequency in words, such as "about 3 times a year" or "about
+once every 4 years".
 
 ## Usage
 
@@ -12,12 +13,11 @@ how_often(per_year)
 
 - per_year:
 
-  Times a year.
+  times a year
 
 ## Value
 
-A character string such as "about 3 times a year" or "about once every 4
-years".
+character vector
 
 ## Examples
 

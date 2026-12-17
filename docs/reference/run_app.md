@@ -27,15 +27,15 @@ run_app(analytics = FALSE, keep_alive = TRUE, ...)
 
 - ...:
 
-  Further arguments passed to
+  further arguments passed to
   [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html),
   for example `options = list(port = 8080)`.
 
 ## Value
 
-A [`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html)
-object. Printing it, or calling `run_app()` at the console, opens the
-app in the browser.
+[`shiny::shinyApp()`](https://rdrr.io/pkg/shiny/man/shinyApp.html)
+object, which opens the app in the browser when printed, or when
+`run_app()` is called at the console
 
 ## Details
 
@@ -103,8 +103,10 @@ needed, but an internet connection is.
 ## Examples
 
 ``` r
-if (interactive()) run_app()
+if (FALSE) { # interactive()
+run_app()
 
 # on a fixed port
-if (interactive()) run_app(options = list(port = 8080))
+run_app(options = list(port = 8080))
+}
 ```

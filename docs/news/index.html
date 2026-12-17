@@ -39,11 +39,61 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="development version" id="golemstockindices-development-version">golemstockindices (development version)<a class="anchor" aria-label="anchor" href="#golemstockindices-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>Exported functions were renamed to follow the naming rules, and the old names are gone:
+<ul><li>
+<code>bollinger_bands()</code> -&gt; <code><a href="../reference/compute_bollinger_bands.html">compute_bollinger_bands()</a></code>
+</li>
+<li>
+<code>drawdown()</code> -&gt; <code><a href="../reference/compute_drawdown.html">compute_drawdown()</a></code>
+</li>
+<li>
+<code>drawdown_analysis()</code> -&gt; <code><a href="../reference/compute_drawdown_analysis.html">compute_drawdown_analysis()</a></code>
+</li>
+<li>
+<code>drawdown_episodes()</code> -&gt; <code><a href="../reference/compute_drawdown_episodes.html">compute_drawdown_episodes()</a></code>
+</li>
+<li>
+<code>index_summary()</code> -&gt; <code><a href="../reference/compute_index_summary.html">compute_index_summary()</a></code>
+</li>
+<li>
+<code>market_status()</code> -&gt; <code><a href="../reference/compute_market_status.html">compute_market_status()</a></code>
+</li>
+<li>
+<code>monthly_returns()</code> -&gt; <code><a href="../reference/compute_monthly_returns.html">compute_monthly_returns()</a></code>
+</li>
+<li>
+<code>moving_average()</code> -&gt; <code><a href="../reference/compute_moving_average.html">compute_moving_average()</a></code>
+</li>
+<li>
+<code>normalize_prices()</code> -&gt; <code><a href="../reference/compute_normalized_prices.html">compute_normalized_prices()</a></code>
+</li>
+<li>
+<code>relative_prices()</code> -&gt; <code><a href="../reference/compute_relative_prices.html">compute_relative_prices()</a></code>
+</li>
+<li>
+<code>rsi()</code> -&gt; <code><a href="../reference/compute_rsi.html">compute_rsi()</a></code>
+</li>
+<li>
+<code>seasonal_returns()</code> -&gt; <code><a href="../reference/compute_seasonal_returns.html">compute_seasonal_returns()</a></code>
+</li>
+<li>
+<code>seasonality_analysis()</code> -&gt; <code><a href="../reference/compute_seasonality_analysis.html">compute_seasonality_analysis()</a></code>
+</li>
+<li>
+<code>volatility_analysis()</code> -&gt; <code><a href="../reference/compute_volatility_analysis.html">compute_volatility_analysis()</a></code>
+</li>
+</ul></li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="golemstockindices-010">golemstockindices 0.1.0<a class="anchor" aria-label="anchor" href="#golemstockindices-010"></a></h2>
 <ul><li>First version: a ‘shiny’ app for exploring 44 major stock market indices of the US (S&amp;P 500, Dow Jones, Nasdaq Composite, NYSE Composite, Russell 2000), the rest of the Americas (S&amp;P/TSX Composite, Bovespa, IPC Mexico), Europe (STOXX Europe 600, Euro Stoxx 50, FTSE 100, DAX, CAC 40, IBEX 35, FTSE MIB, SMI, Euronext 100, BEL 20, AEX, ATX, ISEQ All Share, PSI, OMX Stockholm 30, OMX Copenhagen 25, OMX Helsinki 25, OSEBX, OMX Tallinn, OMX Riga, OMX Vilnius, Athens General, BIST 100) and Asia-Pacific (Nikkei 225, Shanghai Composite, Hang Seng, KOSPI, Taiwan Weighted, Sensex, Straits Times, ASX 200, All Ordinaries, NZX 50, IDX Composite, FTSE Bursa Malaysia KLCI), and the VIX, with daily prices from Yahoo Finance and no API key. The Bovespa starts in 1995, after Brazil’s hyperinflation. Start it with <code><a href="../reference/run_app.html">run_app()</a></code>.</li>
 <li>Tabs:
 <ul><li>
-<strong>Overview</strong> shows which exchanges are open now and where every index stands (its last close with a line of its last year, the change on the day, this year and over a year, and how far it is below its all-time high). <code><a href="../reference/market_status.html">market_status()</a></code>, <code><a href="../reference/index_summary.html">index_summary()</a></code> and <code><a href="../reference/overview_table.html">overview_table()</a></code> do the same from R.</li>
+<strong>Overview</strong> shows which exchanges are open now and where every index stands (its last close with a line of its last year, the change on the day, this year and over a year, and how far it is below its all-time high). <code>market_status()</code>, <code>index_summary()</code> and <code><a href="../reference/overview_table.html">overview_table()</a></code> do the same from R.</li>
 <li>
 <strong>Performance</strong> charts the indices side by side over a day, a week, 1, 3, 6 or 9 months, this year or a year, the best at the top. <code><a href="../reference/plot_performance.html">plot_performance()</a></code> does the same from R.</li>
 <li>
@@ -65,20 +115,21 @@
 <li>Six more indices: the Nasdaq-100, the FTSE All-Share, the FTSE/JSE Top 40 of South Africa, in a new Africa group, the Shenzhen Component, the Hang Seng China Enterprises and KOSDAQ (55 in all), with the exchanges of Johannesburg and Shenzhen in the strip of the Overview. Yahoo Finance has too little history of the MERVAL, the Tadawul, the CSI 300, the SET and the PSEi (from a day to a few months), and leaves out the Sunday sessions of Tel Aviv, so they are not included.</li>
 <li>The prices of the indices are downloaded at the same time (8 requests at once) instead of one after the other, so the Overview opens in about 4 seconds the first time instead of 13, and in about 2 instead of 6 when the kept prices are more than an hour old.</li>
 <li>The analysis code comes from golemcrypto, adapted to markets that close at weekends and on holidays: the windows count trading days, a year is 252 of them, a day’s return runs from the trading day before, and the forecast skips weekends.</li>
-<li>The data, calculations and charts can be used directly from R: <code><a href="../reference/get_indices.html">get_indices()</a></code>, <code><a href="../reference/get_history.html">get_history()</a></code>, <code><a href="../reference/index_summary.html">index_summary()</a></code>, <code><a href="../reference/normalize_prices.html">normalize_prices()</a></code>, <code><a href="../reference/monthly_returns.html">monthly_returns()</a></code>, <code><a href="../reference/seasonality_analysis.html">seasonality_analysis()</a></code>, <code><a href="../reference/volatility_analysis.html">volatility_analysis()</a></code>, <code><a href="../reference/drawdown_analysis.html">drawdown_analysis()</a></code>, their <code>*_text()</code> functions, and the <code>plot_*()</code> and <code>*_table()</code> functions.</li>
+<li>The data, calculations and charts can be used directly from R: <code><a href="../reference/get_indices.html">get_indices()</a></code>, <code><a href="../reference/get_history.html">get_history()</a></code>, <code>index_summary()</code>, <code>normalize_prices()</code>, <code>monthly_returns()</code>, <code>seasonality_analysis()</code>, <code>volatility_analysis()</code>, <code>drawdown_analysis()</code>, their <code>*_text()</code> functions, and the <code>plot_*()</code> and <code>*_table()</code> functions.</li>
 <li>Each index’s history is downloaded once and kept on disk between R sessions; after an hour only its last two weeks are downloaded again. Set <code>options(stockindices.cache_dir = )</code> to keep it elsewhere.</li>
 <li>
 <code>run_app(analytics = TRUE)</code> adds Google Analytics, through the cookie banner of the sedzinfo.github.io sites, which loads it only after the visitor accepts; <code>app.R</code> turns it on for the public deployment.</li>
 <li>
-<strong>Seasonality</strong> also tests four calendar effects against the rest: the turn of the month (the last trading day of a month and the first 3 of the next), the days before a holiday, the Santa rally (the last 5 trading days of December and the first 2 of January) and Sell in May (May to October against November to April). <code><a href="../reference/effect_days.html">effect_days()</a></code> puts the days in or out of an effect.</li>
+<strong>Seasonality</strong> also tests four calendar effects against the rest: the turn of the month (the last trading day of a month and the first 3 of the next), the days before a holiday, the Santa rally (the last 5 trading days of December and the first 2 of January) and Sell in May (May to October against November to April). <code>effect_days()</code> puts the days in or out of an effect.</li>
 <li>
-<strong>Compare</strong> can show the indices relative to one of them, picked under “Relative to”: the ratio of their lines, so a line that rises beat the base, such as the Nasdaq-100 against the S&amp;P 500. <code><a href="../reference/relative_prices.html">relative_prices()</a></code> does the same from R, and <code>plot_compare(base = )</code> draws it.</li>
+<strong>Compare</strong> can show the indices relative to one of them, picked under “Relative to”: the ratio of their lines, so a line that rises beat the base, such as the Nasdaq-100 against the S&amp;P 500. <code>relative_prices()</code> does the same from R, and <code>plot_compare(base = )</code> draws it.</li>
 <li>
-<strong>Overview</strong> has four more columns: the current run of rises or falls, and how far the last close is from its 200-day average and from its 52-week low and high. <code><a href="../reference/index_summary.html">index_summary()</a></code> returns them as <code>streak</code>, <code>average200</code> and <code>from_average200_pct</code>, <code>low52</code> and <code>from_low52_pct</code>, and <code>high52</code> and <code>from_high52_pct</code>.</li>
+<strong>Overview</strong> has four more columns: the current run of rises or falls, and how far the last close is from its 200-day average and from its 52-week low and high. <code>index_summary()</code> returns them as <code>streak</code>, <code>average200</code> and <code>from_average200_pct</code>, <code>low52</code> and <code>from_low52_pct</code>, and <code>high52</code> and <code>from_high52_pct</code>.</li>
 <li>
-<strong>Timeseries</strong> can add the 20-day Bollinger bands and a panel of the 14-day RSI, from two boxes above the chart. <code><a href="../reference/bollinger_bands.html">bollinger_bands()</a></code>, <code><a href="../reference/rsi.html">rsi()</a></code> and <code>plot_timeseries(bollinger = , show_rsi = )</code> do the same from R.</li>
+<strong>Timeseries</strong> can add the 20-day Bollinger bands and a panel of the 14-day RSI, from two boxes above the chart. <code>bollinger_bands()</code>, <code>rsi()</code> and <code>plot_timeseries(bollinger = , show_rsi = )</code> do the same from R.</li>
 </ul></div>
-  </main></div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">

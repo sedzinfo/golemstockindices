@@ -1,7 +1,7 @@
 # Stop when a price history holds more than one index
 
-For the functions that work on one index at a time, so that a history of
-several indices gives a clear error instead of a wrong result.
+Stops with a clear error when a history of several indices reaches a
+function that works on one index at a time.
 
 ## Usage
 
@@ -13,12 +13,16 @@ check_one_index(history)
 
 - history:
 
-  Price history from
-  [`get_history()`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md).
+  price history from
+  [`get_history()`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)
 
 ## Value
 
-`history`, invisibly, when it holds at most one index.
+`history`, invisibly, when it holds at most one index
+
+## Details
+
+Without the check, such a history would give a wrong result.
 
 ## Examples
 

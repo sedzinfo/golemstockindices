@@ -16,9 +16,17 @@ shows the table and the chart that put all the indices side by side.
 
 ## Install and load the package
 
-[`install.packages`](https://rdrr.io/r/utils/install.packages.html)`(``"golemstockindices"``,`` `` repos ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"https://sedzinfo.r-universe.dev"``, ``"https://cloud.r-project.org"``)`` ``)`
+``` r
 
-[`library`](https://rdrr.io/r/base/library.html)`(`[`golemstockindices`](https://sedzinfo.github.io/golemstockindices/)`)`
+install.packages("golemstockindices",
+  repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
+)
+```
+
+``` r
+
+library(golemstockindices)
+```
 
 The prices need no API key. They come from Yahoo Finance.
 
@@ -29,7 +37,22 @@ Indices are picked by their label, such as `"S&P 500"`.
 lists them, with the `label` of each, its `region`, the `currency` of
 the shares in it and its `type`:
 
-`indices`` ``<-`` `[`get_indices`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md)`(``)`` `[`table`](https://rdrr.io/r/base/table.html)`(``indices``$``region``)`` ``#> `` ``#> Africa Americas Asia-Pacific Europe US `` ``#> 1 3 15 29 7`` `[`head`](https://rdrr.io/r/utils/head.html)`(``indices``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"region"``, ``"currency"``, ``"type"``)``]``)`` ``#> label region currency type`` ``#> 1 S&P 500 US USD price`` ``#> 2 Dow Jones US USD price`` ``#> 3 Nasdaq Composite US USD price`` ``#> 4 Nasdaq-100 US USD price`` ``#> 5 NYSE Composite US USD price`` ``#> 6 Russell 2000 US USD price`
+``` r
+
+indices <- get_indices()
+table(indices$region)
+#> 
+#>       Africa     Americas Asia-Pacific       Europe           US 
+#>            1            3           15           29            7
+head(indices[, c("label", "region", "currency", "type")])
+#>              label region currency  type
+#> 1          S&P 500     US      USD price
+#> 2        Dow Jones     US      USD price
+#> 3 Nasdaq Composite     US      USD price
+#> 4       Nasdaq-100     US      USD price
+#> 5   NYSE Composite     US      USD price
+#> 6     Russell 2000     US      USD price
+```
 
 The `type` is `"price"` for an index that leaves out the dividends of
 its companies, such as the S&P 500, and `"total return"` for one that
@@ -44,7 +67,18 @@ downloads the daily prices of one or more indices from a start date on,
 a year ago by default. They are in index points, and there is a row per
 day on which the exchange traded:
 
-`spx`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` ``"S&P 500"``, start_date ``=`` `[`as.Date`](https://rdrr.io/r/base/as.Date.html)`(``"1990-01-01"``)``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``spx``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"timestamp"``, ``"open"``, ``"high"``, ``"low"``, ``"close"``, ``"volume"``)``]``)`` ``#> label timestamp open high low close volume`` ``#> 9300 S&P 500 2026-12-04 7351.69 7372.14 7269.20 7297.07 4973020000`` ``#> 9301 S&P 500 2026-12-07 7259.10 7265.63 7200.67 7222.54 5126310000`` ``#> 9302 S&P 500 2026-12-08 7235.29 7270.10 7204.89 7257.08 4994790000`` ``#> 9303 S&P 500 2026-12-09 7239.39 7287.51 7157.31 7258.07 5412050000`` ``#> 9304 S&P 500 2026-12-10 7206.08 7266.13 7038.67 7046.57 5421020000`` ``#> 9305 S&P 500 2026-12-11 7035.73 7124.74 7029.13 7066.17 6409710000`
+``` r
+
+spx <- get_history(labels = "S&P 500", start_date = as.Date("1990-01-01"))
+tail(spx[, c("label", "timestamp", "open", "high", "low", "close", "volume")])
+#>        label  timestamp    open    high     low   close     volume
+#> 9303 S&P 500 2026-12-09 7239.39 7287.51 7157.31 7258.07 5412050000
+#> 9304 S&P 500 2026-12-10 7206.08 7266.13 7038.67 7046.57 5421020000
+#> 9305 S&P 500 2026-12-11 7035.73 7124.74 7029.13 7066.17 6409710000
+#> 9306 S&P 500 2026-12-14 7081.46 7126.60 6983.69 6984.58 5560250000
+#> 9307 S&P 500 2026-12-15 7019.08 7025.14 6893.32 6893.46 5800150000
+#> 9308 S&P 500 2026-12-16 6929.51 6993.77 6885.91 6974.08 6076920000
+```
 
 Each index’s prices are kept on disk between R sessions. Once they are
 more than an hour old, only the last two weeks are downloaded again, so
@@ -59,7 +93,10 @@ candles, with a line through the close and its 50- and 200-day moving
 averages. The smaller charts underneath show the trading volume and the
 drawdown: how far the price is below its all-time high so far.
 
-[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``history ``=`` ``spx``)`
+``` r
+
+plot_timeseries(history = spx)
+```
 
 Zoom with the range buttons (1 year, 6 months, 7 days, …) or the slider
 under the chart. The Linear and Log buttons switch the axis of the
@@ -76,31 +113,74 @@ Choose other moving averages with `averages`, or none with
 `show_drawdown = FALSE`. A chart of a long history is large, so this one
 is not drawn here, to keep the page light:
 
-[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``history ``=`` ``spx``, averages ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``20``, ``100``)``, show_drawdown ``=`` ``FALSE``)`
+``` r
+
+plot_timeseries(history = spx, averages = c(20, 100), show_drawdown = FALSE)
+```
 
 `bollinger = TRUE` adds the Bollinger bands around the prices: the
 20-day average and two standard deviations of the last 20 closes above
 and below it. `show_rsi = TRUE` adds a panel under the prices with the
 14-day relative strength index, from 0 to 100, with dashed lines at 30
-and 70:
+and 70. With \bar{c}\_{20,t} and \mathrm{sd}\_{20,t} the average and the
+standard deviation of the last 20 closes (the standard deviation divides
+by 20, as Bollinger defined it), and \bar{u}\_t and \bar{d}\_t the
+average rise and the average fall of the last 14 days, smoothed as
+Wilder did:
 
-[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``history ``=`` ``spx``, bollinger ``=`` ``TRUE``, show_rsi ``=`` ``TRUE``)`
+\mathrm{upper}\_t = \bar{c}\_{20,t} + 2\\\mathrm{sd}\_{20,t}, \quad
+\mathrm{lower}\_t = \bar{c}\_{20,t} - 2\\\mathrm{sd}\_{20,t}, \quad
+\mathrm{RSI}\_t = 100 - \frac{100}{1 + \bar{u}\_t / \bar{d}\_t}
 
-[`bollinger_bands()`](https://sedzinfo.github.io/golemstockindices/reference/bollinger_bands.md)
+``` r
+
+plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
+```
+
+[`compute_bollinger_bands()`](https://sedzinfo.github.io/golemstockindices/reference/compute_bollinger_bands.md)
 and
-[`rsi()`](https://sedzinfo.github.io/golemstockindices/reference/rsi.md)
+[`compute_rsi()`](https://sedzinfo.github.io/golemstockindices/reference/compute_rsi.md)
 calculate them, for your own charts or tables:
 
-`indicators`` ``<-`` `[`data.frame`](https://rdrr.io/r/base/data.frame.html)`(`` `` date ``=`` ``spx``$``timestamp``, close ``=`` ``spx``$``close``,`` `` `[`bollinger_bands`](https://sedzinfo.github.io/golemstockindices/reference/bollinger_bands.md)`(``close ``=`` ``spx``$``close``)``, rsi ``=`` `[`rsi`](https://sedzinfo.github.io/golemstockindices/reference/rsi.md)`(``close ``=`` ``spx``$``close``)`` ``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``indicators``, ``3``)`` ``#> date close middle upper lower rsi`` ``#> 9303 2026-12-09 7258.07 7322.494 7638.814 7006.174 43.64268`` ``#> 9304 2026-12-10 7046.57 7293.854 7601.060 6986.647 35.54976`` ``#> 9305 2026-12-11 7066.17 7267.542 7557.626 6977.458 36.72084`
+``` r
+
+indicators <- data.frame(
+  date = spx$timestamp, close = spx$close,
+  compute_bollinger_bands(close = spx$close), rsi = compute_rsi(close = spx$close)
+)
+tail(indicators, 3)
+#>            date   close   middle    upper    lower      rsi
+#> 9306 2026-12-14 6984.58 7238.688 7520.697 6956.678 33.95499
+#> 9307 2026-12-15 6893.46 7212.531 7519.613 6905.449 31.13452
+#> 9308 2026-12-16 6974.08 7194.209 7512.095 6876.322 36.18523
+```
 
 ## Compare indices
 
 To compare several indices, download them together and pass them through
-[`normalize_prices()`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md).
+[`compute_normalized_prices()`](https://sedzinfo.github.io/golemstockindices/reference/compute_normalized_prices.md).
 It starts every index at 100 on the first date on which all of them have
 data, so 150 means the price rose by half since that date:
 
-`history`` ``<-`` `[`get_history`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md)`(``labels ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"S&P 500"``, ``"Euro Stoxx 50"``, ``"Nikkei 225"``)``)`` ``prices`` ``<-`` `[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history ``=`` ``history``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``prices``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"label"``, ``"timestamp"``, ``"close"``, ``"index"``)``]``)`` ``#> label timestamp close index`` ``#> 738 S&P 500 2026-12-04 7297.07 106.8790`` ``#> 739 S&P 500 2026-12-07 7222.54 105.7874`` ``#> 740 S&P 500 2026-12-08 7257.08 106.2933`` ``#> 741 S&P 500 2026-12-09 7258.07 106.3078`` ``#> 742 S&P 500 2026-12-10 7046.57 103.2100`` ``#> 743 S&P 500 2026-12-11 7066.17 103.4971`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` ``prices``)`
+\mathrm{index}\_t = 100 \times
+\frac{\mathrm{close}\_t}{\mathrm{close}\_{t_0}}
+
+where t_0 is that first date.
+
+``` r
+
+history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
+prices <- compute_normalized_prices(history = history)
+tail(prices[, c("label", "timestamp", "close", "index")])
+#>       label  timestamp   close    index
+#> 739 S&P 500 2026-12-09 7258.07 107.9840
+#> 740 S&P 500 2026-12-10 7046.57 104.8374
+#> 741 S&P 500 2026-12-11 7066.17 105.1290
+#> 742 S&P 500 2026-12-14 6984.58 103.9151
+#> 743 S&P 500 2026-12-15 6893.46 102.5594
+#> 744 S&P 500 2026-12-16 6974.08 103.7589
+plot_compare(prices = prices)
+```
 
 The Linear and Log buttons switch the vertical axis. On the log axis
 equal distances are equal percentages. The history is the last year,
@@ -110,14 +190,17 @@ downloads when it has no start date.
 
 To see how the indices did against one of them, pass the normalized
 prices to
-[`relative_prices()`](https://sedzinfo.github.io/golemstockindices/reference/relative_prices.md)
+[`compute_relative_prices()`](https://sedzinfo.github.io/golemstockindices/reference/compute_relative_prices.md)
 with the label of that index, the base. Each of the other lines is then
 its ratio to the base, 100 at the start: above 100 the index did better
 than the base since then, below it worse. Tell
 [`plot_compare()`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)
 the base, for the title and a dashed line at 100:
 
-[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` `[`relative_prices`](https://sedzinfo.github.io/golemstockindices/reference/relative_prices.md)`(``prices ``=`` ``prices``, base ``=`` ``"S&P 500"``)``, base ``=`` ``"S&P 500"``)`
+``` r
+
+plot_compare(prices = compute_relative_prices(prices = prices, base = "S&P 500"), base = "S&P 500")
+```
 
 ## Currency conversion
 
@@ -130,12 +213,16 @@ price by the exchange rate of its day, from Yahoo Finance. Volumes and
 the VIX are left as they are.
 
 Pass the converted history to
-[`normalize_prices()`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)
+[`compute_normalized_prices()`](https://sedzinfo.github.io/golemstockindices/reference/compute_normalized_prices.md)
 and tell
 [`plot_compare()`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)
 the currency, for the title:
 
-`euros`` ``<-`` `[`convert_prices`](https://sedzinfo.github.io/golemstockindices/reference/convert_prices.md)`(``history ``=`` ``history``, to ``=`` ``"EUR"``)`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` `[`normalize_prices`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md)`(``history ``=`` ``euros``)``, currency ``=`` ``"EUR"``)`
+``` r
+
+euros <- convert_prices(history = history, to = "EUR")
+plot_compare(prices = compute_normalized_prices(history = euros), currency = "EUR")
+```
 
 The daily rates are not taken at the close of each exchange, so the
 change of a single day mixes in a few hours of the moves of the
@@ -143,16 +230,31 @@ currency. Over weeks and months this matters little.
 
 ## Monthly returns
 
-[`monthly_returns()`](https://sedzinfo.github.io/golemstockindices/reference/monthly_returns.md)
+[`compute_monthly_returns()`](https://sedzinfo.github.io/golemstockindices/reference/compute_monthly_returns.md)
 turns an index’s prices into a matrix of returns in percent, with a row
 per year and a column per month.
 [`plot_returns_calendar()`](https://sedzinfo.github.io/golemstockindices/reference/plot_returns_calendar.md)
 draws it as a heatmap, from red for falls to green for rises:
 
-`returns`` ``<-`` `[`monthly_returns`](https://sedzinfo.github.io/golemstockindices/reference/monthly_returns.md)`(``history ``=`` ``spx``)`` `[`tail`](https://rdrr.io/r/utils/head.html)`(``returns``, ``3``)`` ``#> Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec`` ``#> 2024 1.59 5.17 3.10 -4.16 4.80 3.47 1.13 2.28 2.02 -0.99 5.73 -2.50`` ``#> 2025 2.70 -1.42 -5.75 -0.76 6.15 4.96 2.17 1.91 3.53 2.27 0.13 -0.05`` ``#> 2026 1.37 -0.87 -5.09 10.42 5.15 -1.06 -0.13 2.62 -0.45 -0.93 -3.10 -3.79`` `[`plot_returns_calendar`](https://sedzinfo.github.io/golemstockindices/reference/plot_returns_calendar.md)`(``calendar ``=`` ``returns``, label ``=`` ``"S&P 500"``)`
+``` r
+
+returns <- compute_monthly_returns(history = spx)
+tail(returns, 3)
+#>       Jan   Feb   Mar   Apr  May   Jun   Jul  Aug   Sep   Oct   Nov   Dec
+#> 2024 1.59  5.17  3.10 -4.16 4.80  3.47  1.13 2.28  2.02 -0.99  5.73 -2.50
+#> 2025 2.70 -1.42 -5.75 -0.76 6.15  4.96  2.17 1.91  3.53  2.27  0.13 -0.05
+#> 2026 1.37 -0.87 -5.09 10.42 5.15 -1.06 -0.13 2.62 -0.45 -0.93 -3.10 -5.05
+plot_returns_calendar(calendar = returns, label = "S&P 500")
+```
 
 Each month’s return is its last close relative to the last close of the
-month before. The first month and the months still to come are empty.
+month before:
+
+\mathrm{return}\_{\mathrm{month}} = \left(\frac{\mathrm{last\\ close\\
+of\\ the\\ month}}{\mathrm{last\\ close\\ of\\ the\\ month\\ before}} -
+1\right) \times 100
+
+The first month and the months still to come are empty.
 
 ## Dark mode
 
@@ -161,7 +263,10 @@ text and grid lines on a transparent background, for a page with a dark
 background. On this page, which is light, its text would not show, so
 the code is not run here:
 
-[`plot_timeseries`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)`(``history ``=`` ``spx``, mode ``=`` ``"dark"``)`
+``` r
+
+plot_timeseries(history = spx, mode = "dark")
+```
 
 ## Save or change a chart
 
@@ -169,8 +274,17 @@ The charts are plotly objects, so the functions of the plotly and
 htmlwidgets packages work on them. To save a chart as a web page that
 opens in any browser:
 
-`chart`` ``<-`` `[`plot_compare`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)`(``prices ``=`` ``prices``)`` ``htmlwidgets``::`[`saveWidget`](https://rdrr.io/pkg/htmlwidgets/man/saveWidget.html)`(``chart``, ``"compare.html"``)`
+``` r
+
+chart <- plot_compare(prices = prices)
+htmlwidgets::saveWidget(chart, "compare.html")
+```
 
 To change the layout, for example to add a title:
 
-`plotly``::``layout``(``chart``,`` `` title ``=`` ``"The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year"`` ``)`
+``` r
+
+plotly::layout(chart,
+  title = "The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year"
+)
+```

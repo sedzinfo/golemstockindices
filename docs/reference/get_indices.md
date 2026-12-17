@@ -1,9 +1,8 @@
-# The stock market indices of the app
+# Get the stock market indices of the app
 
-The major indices of the US, the rest of the Americas, Europe, Africa
-and Asia-Pacific, and the VIX, with their symbols on Yahoo Finance. The
-`label` column holds the names, such as "S&P 500", that pick indices in
-[`get_history()`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md).
+Gets the major indices of the US, the rest of the Americas, Europe,
+Africa and Asia-Pacific, and the VIX, with their symbols on Yahoo
+Finance.
 
 ## Usage
 
@@ -13,17 +12,23 @@ get_indices()
 
 ## Value
 
-A data frame with a row per index: `label`, `symbol` on Yahoo Finance,
-`region` ("US", "Americas", "Europe", "Africa" or "Asia-Pacific"), the
-`currency` of the shares in it, its `type`, "total return" for the
-performance indices, in which the dividends of the companies are
-reinvested, such as the DAX, or "price" for those that leave them out,
-such as the S&P 500, and `from`, the first day to keep, or `NA` to keep
-all of the history. The VIX is a measure of the expected volatility of
-the S&P 500, in percent a year, so its currency and type are `NA`. The
-Bovespa starts in 1995: in the hyperinflation of Brazil before the real,
-its returns of thousands of percent a year in the money of the time
-would swamp every analysis.
+data frame with a row per index: `label`, `symbol` on Yahoo Finance,
+`region` ("US", "Americas", "Europe", "Africa" or "Asia-Pacific"),
+`currency` of the shares, `type` ("total return" for the performance
+indices, in which the dividends are reinvested, such as the DAX, or
+"price" for those that leave them out, such as the S&P 500) and `from`,
+the first day to keep, or `NA` to keep all of the history
+
+## Details
+
+The `label` column holds the names, such as "S&P 500", that pick indices
+in
+[`get_history()`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md).
+The VIX is a measure of the expected volatility of the S&P 500, in
+percent a year, so its currency and type are `NA`. The Bovespa starts in
+1995: in the hyperinflation of Brazil before the real, its returns of
+thousands of percent a year in the money of the time would swamp every
+analysis.
 
 ## Examples
 

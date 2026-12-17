@@ -1,4 +1,4 @@
-# About module - server
+# Run the About tab server
 
 Draws the example of the linear and log axes in the light or dark mode
 of the app.
@@ -13,24 +13,24 @@ mod_about_server(id, dark_mode)
 
 - id:
 
-  Character. Module namespace id, must match the id used in
+  module namespace id, must match the id used in
   [`mod_about_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_about_ui.md).
 
 - dark_mode:
 
-  Reactive returning `"light"` or `"dark"`, the mode of the app.
+  reactive returning `"light"` or `"dark"`, the mode of the app.
 
 ## Value
 
-None. Called for its side effect of registering the module server.
+nothing, called for registering the module server
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# inside app_server():
-function(input, output, session) {
-  mod_about_server(id = "about", dark_mode = reactive(input$dark_mode))
-}
-} # }
+shiny::testServer(
+  golemstockindices:::mod_about_server,
+  args = list(dark_mode = shiny::reactiveVal("light")),
+  session$flushReact()
+)
+#> Loading required package: shiny
 ```

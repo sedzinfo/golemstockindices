@@ -1,5 +1,40 @@
 # Changelog
 
+## golemstockindices (development version)
+
+### Breaking changes
+
+- Exported functions were renamed to follow the naming rules, and the
+  old names are gone:
+  - `bollinger_bands()` -\>
+    [`compute_bollinger_bands()`](https://sedzinfo.github.io/golemstockindices/reference/compute_bollinger_bands.md)
+  - `drawdown()` -\>
+    [`compute_drawdown()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown.md)
+  - `drawdown_analysis()` -\>
+    [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_analysis.md)
+  - `drawdown_episodes()` -\>
+    [`compute_drawdown_episodes()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_episodes.md)
+  - `index_summary()` -\>
+    [`compute_index_summary()`](https://sedzinfo.github.io/golemstockindices/reference/compute_index_summary.md)
+  - `market_status()` -\>
+    [`compute_market_status()`](https://sedzinfo.github.io/golemstockindices/reference/compute_market_status.md)
+  - `monthly_returns()` -\>
+    [`compute_monthly_returns()`](https://sedzinfo.github.io/golemstockindices/reference/compute_monthly_returns.md)
+  - `moving_average()` -\>
+    [`compute_moving_average()`](https://sedzinfo.github.io/golemstockindices/reference/compute_moving_average.md)
+  - `normalize_prices()` -\>
+    [`compute_normalized_prices()`](https://sedzinfo.github.io/golemstockindices/reference/compute_normalized_prices.md)
+  - `relative_prices()` -\>
+    [`compute_relative_prices()`](https://sedzinfo.github.io/golemstockindices/reference/compute_relative_prices.md)
+  - `rsi()` -\>
+    [`compute_rsi()`](https://sedzinfo.github.io/golemstockindices/reference/compute_rsi.md)
+  - `seasonal_returns()` -\>
+    [`compute_seasonal_returns()`](https://sedzinfo.github.io/golemstockindices/reference/compute_seasonal_returns.md)
+  - `seasonality_analysis()` -\>
+    [`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_seasonality_analysis.md)
+  - `volatility_analysis()` -\>
+    [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_volatility_analysis.md)
+
 ## golemstockindices 0.1.0
 
 - First version: a ‘shiny’ app for exploring 44 major stock market
@@ -19,10 +54,7 @@
   - **Overview** shows which exchanges are open now and where every
     index stands (its last close with a line of its last year, the
     change on the day, this year and over a year, and how far it is
-    below its all-time high).
-    [`market_status()`](https://sedzinfo.github.io/golemstockindices/reference/market_status.md),
-    [`index_summary()`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)
-    and
+    below its all-time high). `market_status()`, `index_summary()` and
     [`overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)
     do the same from R.
   - **Performance** charts the indices side by side over a day, a week,
@@ -69,14 +101,10 @@
 - The data, calculations and charts can be used directly from R:
   [`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md),
   [`get_history()`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md),
-  [`index_summary()`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md),
-  [`normalize_prices()`](https://sedzinfo.github.io/golemstockindices/reference/normalize_prices.md),
-  [`monthly_returns()`](https://sedzinfo.github.io/golemstockindices/reference/monthly_returns.md),
-  [`seasonality_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_analysis.md),
-  [`volatility_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/volatility_analysis.md),
-  [`drawdown_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_analysis.md),
-  their `*_text()` functions, and the `plot_*()` and `*_table()`
-  functions.
+  `index_summary()`, `normalize_prices()`, `monthly_returns()`,
+  `seasonality_analysis()`, `volatility_analysis()`,
+  `drawdown_analysis()`, their `*_text()` functions, and the `plot_*()`
+  and `*_table()` functions.
 - Each index’s history is downloaded once and kept on disk between R
   sessions; after an hour only its last two weeks are downloaded again.
   Set `options(stockindices.cache_dir = )` to keep it elsewhere.
@@ -87,22 +115,18 @@
   turn of the month (the last trading day of a month and the first 3 of
   the next), the days before a holiday, the Santa rally (the last 5
   trading days of December and the first 2 of January) and Sell in May
-  (May to October against November to April).
-  [`effect_days()`](https://sedzinfo.github.io/golemstockindices/reference/effect_days.md)
-  puts the days in or out of an effect.
+  (May to October against November to April). `effect_days()` puts the
+  days in or out of an effect.
 - **Compare** can show the indices relative to one of them, picked under
   “Relative to”: the ratio of their lines, so a line that rises beat the
-  base, such as the Nasdaq-100 against the S&P 500.
-  [`relative_prices()`](https://sedzinfo.github.io/golemstockindices/reference/relative_prices.md)
+  base, such as the Nasdaq-100 against the S&P 500. `relative_prices()`
   does the same from R, and `plot_compare(base = )` draws it.
 - **Overview** has four more columns: the current run of rises or falls,
   and how far the last close is from its 200-day average and from its
-  52-week low and high.
-  [`index_summary()`](https://sedzinfo.github.io/golemstockindices/reference/index_summary.md)
-  returns them as `streak`, `average200` and `from_average200_pct`,
-  `low52` and `from_low52_pct`, and `high52` and `from_high52_pct`.
+  52-week low and high. `index_summary()` returns them as `streak`,
+  `average200` and `from_average200_pct`, `low52` and `from_low52_pct`,
+  and `high52` and `from_high52_pct`.
 - **Timeseries** can add the 20-day Bollinger bands and a panel of the
-  14-day RSI, from two boxes above the chart.
-  [`bollinger_bands()`](https://sedzinfo.github.io/golemstockindices/reference/bollinger_bands.md),
-  [`rsi()`](https://sedzinfo.github.io/golemstockindices/reference/rsi.md)
-  and `plot_timeseries(bollinger = , show_rsi = )` do the same from R.
+  14-day RSI, from two boxes above the chart. `bollinger_bands()`,
+  `rsi()` and `plot_timeseries(bollinger = , show_rsi = )` do the same
+  from R.

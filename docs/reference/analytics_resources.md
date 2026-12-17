@@ -1,10 +1,7 @@
-# Google Analytics for the public deployment
+# Load Google Analytics for the public deployment
 
-Loads the cookie banner shared with the sites of sedzinfo.github.io,
-which loads Google Analytics only after the visitor accepts and gives
-the banner the navy of those sites, and the script shared by the apps
-that reports the tabs and the CSV downloads of the app as pages and
-downloads (`https://sedzinfo.github.io/shiny/analytics.js`).
+Loads the cookie banner shared with the sites of sedzinfo.github.io and
+the script that reports the tabs and the CSV downloads of the app.
 
 ## Usage
 
@@ -14,7 +11,14 @@ analytics_resources()
 
 ## Value
 
-A `tagList` for the head of the page.
+`tagList` for the head of the page
+
+## Details
+
+The banner loads Google Analytics only after the visitor accepts, and
+gives the banner the navy of those sites. The script is shared by the
+apps and reports the tabs and the CSV downloads as pages and downloads
+(`https://sedzinfo.github.io/shiny/analytics.js`).
 
 ## Examples
 

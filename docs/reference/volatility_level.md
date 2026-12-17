@@ -1,6 +1,6 @@
-# Volatility level from its percentile
+# Describe the level of a volatility
 
-Volatility level from its percentile
+Describes a volatility in words, from its percentile.
 
 ## Usage
 
@@ -12,13 +12,18 @@ volatility_level(percentile)
 
 - percentile:
 
-  Where the volatility falls among all the index's past periods of the
-  same length, from 0 to 100.
+  where the volatility falls among all the index's past periods of the
+  same length, from 0 to 100
 
 ## Value
 
-"normal" below the 60th percentile, "elevated" to the 85th, "high" to
-the 95th and "extreme" above it.
+character vector of "normal", "elevated", "high" or "extreme"
+
+## Details
+
+The cut points of the percentile are 60, 85 and 95, with each upper end
+included: "normal" up to the 60th percentile, "elevated" above it up to
+the 85th, "high" up to the 95th, and "extreme" above it.
 
 ## Examples
 

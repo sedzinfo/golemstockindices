@@ -1,12 +1,9 @@
-# Drawdowns module - server
+# Run the Drawdowns tab server
 
 Analyzes the falls of the index selected in the Timeseries tab from its
 all-time high with
-[`drawdown_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_analysis.md),
-and shows them in words, as a chart and as a table. The CSV file, named
-like `s-p-500-drawdowns-2026-11-06.csv`, holds
-[`drawdown_csv()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_csv.md):
-a row per fall of the chosen size.
+[`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_analysis.md),
+and shows them in words, as a chart and as a table.
 
 ## Usage
 
@@ -18,31 +15,47 @@ mod_drawdowns_server(id, history, dark_mode)
 
 - id:
 
-  Character. Module namespace id, must match the id used in
+  module namespace id, must match the id used in
   [`mod_drawdowns_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_drawdowns_ui.md).
 
 - history:
 
-  Reactive returning the price history of the selected index, from
+  reactive returning the price history of the selected index, from
   [`mod_timeseries_server()`](https://sedzinfo.github.io/golemstockindices/reference/mod_timeseries_server.md).
 
 - dark_mode:
 
-  Reactive returning `"light"` or `"dark"`, the mode of the app.
+  reactive returning `"light"` or `"dark"`, the mode of the app.
 
 ## Value
 
-None. Called for its side effect of registering the module server.
+nothing, called for registering the module server
+
+## Details
+
+The CSV file is named like `s-p-500-drawdowns-2026-11-06.csv` and holds
+[`compute_drawdown_falls()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_falls.md):
+a row per fall of the chosen size.
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# inside app_server():
-function(input, output, session) {
-  dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server(id = "timeseries", indices = indices, dark_mode = dark_mode)
-  mod_drawdowns_server(id = "drawdowns", history = history, dark_mode = dark_mode)
+if (FALSE) { # interactive()
+days <- seq(Sys.Date() - 800, Sys.Date(), by = "day")
+days <- days[as.integer(format(days, "%u")) < 6]
+close <- 100 * cumprod(1 + 0.01 * sin(seq_along(days) * 1.7))
+history <- data.frame(
+  timestamp = days, label = "S&P 500", open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+shiny::runApp(shiny::shinyApp(
+  ui = bslib::page_fluid(golemstockindices:::mod_drawdowns_ui(id = "drawdowns")),
+  server = function(input, output, session) {
+    golemstockindices:::mod_drawdowns_server(
+      id = "drawdowns", history = shiny::reactive(history),
+      dark_mode = shiny::reactive("light")
+    )
+  }
+))
 }
-} # }
 ```

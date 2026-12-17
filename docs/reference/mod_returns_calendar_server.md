@@ -1,9 +1,7 @@
-# Returns calendar module - server
+# Run the Returns calendar tab server
 
 Renders the monthly returns of the index selected in the Timeseries tab,
-reusing its price history instead of downloading it again, and serves
-them as a CSV file named like `s-p-500-monthly-returns-2026-10-24.csv`,
-with a `year` column and one column per month.
+reusing its price history instead of downloading it again.
 
 ## Usage
 
@@ -15,31 +13,46 @@ mod_returns_calendar_server(id, history, dark_mode)
 
 - id:
 
-  Character. Module namespace id, must match the id used in
+  module namespace id, must match the id used in
   [`mod_returns_calendar_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_returns_calendar_ui.md).
 
 - history:
 
-  Reactive returning the price history of the selected index, from
+  reactive returning the price history of the selected index, from
   [`mod_timeseries_server()`](https://sedzinfo.github.io/golemstockindices/reference/mod_timeseries_server.md).
 
 - dark_mode:
 
-  Reactive returning `"light"` or `"dark"`, the mode of the app.
+  reactive returning `"light"` or `"dark"`, the mode of the app.
 
 ## Value
 
-None. Called for its side effect of registering the module server.
+nothing, called for registering the module server
+
+## Details
+
+The CSV file is named like `s-p-500-monthly-returns-2026-10-24.csv` and
+has a `year` column and one column per month.
 
 ## Examples
 
 ``` r
-if (FALSE) { # \dontrun{
-# inside app_server():
-function(input, output, session) {
-  dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server(id = "timeseries", indices = indices, dark_mode = dark_mode)
-  mod_returns_calendar_server(id = "returns_calendar", history = history, dark_mode = dark_mode)
+if (FALSE) { # interactive()
+days <- seq(Sys.Date() - 800, Sys.Date(), by = "day")
+days <- days[as.integer(format(days, "%u")) < 6]
+close <- 100 * cumprod(1 + 0.01 * sin(seq_along(days) * 1.7))
+history <- data.frame(
+  timestamp = days, label = "S&P 500", open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+shiny::runApp(shiny::shinyApp(
+  ui = bslib::page_fluid(golemstockindices:::mod_returns_calendar_ui(id = "returns_calendar")),
+  server = function(input, output, session) {
+    golemstockindices:::mod_returns_calendar_server(
+      id = "returns_calendar", history = shiny::reactive(history),
+      dark_mode = shiny::reactive("light")
+    )
+  }
+))
 }
-} # }
 ```

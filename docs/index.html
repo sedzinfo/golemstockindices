@@ -58,7 +58,7 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="stock-market-indices">Stock Market Indices<a class="anchor" aria-label="anchor" href="#stock-market-indices"></a>
+<div class="page-header"><h1 id="golemstockindices-an-interactive-explorer-of-the-major-stock-market-indices">golemstockindices: an interactive explorer of the major stock market indices<a class="anchor" aria-label="anchor" href="#golemstockindices-an-interactive-explorer-of-the-major-stock-market-indices"></a>
 </h1></div>
 <p><strong><a href="https://sedzinfo-golemstockindices.share.connect.posit.cloud/" class="external-link">Open the live app</a></strong> · <a href="https://sedzinfo.github.io/golemstockindices/reference/">Help pages</a></p>
 <div class="section level2">
@@ -80,6 +80,8 @@
 <strong>Interactive Candlestick Charts</strong>: The whole history of an index, back to 1927 for the S&amp;P 500, with the volume, the 50- and 200-day moving averages, the drawdown, and optional Bollinger bands and RSI</li>
 <li>
 <strong>Index Comparison</strong>: Compare up to 10 indices, each starting at 100, on a linear or log scale, or relative to one of them, such as the Nasdaq-100 against the S&amp;P 500</li>
+<li>
+<strong>Currency Conversion</strong>: Show the indices in US dollars or euros instead of the money of their shares, with the exchange rates from Yahoo Finance</li>
 <li>
 <strong>Returns Calendar</strong>: Monthly returns by year</li>
 <li>
@@ -159,11 +161,69 @@
 <div class="section level2">
 <h2 id="usage">Usage<a class="anchor" aria-label="anchor" href="#usage"></a>
 </h2>
+<div class="section level3">
+<h3 id="start-the-app">Start the app<a class="anchor" aria-label="anchor" href="#start-the-app"></a>
+</h3>
 <p>Launch the Shiny app with just two lines of code:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://sedzinfo.github.io/golemstockindices/">golemstockindices</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/run_app.html">run_app</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <p>The application will open in your default web browser. No API key is needed. Any <a href="https://shiny.posit.co/r/reference/shiny/latest/shinyapp.html" class="external-link"><code>shiny::shinyApp()</code></a> option can be passed on, for example <code>run_app(options = list(port = 8080))</code>.</p>
+</div>
+<div class="section level3">
+<h3 id="use-the-functions-in-r">Use the functions in R<a class="anchor" aria-label="anchor" href="#use-the-functions-in-r"></a>
+</h3>
+<p>The data, calculations and charts of the app are also available as functions, for scripts and R Markdown reports:</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://sedzinfo.github.io/golemstockindices/">golemstockindices</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># the indices, and where each stands</span></span>
+<span><span class="fu"><a href="reference/get_indices.html">get_indices</a></span><span class="op">(</span><span class="op">)</span></span>
+<span><span class="va">histories</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_history.html">get_history</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu"><a href="reference/get_indices.html">get_indices</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">label</span>, start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"1900-01-01"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/overview_table.html">overview_table</a></span><span class="op">(</span>summary <span class="op">=</span> <span class="fu"><a href="reference/compute_index_summary.html">compute_index_summary</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">histories</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># one index since 2020: candlestick chart and monthly returns</span></span>
+<span><span class="va">spx</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_history.html">get_history</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="st">"S&amp;P 500"</span>, start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2020-01-01"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/plot_timeseries.html">plot_timeseries</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span><span class="op">)</span></span>
+<span><span class="co"># with the Bollinger bands and the RSI</span></span>
+<span><span class="fu"><a href="reference/plot_timeseries.html">plot_timeseries</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span>, bollinger <span class="op">=</span> <span class="cn">TRUE</span>, show_rsi <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/plot_returns_calendar.html">plot_returns_calendar</a></span><span class="op">(</span>calendar <span class="op">=</span> <span class="fu"><a href="reference/compute_monthly_returns.html">compute_monthly_returns</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"S&amp;P 500"</span>, mode <span class="op">=</span> <span class="st">"dark"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># the whole history of the S&amp;P 500, since 1927</span></span>
+<span><span class="va">spx</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_history.html">get_history</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="st">"S&amp;P 500"</span>, start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"1900-01-01"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># are some days, months or years of the presidential cycle better than others?</span></span>
+<span><span class="va">seasons</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/compute_seasonality_analysis.html">compute_seasonality_analysis</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span>, period <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/seasonality_text.html">seasonality_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">seasons</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/plot_seasonality.html">plot_seasonality</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">seasons</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># calendar effects: "turn" of the month, days before a "holiday", "santa" rally, Sell in May ("half")</span></span>
+<span><span class="fu"><a href="reference/seasonality_text.html">seasonality_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="fu"><a href="reference/compute_seasonality_analysis.html">compute_seasonality_analysis</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span>, period <span class="op">=</span> <span class="st">"turn"</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># is the recent volatility normal? (needs more than a year of history)</span></span>
+<span><span class="va">analysis</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/compute_volatility_analysis.html">compute_volatility_analysis</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/volatility_text.html">volatility_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">analysis</span><span class="op">)</span></span>
+<span><span class="va">analysis</span><span class="op">$</span><span class="va">forecast</span><span class="op">$</span><span class="va">days</span>   <span class="co"># the 95% range of the next 5 closes</span></span>
+<span><span class="fu"><a href="reference/plot_volatility.html">plot_volatility</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">analysis</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># how far below its all-time high, against its earlier falls</span></span>
+<span><span class="va">falls</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/compute_drawdown_analysis.html">compute_drawdown_analysis</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/drawdown_text.html">drawdown_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">falls</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/plot_drawdowns.html">plot_drawdowns</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">falls</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># several indices over the last year, starting at 100</span></span>
+<span><span class="va">history</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_history.html">get_history</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"S&amp;P 500"</span>, <span class="st">"Euro Stoxx 50"</span>, <span class="st">"Nikkei 225"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/plot_compare.html">plot_compare</a></span><span class="op">(</span>prices <span class="op">=</span> <span class="fu"><a href="reference/compute_normalized_prices.html">compute_normalized_prices</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">history</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># the same, relative to the S&amp;P 500: above 100, better than the S&amp;P 500</span></span>
+<span><span class="va">relative</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/compute_relative_prices.html">compute_relative_prices</a></span><span class="op">(</span>prices <span class="op">=</span> <span class="fu"><a href="reference/compute_normalized_prices.html">compute_normalized_prices</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">history</span><span class="op">)</span>, base <span class="op">=</span> <span class="st">"S&amp;P 500"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/plot_compare.html">plot_compare</a></span><span class="op">(</span>prices <span class="op">=</span> <span class="va">relative</span>, base <span class="op">=</span> <span class="st">"S&amp;P 500"</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># the same indices in euros instead of the money of their shares</span></span>
+<span><span class="va">euros</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/convert_prices.html">convert_prices</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">history</span>, to <span class="op">=</span> <span class="st">"EUR"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/plot_compare.html">plot_compare</a></span><span class="op">(</span>prices <span class="op">=</span> <span class="fu"><a href="reference/compute_normalized_prices.html">compute_normalized_prices</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">euros</span><span class="op">)</span>, currency <span class="op">=</span> <span class="st">"EUR"</span><span class="op">)</span></span></code></pre></div>
+<p>Indices are picked by their label, such as <code>"S&amp;P 500"</code>, and <code><a href="reference/get_indices.html">get_indices()</a></code> lists all of them with their Yahoo Finance symbols. The histories are kept on disk between R sessions (see <a href="#data-source">Data Source</a>).</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="screenshots">Screenshots<a class="anchor" aria-label="anchor" href="#screenshots"></a>
@@ -233,56 +293,6 @@
 </div>
 </div>
 <div class="section level2">
-<h2 id="using-the-functions-in-r">Using the Functions in R<a class="anchor" aria-label="anchor" href="#using-the-functions-in-r"></a>
-</h2>
-<p>The data, calculations and charts of the app are also available as functions, for scripts and R Markdown reports:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://sedzinfo.github.io/golemstockindices/">golemstockindices</a></span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># the indices, and where each stands</span></span>
-<span><span class="fu"><a href="reference/get_indices.html">get_indices</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">all</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_history.html">get_history</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu"><a href="reference/get_indices.html">get_indices</a></span><span class="op">(</span><span class="op">)</span><span class="op">$</span><span class="va">label</span>, start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"1900-01-01"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/overview_table.html">overview_table</a></span><span class="op">(</span>summary <span class="op">=</span> <span class="fu"><a href="reference/index_summary.html">index_summary</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">all</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># one index since 2020: candlestick chart and monthly returns</span></span>
-<span><span class="va">spx</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_history.html">get_history</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="st">"S&amp;P 500"</span>, start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"2020-01-01"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/plot_timeseries.html">plot_timeseries</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span><span class="op">)</span></span>
-<span><span class="co"># with the Bollinger bands and the RSI</span></span>
-<span><span class="fu"><a href="reference/plot_timeseries.html">plot_timeseries</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span>, bollinger <span class="op">=</span> <span class="cn">TRUE</span>, show_rsi <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/plot_returns_calendar.html">plot_returns_calendar</a></span><span class="op">(</span>calendar <span class="op">=</span> <span class="fu"><a href="reference/monthly_returns.html">monthly_returns</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span><span class="op">)</span>, label <span class="op">=</span> <span class="st">"S&amp;P 500"</span>, mode <span class="op">=</span> <span class="st">"dark"</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># the whole history of the S&amp;P 500, since 1927</span></span>
-<span><span class="va">spx</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_history.html">get_history</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="st">"S&amp;P 500"</span>, start_date <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/as.Date.html" class="external-link">as.Date</a></span><span class="op">(</span><span class="st">"1900-01-01"</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># are some days, months or years of the presidential cycle better than others?</span></span>
-<span><span class="va">seasons</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/seasonality_analysis.html">seasonality_analysis</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span>, period <span class="op">=</span> <span class="st">"year"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/seasonality_text.html">seasonality_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">seasons</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/plot_seasonality.html">plot_seasonality</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">seasons</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># calendar effects: "turn" of the month, days before a "holiday", "santa" rally, Sell in May ("half")</span></span>
-<span><span class="fu"><a href="reference/seasonality_text.html">seasonality_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="fu"><a href="reference/seasonality_analysis.html">seasonality_analysis</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span>, period <span class="op">=</span> <span class="st">"turn"</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># is the recent volatility normal? (needs more than a year of history)</span></span>
-<span><span class="va">analysis</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/volatility_analysis.html">volatility_analysis</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/volatility_text.html">volatility_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">analysis</span><span class="op">)</span></span>
-<span><span class="va">analysis</span><span class="op">$</span><span class="va">forecast</span><span class="op">$</span><span class="va">days</span>   <span class="co"># the 95% range of the next 5 closes</span></span>
-<span><span class="fu"><a href="reference/plot_volatility.html">plot_volatility</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">analysis</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># how far below its all-time high, against its earlier falls</span></span>
-<span><span class="va">falls</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/drawdown_analysis.html">drawdown_analysis</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">spx</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/drawdown_text.html">drawdown_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">falls</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/plot_drawdowns.html">plot_drawdowns</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">falls</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># several indices over the last year, starting at 100</span></span>
-<span><span class="va">history</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/get_history.html">get_history</a></span><span class="op">(</span>labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"S&amp;P 500"</span>, <span class="st">"Euro Stoxx 50"</span>, <span class="st">"Nikkei 225"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/plot_compare.html">plot_compare</a></span><span class="op">(</span>prices <span class="op">=</span> <span class="fu"><a href="reference/normalize_prices.html">normalize_prices</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">history</span><span class="op">)</span><span class="op">)</span></span>
-<span></span>
-<span><span class="co"># the same, relative to the S&amp;P 500: above 100, better than the S&amp;P 500</span></span>
-<span><span class="va">relative</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/relative_prices.html">relative_prices</a></span><span class="op">(</span>prices <span class="op">=</span> <span class="fu"><a href="reference/normalize_prices.html">normalize_prices</a></span><span class="op">(</span>history <span class="op">=</span> <span class="va">history</span><span class="op">)</span>, base <span class="op">=</span> <span class="st">"S&amp;P 500"</span><span class="op">)</span></span>
-<span><span class="fu"><a href="reference/plot_compare.html">plot_compare</a></span><span class="op">(</span>prices <span class="op">=</span> <span class="va">relative</span>, base <span class="op">=</span> <span class="st">"S&amp;P 500"</span><span class="op">)</span></span></code></pre></div>
-<p>Indices are picked by their label, such as <code>"S&amp;P 500"</code>, and <code><a href="reference/get_indices.html">get_indices()</a></code> lists all of them with their Yahoo Finance symbols. The histories are kept on disk between R sessions (see <a href="#data-source">Data Source</a>).</p>
-</div>
-<div class="section level2">
 <h2 id="application-overview">Application Overview<a class="anchor" aria-label="anchor" href="#application-overview"></a>
 </h2>
 <div class="section level3">
@@ -323,6 +333,7 @@
 <li>Each index’s close starts at 100 on the first date all of them have data</li>
 <li>Switch between a linear and a log scale</li>
 <li>Show the indices relative to one of them: a line that rises did better than that index</li>
+<li>Pick the currency: the money of each index, US dollars or euros</li>
 </ul>
 </div>
 <div class="section level3">
@@ -388,6 +399,8 @@
 <li>
 <code>curl</code> and <code>jsonlite</code> - Downloads from Yahoo Finance</li>
 <li>
+<code>htmlwidgets</code> - Saving the charts</li>
+<li>
 <code>cachem</code> - The histories kept on disk</li>
 </ul>
 <p>All dependencies will be automatically installed with the package.</p>
@@ -398,6 +411,11 @@
 <p>The daily prices come from <a href="https://finance.yahoo.com/" class="external-link">Yahoo Finance</a>, which offers them free and without a key, for personal use. It is not an official source: it can change how it serves the data without notice.</p>
 <p>Each index’s whole history is downloaded in a single request the first time it is needed, and kept on disk between R sessions, in the folder given by <code>tools::R_user_dir("golemstockindices", "cache")</code>. When it is more than an hour old, only its last two weeks are downloaded again. To keep the downloads somewhere else, set <code>options(stockindices.cache_dir = "path/to/folder")</code>, and delete the folder to start over.</p>
 <p>Markets close at weekends and on holidays, so the histories have a price for each trading day of the index’s exchange, on the exchange’s own dates. The last day counts once its exchange has closed.</p>
+</div>
+<div class="section level2">
+<h2 id="contributing">Contributing<a class="anchor" aria-label="anchor" href="#contributing"></a>
+</h2>
+<p>Contributions, issues, and feature requests are welcome! Feel free to check the <a href="https://github.com/sedzinfo/golemstockindices/issues" class="external-link">issues page</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="development">Development<a class="anchor" aria-label="anchor" href="#development"></a>
@@ -449,12 +467,33 @@
 <td>The falls from the all-time high and their text</td>
 </tr>
 <tr>
+<td><code>R/fct_currency.R</code></td>
+<td>The exchange rates and the conversion of prices</td>
+</tr>
+<tr>
+<td><code>R/fct_markets.R</code></td>
+<td>Which exchanges are open, and the strip and table of them</td>
+</tr>
+<tr>
 <td><code>R/fct_plots.R</code></td>
 <td>The plotly charts and the tables</td>
 </tr>
 <tr>
 <td><code>R/utils_helpers.R</code></td>
-<td>Color scales and light/dark mode helpers</td>
+<td>Colors, light/dark mode helpers and the summary cards</td>
+</tr>
+<tr>
+<td><code>R/utils_analytics.R</code></td>
+<td>
+<code>shared_css()</code> for the shared stylesheet, and the cookie banner and Google Analytics</td>
+</tr>
+<tr>
+<td><code>R/utils_download.R</code></td>
+<td>The CSV download buttons</td>
+</tr>
+<tr>
+<td><code>R/app_config.R</code></td>
+<td>Paths inside the installed package</td>
 </tr>
 <tr>
 <td><code>inst/app/www/</code></td>
@@ -484,9 +523,20 @@
 </div>
 </div>
 <div class="section level2">
-<h2 id="contributing">Contributing<a class="anchor" aria-label="anchor" href="#contributing"></a>
+<h2 id="acknowledgments">Acknowledgments<a class="anchor" aria-label="anchor" href="#acknowledgments"></a>
 </h2>
-<p>Contributions, issues, and feature requests are welcome! Feel free to check the <a href="https://github.com/sedzinfo/golemstockindices/issues" class="external-link">issues page</a>.</p>
+<p>The daily prices and exchange rates are from <a href="https://finance.yahoo.com/" class="external-link">Yahoo Finance</a>, used for personal exploration of market data: see Data Source. The Bollinger bands, the RSI, the GARCH model and the Kupiec test follow the sources under References. The analysis code is adapted from <a href="https://github.com/sedzinfo/golemcrypto" class="external-link">golemcrypto</a>.</p>
+</div>
+<div class="section level2">
+<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+</h2>
+<ul>
+<li>Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. <em>Journal of Econometrics</em>, 31(3), 307-327.</li>
+<li>Bollinger, J. (2001). <em>Bollinger on Bollinger Bands</em>. McGraw-Hill.</li>
+<li>Kruskal, W. H., &amp; Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. <em>Journal of the American Statistical Association</em>, 47(260), 583-621.</li>
+<li>Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. <em>Journal of Derivatives</em>, 3(2), 73-84.</li>
+<li>Wilder, J. W. (1978). <em>New Concepts in Technical Trading Systems</em>. Trend Research.</li>
+</ul>
 <hr>
 <p><a href="https://sedzinfo.r-universe.dev/golemstockindices" class="external-link"><img src="https://sedzinfo.r-universe.dev/golemstockindices/badges/version" alt="R-universe"></a> <img src="https://img.shields.io/github/stars/sedzinfo/golemstockindices" alt="Stars"><img src="https://img.shields.io/github/watchers/sedzinfo/golemstockindices" alt="Watchers"><img src="https://img.shields.io/github/repo-size/sedzinfo/golemstockindices" alt="Repo Size"><img src="https://img.shields.io/github/issues/sedzinfo/golemstockindices" alt="Open Issues"><img src="https://img.shields.io/github/forks/sedzinfo/golemstockindices" alt="Forks"><img src="https://img.shields.io/github/last-commit/sedzinfo/golemstockindices" alt="Last Commit"><img src="https://img.shields.io/github/contributors/sedzinfo/golemstockindices" alt="Contributors"><img src="https://img.shields.io/github/license/sedzinfo/golemstockindices" alt="License"><img src="https://img.shields.io/github/actions/workflow/status/sedzinfo/golemstockindices/build-tarball.yml" alt="Workflow Status"><img src="https://github.com/sedzinfo/golemstockindices/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></p>
 </div>
