@@ -7,7 +7,7 @@
 seasonality_chance_text(analysis)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}}
 }
 \value{
 list with a \code{headline} and \code{points}
@@ -25,7 +25,7 @@ history <- data.frame(
   label = "Alpha", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-analysis <- seasonality_analysis(history = history, period = "month")
+analysis <- compute_seasonality_analysis(history = history, period = "month")
 golemstockindices:::seasonality_chance_text(analysis = analysis)
 }
 \keyword{internal}

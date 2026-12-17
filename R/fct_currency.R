@@ -29,8 +29,8 @@ rate_days <- 7
 ##########################################################################################
 # WILD RATES
 ##########################################################################################
-#' @title Find exchange rates far from the rates around them
-#' @description Flags a rate more than 15% from the median of the 21 trading days around it,
+#' @title Compute which exchange rates are far from the rates around them
+#' @description Computes which rate is more than 15% from the median of the 21 trading days around it,
 #' and then, of the rest, one more than 8% from the median of 7 days.
 #' @details The daily rates of Yahoo Finance have errors on a few days, some of them wild, such
 #' as a Taiwan dollar worth 16 times as much on 24 October 2011, or a run of days of late 2013
@@ -53,8 +53,8 @@ rate_days <- 7
 #' @examples
 #' rate <- c(rep(1.02, 15), rep(0.86, 15))
 #' rate[22] <- 0.086
-#' which(golemstockindices:::bad_rates(rate = rate))
-bad_rates <- function(rate) {
+#' which(golemstockindices:::compute_bad_rates(rate = rate))
+compute_bad_rates <- function(rate) {
   away <- function(rate, days, limit) {
     if (length(rate) < days) {
       return(rep(FALSE, length(rate)))
@@ -73,9 +73,9 @@ bad_rates <- function(rate) {
 #' buys.
 #' @details The rates go back as far as Yahoo Finance has them: 1996 for the yen, 2001 to 2006
 #' for the other currencies. They are downloaded, kept on disk and brought up to date like the
-#' prices of the indices (see [index_histories()]). The rates of weekends, when the currency
+#' prices of the indices (see [get_index_histories()]). The rates of weekends, when the currency
 #' markets are closed and Yahoo Finance has a few stray ones, are left out, and so are those far
-#' from the rates around them (see [bad_rates()]).
+#' from the rates around them (see [compute_bad_rates()]).
 #' @param currencies character vector of currency codes, such as "EUR": the US dollar, which
 #'   needs no rate, and `NA` are left out
 #' @return data frame with a row per currency and day: `currency`, `timestamp` (a Date) and
@@ -85,8 +85,8 @@ bad_rates <- function(rate) {
 #' @examples
 #' # downloads from Yahoo Finance, kept in a temporary folder; no rows when offline
 #' options(stockindices.cache_dir = tempfile())
-#' head(golemstockindices:::currency_rates(currencies = "EUR"))
-currency_rates <- function(currencies) {
+#' head(golemstockindices:::get_currency_rates(currencies = "EUR"))
+get_currency_rates <- function(currencies) {
   no_rates <- data.frame(currency = character(), timestamp = as.Date(character()), per_usd = numeric())
   currencies <- setdiff(unique(currencies[!is.na(currencies)]), "USD")
   if (length(currencies) == 0) {
@@ -97,7 +97,7 @@ currency_rates <- function(currencies) {
     symbol = paste0(currencies, "=X"),
     from = rep(as.Date(NA), length(currencies))
   )
-  histories <- index_histories(indices = symbols)
+  histories <- get_index_histories(indices = symbols)
   rates <- lapply(seq_along(currencies), function(i) {
     currency_history <- histories[[i]]
     if (is.null(currency_history)) {
@@ -106,7 +106,7 @@ currency_rates <- function(currencies) {
     currency_history <- currency_history[
       as.POSIXlt(currency_history$timestamp)$wday %in% 1:5 & currency_history$close > 0,
     ]
-    currency_history <- currency_history[!bad_rates(rate = currency_history$close), ]
+    currency_history <- currency_history[!compute_bad_rates(rate = currency_history$close), ]
     data.frame(
       currency = rep(currencies[i], nrow(currency_history)),
       timestamp = currency_history$timestamp,
@@ -127,7 +127,7 @@ currency_rates <- function(currencies) {
 #' @description Converts the open, high, low and close of each index to US dollars or euros.
 #' @details Each price, in the money of the shares of its index, is multiplied by the rate of
 #' its day, the units of the new currency that a unit of that money buys, worked out through
-#' the US dollar from the rates of Yahoo Finance (see [currency_rates()]). For the open, high,
+#' the US dollar from the rates of Yahoo Finance (see [get_currency_rates()]). For the open, high,
 #' low and close
 #'
 #' \deqn{P^{\text{to}}_t = P_t \, \frac{q^{\text{to}}_t}{q^{\text{from}}_t}}
@@ -146,7 +146,7 @@ currency_rates <- function(currencies) {
 #' @param to `"local"` to leave every index in the money of its shares, `"USD"` for US dollars
 #'   or `"EUR"` for euros
 #' @param indices data frame of indices from [get_indices()], for the currency of each
-#' @param rates exchange rates from [currency_rates()], downloaded when `NULL`
+#' @param rates exchange rates from [get_currency_rates()], downloaded when `NULL`
 #' @return `history`, with `open`, `high`, `low` and `close` in the currency, without the days
 #'   that have no rate
 #' @export
@@ -169,7 +169,7 @@ currency_rates <- function(currencies) {
 #' if (!is.null(history)) {
 #'   euros <- convert_prices(history = history, to = "EUR")
 #'   if (nrow(euros) > 0) {
-#'     plot_compare(prices = normalize_prices(history = euros), currency = "EUR")
+#'     plot_compare(prices = compute_normalized_prices(history = euros), currency = "EUR")
 #'   }
 #' }
 convert_prices <- function(history, to = c("local", "USD", "EUR"), indices = get_indices(), rates = NULL) {
@@ -183,7 +183,7 @@ convert_prices <- function(history, to = c("local", "USD", "EUR"), indices = get
     return(history)
   }
   if (is.null(rates)) {
-    rates <- currency_rates(currencies = c(from[convert], to))
+    rates <- get_currency_rates(currencies = c(from[convert], to))
   }
   # the units of a currency a dollar buys on each day, from the last rate of the week before at most
   per_usd <- function(currency, dates) {
@@ -235,7 +235,7 @@ missing_rates_text <- function(labels, converted) {
   }
   result <- sprintf(
     "No exchange rates for %s right now, so %s left out.",
-    and_list(x = left_out), if (length(left_out) == 1) "it is" else "they are"
+    str_and_list(x = left_out), if (length(left_out) == 1) "it is" else "they are"
   )
   return(result)
 }

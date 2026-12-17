@@ -19,7 +19,7 @@ or \code{"EUR"} for euros}
 
 \item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}, for the currency of each}
 
-\item{rates}{exchange rates from \code{\link[=currency_rates]{currency_rates()}}, downloaded when \code{NULL}}
+\item{rates}{exchange rates from \code{\link[=get_currency_rates]{get_currency_rates()}}, downloaded when \code{NULL}}
 }
 \value{
 \code{history}, with \code{open}, \code{high}, \code{low} and \code{close} in the currency, without the days
@@ -31,7 +31,7 @@ Converts the open, high, low and close of each index to US dollars or euros.
 \details{
 Each price, in the money of the shares of its index, is multiplied by the rate of
 its day, the units of the new currency that a unit of that money buys, worked out through
-the US dollar from the rates of Yahoo Finance (see \code{\link[=currency_rates]{currency_rates()}}). For the open, high,
+the US dollar from the rates of Yahoo Finance (see \code{\link[=get_currency_rates]{get_currency_rates()}}). For the open, high,
 low and close
 
 \deqn{P^{\text{to}}_t = P_t \, \frac{q^{\text{to}}_t}{q^{\text{from}}_t}}
@@ -66,7 +66,7 @@ history <- get_history(labels = c("S&P 500", "DAX"), start_date = as.Date("2020-
 if (!is.null(history)) {
   euros <- convert_prices(history = history, to = "EUR")
   if (nrow(euros) > 0) {
-    plot_compare(prices = normalize_prices(history = euros), currency = "EUR")
+    plot_compare(prices = compute_normalized_prices(history = euros), currency = "EUR")
   }
 }
 }

@@ -7,7 +7,7 @@
 plot_returns_calendar(calendar, label = NULL, mode = "light")
 }
 \arguments{
-\item{calendar}{matrix from \code{\link[=monthly_returns]{monthly_returns()}}}
+\item{calendar}{matrix from \code{\link[=compute_monthly_returns]{compute_monthly_returns()}}}
 
 \item{label}{label of the index for the title, or \code{NULL} for none}
 
@@ -39,5 +39,5 @@ history <- data.frame(
   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-plot_returns_calendar(calendar = monthly_returns(history = history), label = "S&P 500")
+plot_returns_calendar(calendar = compute_monthly_returns(history = history), label = "S&P 500")
 }

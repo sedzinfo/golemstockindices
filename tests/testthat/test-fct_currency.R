@@ -1,19 +1,19 @@
-test_that("bad_rates() finds the wild rates, but not a real jump", {
+test_that("compute_bad_rates() finds the wild rates, but not a real jump", {
   # a jump on day 31 that lasts, as the Swiss franc's in 2015, a rate ten times too low and one 9% too high
   rate <- c(rep(1.02, 30), rep(0.86, 30))
   rate[45] <- 0.086
   rate[50] <- 0.94
-  expect_equal(which(bad_rates(rate)), c(45, 50))
+  expect_equal(which(compute_bad_rates(rate)), c(45, 50))
   # a history too short for the windows is kept as it is
-  expect_false(any(bad_rates(c(1, 10, 1))))
+  expect_false(any(compute_bad_rates(c(1, 10, 1))))
 })
 
-test_that("currency_rates() downloads the rates against the dollar, without weekends and wild rates", {
+test_that("get_currency_rates() downloads the rates against the dollar, without weekends and wild rates", {
   days <- weekdays_from("2015-01-05", 40)
   rate <- c(rep(1.02, 20), rep(0.86, 20))
   rate[30] <- 0.086
   asked <- NULL
-  local_mocked_bindings(index_histories = function(indices) {
+  local_mocked_bindings(get_index_histories = function(indices) {
     asked <<- indices$symbol
     # and a stray rate on Saturday 10 January
     list(data.frame(
@@ -21,15 +21,15 @@ test_that("currency_rates() downloads the rates against the dollar, without week
       open = c(rate, 5), high = c(rate, 5), low = c(rate, 5), close = c(rate, 5), volume = 0
     ))
   })
-  rates <- currency_rates(c("CHF", "USD", NA, "CHF"))
+  rates <- get_currency_rates(c("CHF", "USD", NA, "CHF"))
   expect_equal(asked, "CHF=X")
   expect_named(rates, c("currency", "timestamp", "per_usd"))
   expect_equal(rates$timestamp, days[-30])
   expect_equal(rates$per_usd[rates$timestamp == days[21]], 0.86)
   # no currency to download, or a download that fails, gives no rates
-  expect_equal(nrow(currency_rates(c("USD", NA))), 0)
-  local_mocked_bindings(index_histories = function(indices) list(NULL))
-  expect_equal(nrow(currency_rates("CHF")), 0)
+  expect_equal(nrow(get_currency_rates(c("USD", NA))), 0)
+  local_mocked_bindings(get_index_histories = function(indices) list(NULL))
+  expect_equal(nrow(get_currency_rates("CHF")), 0)
 })
 
 test_that("convert_prices() converts through the dollar, with the rate of the day or of the week before", {

@@ -28,7 +28,7 @@ The CSV file is named like \verb{compare-2026-11-07.csv}, or
 \verb{compare-usd-2026-11-07.csv} in US dollars, with the columns \code{date},
 \code{label}, \code{currency}, \code{close} and \code{index}. With an index picked under
 "Relative to", the chart shows the others relative to it with
-\code{\link[=relative_prices]{relative_prices()}}, and the CSV file, named like
+\code{\link[=compute_relative_prices]{compute_relative_prices()}}, and the CSV file, named like
 \verb{compare-vs-s-p-500-2026-11-07.csv}, adds \code{base} and \code{relative}. The
 download waits until the selection has not changed for 1.5 seconds,
 instead of starting on every click in the picker. In another currency, a

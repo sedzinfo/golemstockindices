@@ -7,9 +7,9 @@ daily <- data.frame(
 )
 
 make_stale <- function(key, minutes) {
-  kept <- disk_cache()$get(key)
+  kept <- get_disk_cache()$get(key)
   kept$time <- kept$time - minutes * 60
-  disk_cache()$set(key, kept)
+  get_disk_cache()$set(key, kept)
 }
 
 test_that("get_indices() lists the indices with their Yahoo Finance symbols", {
@@ -53,7 +53,7 @@ test_that("get_indices() lists the indices with their Yahoo Finance symbols", {
 })
 
 test_that("an index with a first day to keep is downloaded from that day", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   starts <- character()
   local_mocked_bindings(download_histories = per_index(function(index, start_date) {
     starts <<- c(starts, format(start_date))
@@ -143,7 +143,7 @@ test_that("the indices are downloaded together, and one failing leaves the other
 })
 
 test_that("get_history() downloads only what is missing or old, all at once", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   calls <- list()
   local_mocked_bindings(download_histories = function(indices, starts) {
     calls <<- c(calls, list(indices$label))
@@ -165,7 +165,7 @@ test_that("get_history() names the labels that match no index", {
 })
 
 test_that("get_history() keeps the whole history on disk and later downloads the last two weeks", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   available <- daily
   starts <- character()
   local_mocked_bindings(download_histories = per_index(function(index, start_date) {
@@ -191,7 +191,7 @@ test_that("get_history() keeps the whole history on disk and later downloads the
 })
 
 test_that("get_history() uses the kept history when bringing it up to date fails", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   offline <- FALSE
   local_mocked_bindings(download_histories = per_index(function(index, start_date) {
     if (offline) NULL else daily[daily$timestamp >= start_date, ]
@@ -201,13 +201,13 @@ test_that("get_history() uses the kept history when bringing it up to date fails
   offline <- TRUE
   expect_equal(nrow(get_history("Alpha (A)", as.Date("2024-01-01"), indices)), 10)
   # and keeps nothing when even the first download fails
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   expect_null(get_history("Alpha (A)", as.Date("2024-01-01"), indices))
-  expect_false(disk_cache()$exists("history_alpha"))
+  expect_false(get_disk_cache()$exists("history_alpha"))
 })
 
 test_that("get_history() combines several indices and leaves out the ones that fail", {
-  disk_cache()$reset()
+  get_disk_cache()$reset()
   local_mocked_bindings(download_histories = per_index(function(index, start_date) {
     if (index$label == "Beta (B)") NULL else daily
   }))

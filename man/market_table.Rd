@@ -7,7 +7,7 @@
 market_table(status)
 }
 \arguments{
-\item{status}{result of \code{\link[=market_status]{market_status()}}}
+\item{status}{result of \code{\link[=compute_market_status]{compute_market_status()}}}
 }
 \value{
 \code{table} of Shiny UI elements
@@ -21,6 +21,6 @@ The state is open, at lunch or closed, with the dot of the strip of
 \code{\link[=market_strip]{market_strip()}}, and when that changes.
 }
 \examples{
-golemstockindices:::market_table(status = market_status())
+golemstockindices:::market_table(status = compute_market_status())
 }
 \keyword{internal}

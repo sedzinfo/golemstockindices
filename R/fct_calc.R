@@ -23,8 +23,8 @@
 #'   timestamp = rep(as.Date("2024-01-01") + 0:2, 2),
 #'   close = c(10, 11, 12, 200, 180, 220)
 #' )
-#' normalize_prices(history = history)
-normalize_prices <- function(history) {
+#' compute_normalized_prices(history = history)
+compute_normalized_prices <- function(history) {
   first_date <- as.Date(
     max(tapply(as.numeric(history$timestamp), history$label, min)),
     origin = "1970-01-01"
@@ -39,7 +39,7 @@ normalize_prices <- function(history) {
 #' @title Compute prices relative to one index
 #' @description Divides the normalized price of each index by that of a base index, times 100.
 #' @details This is the relative strength of each index against the base,
-#' 100 on the first common date, as in [normalize_prices()]. A line that rises
+#' 100 on the first common date, as in [compute_normalized_prices()]. A line that rises
 #' did better than the base, one that falls did worse, and 120 means 20%
 #' better since the start. The exchanges have holidays of their own, so on a
 #' day the base has no close, its last close before stands in. With
@@ -48,7 +48,7 @@ normalize_prices <- function(history) {
 #' \deqn{R_{i,t} = 100 \, \frac{I_{i,t}}{I_{b,s(t)}}, \quad s(t) = \max \{ s \le t : \text{the base has a close on } s \}}
 #'
 #' and `base_index` is \eqn{I_{b,s(t)}}. A row with no such day \eqn{s} is left out.
-#' @param prices prices from [normalize_prices()]
+#' @param prices prices from [compute_normalized_prices()]
 #' @param base label of the index to divide by, one of those of `prices`
 #' @return the rows of `prices` of the other indices, with `index` the ratio to the base times 100, the base's own `index` in `base_index`, and `base`
 #' @export
@@ -58,8 +58,8 @@ normalize_prices <- function(history) {
 #'   timestamp = rep(as.Date("2024-01-01") + 0:2, 2),
 #'   close = c(10, 11, 12, 200, 180, 220)
 #' )
-#' relative_prices(prices = normalize_prices(history = history), base = "Beta (B)")
-relative_prices <- function(prices, base) {
+#' compute_relative_prices(prices = compute_normalized_prices(history = history), base = "Beta (B)")
+compute_relative_prices <- function(prices, base) {
   if (!base %in% prices$label) stop("base must be one of the indices of prices", call. = FALSE)
   base_prices <- prices[prices$label == base, ]
   base_prices <- base_prices[order(base_prices$timestamp), ]
@@ -94,8 +94,8 @@ relative_prices <- function(prices, base) {
 #'   timestamp = as.Date(c("2024-01-31", "2024-02-29", "2024-03-31")),
 #'   close = c(100, 110, 121)
 #' )
-#' monthly_returns(history = history)
-monthly_returns <- function(history) {
+#' compute_monthly_returns(history = history)
+compute_monthly_returns <- function(history) {
   check_one_index(history = history)
   month_close <- tapply(history$close, format(history$timestamp, "%Y-%m"), function(x) x[length(x)])
   month_return <- round((month_close / c(NA, utils::head(month_close, -1)) - 1) * 100, 2)
@@ -124,8 +124,8 @@ monthly_returns <- function(history) {
 #' @importFrom stats filter
 #' @export
 #' @examples
-#' moving_average(close = c(1, 2, 3, 4, 5), days = 3)
-moving_average <- function(close, days) {
+#' compute_moving_average(close = c(1, 2, 3, 4, 5), days = 3)
+compute_moving_average <- function(close, days) {
   if (days > length(close)) {
     return(rep(NA_real_, length(close)))
   }
@@ -138,7 +138,7 @@ moving_average <- function(close, days) {
 #' @description Computes the moving average of the last `days` closes and the bands `width` standard deviations above and below it.
 #' @details These are John Bollinger's bands. They widen when the index swings
 #' and narrow when it is calm; a close outside them is far from its recent
-#' level. The moving average is that of [moving_average()]. The standard
+#' level. The moving average is that of [compute_moving_average()]. The standard
 #' deviation is that of the closes in the window, divided by `days` and not
 #' `days - 1`, as Bollinger defined it. With \eqn{n} the `days` and \eqn{w}
 #' the `width`,
@@ -151,9 +151,9 @@ moving_average <- function(close, days) {
 #' @importFrom stats embed
 #' @export
 #' @examples
-#' bollinger_bands(close = c(10, 11, 12, 11, 10, 12, 14), days = 3)
-bollinger_bands <- function(close, days = 20, width = 2) {
-  middle <- moving_average(close = close, days = days)
+#' compute_bollinger_bands(close = c(10, 11, 12, 11, 10, 12, 14), days = 3)
+compute_bollinger_bands <- function(close, days = 20, width = 2) {
+  middle <- compute_moving_average(close = close, days = days)
   n <- length(close)
   variance <- rep(NA_real_, n)
   if (n >= days) {
@@ -193,8 +193,8 @@ bollinger_bands <- function(close, days = 20, width = 2) {
 #' @importFrom stats filter
 #' @export
 #' @examples
-#' rsi(close = c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
-rsi <- function(close, days = 14) {
+#' compute_rsi(close = c(100, 101, 102, 101, 103, 104, 103, 105), days = 3)
+compute_rsi <- function(close, days = 14) {
   n <- length(close)
   result <- rep(NA_real_, n)
   if (n <= days) {
@@ -230,15 +230,15 @@ rsi <- function(close, days = 14) {
 #' @return numeric vector as long as `close`, from -100 to 0
 #' @export
 #' @examples
-#' drawdown(close = c(100, 120, 90, 130, 65))
-drawdown <- function(close) {
+#' compute_drawdown(close = c(100, 120, 90, 130, 65))
+compute_drawdown <- function(close) {
   return((close / cummax(close) - 1) * 100)
 }
 ##########################################################################################
 # MONTHS BACK
 ##########################################################################################
-#' @title Move dates back by months
-#' @description Moves each date back `n` months, to the same day of the month or the last day of a shorter month.
+#' @title Compute dates moved back by months
+#' @description Computes each date moved back `n` months, to the same day of the month or the last day of a shorter month.
 #' @details A month before 31 March is 28 February (29 in a leap year), where
 #' [seq()] would overflow to 3 March, and a year before 29 February is 28
 #' February.
@@ -247,9 +247,9 @@ drawdown <- function(close) {
 #' @return dates, as many as `date`
 #' @keywords internal
 #' @examples
-#' golemstockindices:::months_back(date = as.Date(c("2025-03-31", "2025-05-15")), n = 1)
-#' golemstockindices:::months_back(date = as.Date("2024-02-29"), n = 12)
-months_back <- function(date, n) {
+#' golemstockindices:::compute_months_back(date = as.Date(c("2025-03-31", "2025-05-15")), n = 1)
+#' golemstockindices:::compute_months_back(date = as.Date("2024-02-29"), n = 12)
+compute_months_back <- function(date, n) {
   day <- as.POSIXlt(date)
   # months since January 1900, the origin of the years of POSIXlt
   month <- day$year * 12 + day$mon - n
@@ -260,16 +260,16 @@ months_back <- function(date, n) {
 ##########################################################################################
 # CURRENT STREAK
 ##########################################################################################
-#' @title Count the current run of rises or falls
-#' @description Counts how many closes in a row, up to the last one, rose or fell from the close before.
+#' @title Compute the current run of rises or falls
+#' @description Computes how many closes in a row, up to the last one, rose or fell from the close before.
 #' @details A close equal to the one before ends a run.
 #' @param close numeric vector of close prices, sorted by date
 #' @return integer: positive for rises, such as 3 for three rises in a row, negative for falls, and 0 when the last close did not move or there is only one
 #' @keywords internal
 #' @examples
-#' golemstockindices:::streak(close = c(100, 99, 101, 102, 103))
-#' golemstockindices:::streak(close = c(100, 101, 99, 98))
-streak <- function(close) {
+#' golemstockindices:::compute_streak(close = c(100, 99, 101, 102, 103))
+#' golemstockindices:::compute_streak(close = c(100, 101, 99, 98))
+compute_streak <- function(close) {
   moves <- sign(diff(close))
   n <- length(moves)
   if (n == 0 || is.na(moves[n]) || moves[n] == 0) {
@@ -283,19 +283,19 @@ streak <- function(close) {
 ##########################################################################################
 # INDEX SUMMARY
 ##########################################################################################
-#' @title Summarize where each index stands
-#' @description Summarizes each index of a price history by its last close, its changes since earlier days, its trend of the last year and its distance from its highs.
+#' @title Compute where each index stands
+#' @description Computes, for each index of a price history, its last close, its changes since earlier days, its trend of the last year and its distance from its highs.
 #' @details For each index: its last close, and the change in percent since the
 #' close before, since the last close at least a week and 1, 3, 6 and 9 months
 #' before, since the last close of the year before (year to date) and since
 #' the last close at least a year before, and how far it is below its highest
 #' close. Pass the whole history, as the highest close is that of the history
-#' given. The months are counted with [months_back()]: a month before 31 March
+#' given. The months are counted with [compute_months_back()]: a month before 31 March
 #' is the last day of February, and a year before 29 February is 28 February.
 #'
 #' It also gives the trend of the last year: the current run of rises or falls
-#' (see [streak()]), how far the last close is from its 200-day average (see
-#' [moving_average()]), and from the lowest and the highest close of the last
+#' (see [compute_streak()]), how far the last close is from its 200-day average (see
+#' [compute_moving_average()]), and from the lowest and the highest close of the last
 #' 52 weeks, the closes after the day a year before.
 #'
 #' With \eqn{C_T} the last close, on day \eqn{T}, and \eqn{t_k} the last day at
@@ -325,8 +325,8 @@ streak <- function(close) {
 #'   timestamp = as.Date(c("2024-12-31", "2025-06-30", "2025-12-31", "2026-01-02", "2026-01-05")),
 #'   close = c(100, 150, 120, 126, 132)
 #' )
-#' index_summary(history = history)
-index_summary <- function(history) {
+#' compute_index_summary(history = history)
+compute_index_summary <- function(history) {
   rows <- lapply(unique(history$label), function(label) {
     index_history <- history[history$label == label, ]
     index_history <- index_history[order(index_history$timestamp), ]
@@ -335,11 +335,11 @@ index_summary <- function(history) {
     date <- index_history$timestamp[n]
     change <- function(before) if (length(before) == 0) NA_real_ else (last / utils::tail(before, 1) - 1) * 100
     months_change <- function(months) {
-      return(change(index_history$close[index_history$timestamp <= months_back(date = date, n = months)]))
+      return(change(index_history$close[index_history$timestamp <= compute_months_back(date = date, n = months)]))
     }
     high <- which.max(index_history$close)
-    last_year <- index_history$close[index_history$timestamp > months_back(date = date, n = 12)]
-    average200 <- utils::tail(moving_average(close = index_history$close, days = 200), 1)
+    last_year <- index_history$close[index_history$timestamp > compute_months_back(date = date, n = 12)]
+    average200 <- utils::tail(compute_moving_average(close = index_history$close, days = 200), 1)
     return(data.frame(
       label = label,
       date = date,
@@ -356,7 +356,7 @@ index_summary <- function(history) {
       high_date = index_history$timestamp[high],
       from_high_pct = (last / index_history$close[high] - 1) * 100,
       first_date = index_history$timestamp[1],
-      streak = streak(close = index_history$close),
+      streak = compute_streak(close = index_history$close),
       average200 = average200,
       from_average200_pct = (last / average200 - 1) * 100,
       low52 = min(last_year),
@@ -371,7 +371,7 @@ index_summary <- function(history) {
 # PERFORMANCE PERIODS
 ##########################################################################################
 #' @title List the periods of the Performance tab
-#' @description Lists the periods of [index_summary()] that [performance_data()] and [plot_performance()] take, shortest first.
+#' @description Lists the periods of [compute_index_summary()] that [compute_performance()] and [plot_performance()] take, shortest first.
 #' @details The period "ytd", this year, comes before the year.
 #' @noRd
 #' @examples
@@ -386,7 +386,7 @@ performance_periods <- c("day", "week", "month", "month3", "month6", "month9", "
 #' CSV file. The indices without a currency, the VIX, are left out, as it
 #' measures the fear in the market rather than the value of shares, and so are
 #' the indices without the change, such as those younger than the period.
-#' @param summary result of [index_summary()]
+#' @param summary result of [compute_index_summary()]
 #' @param indices data frame of indices from [get_indices()]
 #' @param period `"day"`, `"week"`, `"month"`, `"month3"`, `"month6"`, `"month9"` (3, 6 and 9 months), `"ytd"` (year to date) or `"year"`
 #' @param currency `"local"` for a summary of the prices in the money of each index, or the currency they were converted to with [convert_prices()], `"USD"` or `"EUR"`, which then fills the `currency` column
@@ -398,8 +398,8 @@ performance_periods <- c("day", "week", "month", "month3", "month6", "month9", "
 #'   day_pct = c(0.4, -0.8, 5), week_pct = 1, month_pct = 2, month3_pct = 4, month6_pct = 8,
 #'   month9_pct = 12, ytd_pct = c(14, 18, -10), year_pct = 15
 #' )
-#' golemstockindices:::performance_data(summary = index_changes, indices = get_indices(), period = "day")
-performance_data <- function(summary, indices, period = performance_periods, currency = "local") {
+#' golemstockindices:::compute_performance(summary = index_changes, indices = get_indices(), period = "day")
+compute_performance <- function(summary, indices, period = performance_periods, currency = "local") {
   period <- match.arg(period)
   shares <- indices[!is.na(indices$currency), c("label", "region", "currency", "type")]
   changes <- merge(summary[c("label", "date", "close", paste0(period, "_pct"))], shares, by = "label")
@@ -422,7 +422,7 @@ performance_data <- function(summary, indices, period = performance_periods, cur
 #' on a weekend. A region whose indices all share a day is named as a region,
 #' a few indices by their labels, and more by their number, as the Date column
 #' of the table has the day of each.
-#' @param summary result of [index_summary()]
+#' @param summary result of [compute_index_summary()]
 #' @param indices data frame of indices from [get_indices()], for the regions
 #' @return string, such as "Daily closes from Yahoo Finance, up to 6 Nov 2026; 8 Nov 2026 for Sensex"
 #' @noRd
@@ -462,7 +462,7 @@ closes_text <- function(summary, indices) {
     } else {
       c(regions[whole], rest)
     }
-    parts[i] <- paste(long_date(date = others[i]), "for", and_list(x = unname(who)))
+    parts[i] <- paste(long_date(date = others[i]), "for", str_and_list(x = unname(who)))
   }
   return(paste0(text, "; ", paste(parts, collapse = "; ")))
 }

@@ -1,15 +1,15 @@
 ##########################################################################################
 # TIMESERIES TAB
 ##########################################################################################
-#' @title Group the index choices by region
-#' @description Groups the labels of the indices by region for a picker.
+#' @title Generate the index choices by region
+#' @description Generates the labels of the indices grouped by region for a picker.
 #' @param indices data frame of indices from [get_indices()]
 #' @return named list of index labels, one element per region, for the
 #'   `choices` of [shiny::selectInput()].
 #' @keywords internal
 #' @examples
-#' golemstockindices:::index_choices(indices = get_indices())
-index_choices <- function(indices) {
+#' golemstockindices:::generate_index_choices(indices = get_indices())
+generate_index_choices <- function(indices) {
   choices <- split(indices$label, factor(indices$region, levels = unique(indices$region)))
   return(choices)
 }
@@ -40,7 +40,7 @@ mod_timeseries_ui <- function(id, indices) {
   page <- tagList(
     div(
       class = "d-flex flex-wrap align-items-end gap-3",
-      selectInput(ns("index"), label = "Index", choices = index_choices(indices = indices), selectize = FALSE, width = "14rem"),
+      selectInput(ns("index"), label = "Index", choices = generate_index_choices(indices = indices), selectize = FALSE, width = "14rem"),
       checkboxGroupInput(ns("indicators"),
         label = "Indicators", inline = TRUE,
         choices = c("Bollinger bands" = "bollinger", "RSI" = "rsi")
@@ -106,7 +106,7 @@ mod_timeseries_server <- function(id, indices, dark_mode) {
       }),
       stem = reactive({
         req(history())
-        paste0(file_stem(label = unique(history()$label)), "-history")
+        paste0(generate_file_stem(label = unique(history()$label)), "-history")
       })
     )
 

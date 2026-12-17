@@ -42,7 +42,7 @@ mod_overview_ui <- function(id) {
 ##########################################################################################
 #' @title Run the Overview tab server
 #' @description Gets the whole history of every index, sums it up with
-#' [index_summary()] and shows it as a table, with a small line of each
+#' [compute_index_summary()] and shows it as a table, with a small line of each
 #' index's last year.
 #' @details The histories are brought up to date when they are more than an
 #' hour old, and the table follows while the page stays open. The strip and
@@ -54,7 +54,7 @@ mod_overview_ui <- function(id) {
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
 #'   app.
 #' @return list of two reactives, for [mod_performance_server()]: `summary`,
-#'   the [index_summary()] of every index, and `history`, their whole price
+#'   the [compute_index_summary()] of every index, and `history`, their whole price
 #'   histories.
 #' @import shiny
 #' @importFrom DT renderDT
@@ -77,11 +77,11 @@ mod_overview_server <- function(id, indices, dark_mode) {
       validate(need(index_history, "The prices cannot be downloaded right now"))
       index_history
     })
-    overview_summary <- reactive(index_summary(history = history()))
+    overview_summary <- reactive(compute_index_summary(history = history()))
 
     status <- reactive({
       invalidateLater(60 * 1000)
-      market_status()
+      compute_market_status()
     })
 
     output$markets <- renderUI(market_strip(status = status(), table_id = session$ns("exchanges")))

@@ -1,8 +1,8 @@
 ##########################################################################################
 # CHANGE COLORS
 ##########################################################################################
-#' @title Compute the color of a price change
-#' @description Computes CSS colors that are red for losses and green for gains, more opaque
+#' @title Generate the color of a price change
+#' @description Generates CSS colors that are red for losses and green for gains, more opaque
 #' the larger the change.
 #' @details Changes near zero take the color of the page in light and dark mode. The colors are
 #' at most 75% opaque, so the text on top stays readable in both modes. With \eqn{s} the
@@ -12,8 +12,8 @@
 #' @return character vector of CSS `rgba()` colors, one per `strength`
 #' @keywords internal
 #' @examples
-#' golemstockindices:::change_color(strength = c(0, 0.5, 1), gain = TRUE)
-change_color <- function(strength, gain) {
+#' golemstockindices:::generate_change_colors(strength = c(0, 0.5, 1), gain = TRUE)
+generate_change_colors <- function(strength, gain) {
   rgb_values <- if (gain) "25,135,84" else "220,53,69"
   result <- sprintf("rgba(%s,%.3f)", rgb_values, 0.75 * strength)
   return(result)
@@ -21,8 +21,8 @@ change_color <- function(strength, gain) {
 ##########################################################################################
 # TABLE SHADES
 ##########################################################################################
-#' @title Compute the shades of a table column around a middle
-#' @description Computes 5 shades of red below the middle and 5 of green above it, for
+#' @title Generate the shades of a table column around a middle
+#' @description Generates 5 shades of red below the middle and 5 of green above it, for
 #' [DT::formatStyle()].
 #' @details The shades go up to the largest distance from the middle, and there is no color
 #' near it. With \eqn{m} the `middle` and \eqn{L = \max_i |v_i - m|} the largest distance of the
@@ -38,16 +38,16 @@ change_color <- function(strength, gain) {
 #' @importFrom DT styleInterval
 #' @keywords internal
 #' @examples
-#' golemstockindices:::shade_interval(values = c(-3, 1, 2.5), middle = 0)
-shade_interval <- function(values, middle) {
+#' golemstockindices:::generate_shade_interval(values = c(-3, 1, 2.5), middle = 0)
+generate_shade_interval <- function(values, middle) {
   limit <- max(abs(values - middle), 1e-9, na.rm = TRUE)
   steps <- c(1, 0.8, 0.6, 0.4, 0.2)
   result <- DT::styleInterval(
     middle + limit * seq(-0.9, 0.9, by = 0.2),
     c(
-      change_color(strength = steps, gain = FALSE),
-      change_color(strength = 0, gain = TRUE),
-      change_color(strength = rev(steps), gain = TRUE)
+      generate_change_colors(strength = steps, gain = FALSE),
+      generate_change_colors(strength = 0, gain = TRUE),
+      generate_change_colors(strength = rev(steps), gain = TRUE)
     )
   )
   return(result)
@@ -87,25 +87,25 @@ compact_traces <- function(p) {
 # PLOTLY COLORS
 ##########################################################################################
 #' @title Define the color scale for price changes
-#' @description Defines the plotly version of `change_color()`: losses below the middle, gains
+#' @description Defines the plotly version of `generate_change_colors()`: losses below the middle, gains
 #' above it and no color in the middle.
 #' @noRd
 #' @examples
 #' golemstockindices:::colorscale_change
 colorscale_change <- list(
-  c(0, change_color(strength = 1, gain = FALSE)),
-  c(0.5, change_color(strength = 0, gain = FALSE)),
-  c(0.5, change_color(strength = 0, gain = TRUE)),
-  c(1, change_color(strength = 1, gain = TRUE))
+  c(0, generate_change_colors(strength = 1, gain = FALSE)),
+  c(0.5, generate_change_colors(strength = 0, gain = FALSE)),
+  c(0.5, generate_change_colors(strength = 0, gain = TRUE)),
+  c(1, generate_change_colors(strength = 1, gain = TRUE))
 )
-#' @title Get the text color of the light or dark mode
-#' @description Gets the body text color of Bootstrap in the mode of the app.
+#' @title Generate the text color of the light or dark mode
+#' @description Generates the body text color of Bootstrap in the mode of the app.
 #' @param mode `"light"` or `"dark"`, the mode of the app
 #' @return CSS color, the body text color of Bootstrap in that mode
 #' @keywords internal
 #' @examples
-#' golemstockindices:::text_color(mode = "dark")
-text_color <- function(mode) {
+#' golemstockindices:::generate_text_color(mode = "dark")
+generate_text_color <- function(mode) {
   result <- if (identical(mode, "dark")) "#dee2e6" else "#212529"
   return(result)
 }
@@ -131,22 +131,22 @@ plot_theme <- function(p, mode) {
     list(p,
       paper_bgcolor = "rgba(0,0,0,0)",
       plot_bgcolor = "rgba(0,0,0,0)",
-      font = list(color = text_color(mode = mode))
+      font = list(color = generate_text_color(mode = mode))
     ),
     stats::setNames(rep(list(grid_style), length(axes)), axes)
   ))
   return(result)
 }
-#' @title Get the background colors of plotly buttons for the light or dark mode
-#' @description Gets the colors of plotly buttons, which default to a light background that
+#' @title Generate the background colors of plotly buttons for the light or dark mode
+#' @description Generates the colors of plotly buttons, which default to a light background that
 #' hides the light text of the dark mode.
 #' @param mode `"light"` or `"dark"`, the mode of the app
 #' @return list with the `bgcolor` and `activecolor` of the buttons, as used by a plotly
 #'   `rangeselector`
 #' @keywords internal
 #' @examples
-#' golemstockindices:::button_colors(mode = "dark")
-button_colors <- function(mode) {
+#' golemstockindices:::generate_button_colors(mode = "dark")
+generate_button_colors <- function(mode) {
   if (identical(mode, "dark")) {
     result <- list(bgcolor = "#343a40", activecolor = "#6c757d")
   } else {
@@ -181,16 +181,16 @@ check_one_index <- function(history) {
 ##########################################################################################
 # MINUTES
 ##########################################################################################
-#' @title Count the minutes since a time
-#' @description Counts the minutes from a time until now.
+#' @title Compute the minutes since a time
+#' @description Computes the minutes from a time until now.
 #' @details With \eqn{t} the `time` and \eqn{t_0} the time now, in seconds, the result is
 #' \eqn{(t_0 - t) / 60}.
 #' @param time POSIXct time
 #' @return number of minutes from `time` until now
 #' @keywords internal
 #' @examples
-#' golemstockindices:::minutes_since(time = Sys.time() - 90)
-minutes_since <- function(time) {
+#' golemstockindices:::compute_minutes_since(time = Sys.time() - 90)
+compute_minutes_since <- function(time) {
   result <- as.numeric(difftime(Sys.time(), time, units = "mins"))
   return(result)
 }

@@ -69,8 +69,8 @@ exchanges <- list(
 ##########################################################################################
 # MARKET STATUS
 ##########################################################################################
-#' @title Check which exchanges are open
-#' @description Checks for each exchange whether it is open, at lunch or closed, and when that
+#' @title Compute which exchanges are open
+#' @description Computes for each exchange whether it is open, at lunch or closed, and when that
 #' changes.
 #' @details The check uses the regular sessions of the exchange on weekdays, and its local
 #' time. Holidays are not known, so on a holiday an exchange shows as open.
@@ -82,10 +82,10 @@ exchanges <- list(
 #'   labels of its indices joined by commas
 #' @export
 #' @examples
-#' market_status()
+#' compute_market_status()
 #' # a Monday at 15:00 UTC: New York, London and the euro area are open
-#' market_status(now = as.POSIXct("2026-11-09 15:00", tz = "UTC"))
-market_status <- function(now = Sys.time()) {
+#' compute_market_status(now = as.POSIXct("2026-11-09 15:00", tz = "UTC"))
+compute_market_status <- function(now = Sys.time()) {
   minutes <- function(hhmm) {
     parts <- as.integer(strsplit(hhmm, ":")[[1]])
     return(parts[1] * 60 + parts[2])
@@ -140,12 +140,12 @@ market_status <- function(now = Sys.time()) {
 #' open, an amber one at lunch and a gray one when it is closed.
 #' @details Hovering over a label gives its local time, when that changes and its indices; the
 #' table of [market_table()] has them all.
-#' @param status result of [market_status()]
+#' @param status result of [compute_market_status()]
 #' @param table_id id of that table on the page, for a link to it, or `NULL` for none
 #' @return `div` of Shiny UI elements
 #' @keywords internal
 #' @examples
-#' golemstockindices:::market_strip(status = market_status())
+#' golemstockindices:::market_strip(status = compute_market_status())
 market_strip <- function(status, table_id = NULL) {
   result <- div(
     class = "market-strip",
@@ -170,11 +170,11 @@ market_strip <- function(status, table_id = NULL) {
 #' state, regular sessions and time zone.
 #' @details The state is open, at lunch or closed, with the dot of the strip of
 #' [market_strip()], and when that changes.
-#' @param status result of [market_status()]
+#' @param status result of [compute_market_status()]
 #' @return `table` of Shiny UI elements
 #' @keywords internal
 #' @examples
-#' golemstockindices:::market_table(status = market_status())
+#' golemstockindices:::market_table(status = compute_market_status())
 market_table <- function(status) {
   states <- c(open = "Open", lunch = "Lunch break", closed = "Closed")
   result <- tags$table(
@@ -246,7 +246,7 @@ sparkline_svg <- function(date, close, label, width = 110, height = 26) {
       '<svg width="%d" height="%d" viewBox="0 0 %d %d" role="img" aria-label="%s over the last year: %s%%">',
       '<polyline fill="none" stroke="%s" stroke-width="1.5" stroke-linejoin="round" points="%s"/></svg>'
     ),
-    width, height, width, height, gsub("&", "&amp;", label, fixed = TRUE), signed(x = change),
+    width, height, width, height, gsub("&", "&amp;", label, fixed = TRUE), format_signed(x = change),
     if (change >= 0) "#198754" else "#dc3545",
     paste(sprintf("%.1f,%.1f", x_px, y_px), collapse = " ")
   )

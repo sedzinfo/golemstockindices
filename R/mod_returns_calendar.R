@@ -67,7 +67,7 @@ mod_returns_calendar_server <- function(id, history, dark_mode) {
   moduleServer(id, function(input, output, session) {
     calendar <- reactive({
       validate(need(history(), "Data not available for this index"))
-      monthly_returns(history = history())
+      compute_monthly_returns(history = history())
     })
 
     output$plot <- plotly::renderPlotly({
@@ -77,7 +77,7 @@ mod_returns_calendar_server <- function(id, history, dark_mode) {
 
     output$csv <- csv_download(
       data = reactive(data.frame(year = as.integer(rownames(calendar())), calendar(), check.names = FALSE, row.names = NULL)),
-      stem = reactive(paste0(file_stem(label = unique(history()$label)), "-monthly-returns"))
+      stem = reactive(paste0(generate_file_stem(label = unique(history()$label)), "-monthly-returns"))
     )
   })
 }

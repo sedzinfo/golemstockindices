@@ -1,16 +1,16 @@
 ##########################################################################################
 # FILE NAMES
 ##########################################################################################
-#' @title Turn a label into a file name stem
-#' @description Turns a label into lower case, with every run of characters other than letters
+#' @title Generate a file name stem from a label
+#' @description Generates a stem from a label in lower case, with every run of characters other than letters
 #' and digits replaced by a hyphen.
 #' @details For example "S&P 500" becomes "s-p-500".
 #' @param label character string, such as an index label
 #' @return character string that can be used in a file name
 #' @keywords internal
 #' @examples
-#' golemstockindices:::file_stem(label = "S&P 500")
-file_stem <- function(label) {
+#' golemstockindices:::generate_file_stem(label = "S&P 500")
+generate_file_stem <- function(label) {
   result <- gsub("^-+|-+$", "", gsub("[^a-z0-9]+", "-", tolower(label)))
   return(result)
 }

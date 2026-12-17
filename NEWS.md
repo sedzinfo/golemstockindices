@@ -1,3 +1,23 @@
+# golemstockindices (development version)
+
+## Breaking changes
+
+* Exported functions were renamed to follow the naming rules, and the old names are gone:
+  * `bollinger_bands()` -> `compute_bollinger_bands()`
+  * `drawdown()` -> `compute_drawdown()`
+  * `drawdown_analysis()` -> `compute_drawdown_analysis()`
+  * `drawdown_episodes()` -> `compute_drawdown_episodes()`
+  * `index_summary()` -> `compute_index_summary()`
+  * `market_status()` -> `compute_market_status()`
+  * `monthly_returns()` -> `compute_monthly_returns()`
+  * `moving_average()` -> `compute_moving_average()`
+  * `normalize_prices()` -> `compute_normalized_prices()`
+  * `relative_prices()` -> `compute_relative_prices()`
+  * `rsi()` -> `compute_rsi()`
+  * `seasonal_returns()` -> `compute_seasonal_returns()`
+  * `seasonality_analysis()` -> `compute_seasonality_analysis()`
+  * `volatility_analysis()` -> `compute_volatility_analysis()`
+
 # golemstockindices 0.1.0
 
 * First version: a 'shiny' app for exploring 44 major stock market indices of the US (S&P 500, Dow Jones, Nasdaq Composite, NYSE Composite, Russell 2000), the rest of the Americas (S&P/TSX Composite, Bovespa, IPC Mexico), Europe (STOXX Europe 600, Euro Stoxx 50, FTSE 100, DAX, CAC 40, IBEX 35, FTSE MIB, SMI, Euronext 100, BEL 20, AEX, ATX, ISEQ All Share, PSI, OMX Stockholm 30, OMX Copenhagen 25, OMX Helsinki 25, OSEBX, OMX Tallinn, OMX Riga, OMX Vilnius, Athens General, BIST 100) and Asia-Pacific (Nikkei 225, Shanghai Composite, Hang Seng, KOSPI, Taiwan Weighted, Sensex, Straits Times, ASX 200, All Ordinaries, NZX 50, IDX Composite, FTSE Bursa Malaysia KLCI), and the VIX, with daily prices from Yahoo Finance and no API key. The Bovespa starts in 1995, after Brazil's hyperinflation. Start it with `run_app()`.

@@ -13,7 +13,7 @@ plot_compare(
 )
 }
 \arguments{
-\item{prices}{prices from \code{\link[=normalize_prices]{normalize_prices()}}}
+\item{prices}{prices from \code{\link[=compute_normalized_prices]{compute_normalized_prices()}}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
 page}
@@ -26,7 +26,7 @@ currency they were converted to with \code{\link[=convert_prices]{convert_prices
 \code{"EUR"}, for the title}
 
 \item{base}{\code{NULL} for the normalized prices, or the label of the index
-that \code{prices}, from \code{\link[=relative_prices]{relative_prices()}}, are relative to, for the title
+that \code{prices}, from \code{\link[=compute_relative_prices]{compute_relative_prices()}}, are relative to, for the title
 and a dashed line at 100, where an index did as well as the base}
 }
 \value{
@@ -57,13 +57,13 @@ rates <- data.frame(
   currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
   per_usd = rep(c(0.92, 145), each = length(days))
 )
-plot_compare(prices = normalize_prices(history = history))
+plot_compare(prices = compute_normalized_prices(history = history))
 # in US dollars
 plot_compare(
-  prices = normalize_prices(history = convert_prices(history = history, to = "USD", rates = rates)),
+  prices = compute_normalized_prices(history = convert_prices(history = history, to = "USD", rates = rates)),
   currency = "USD"
 )
 # against the S&P 500
-relative <- relative_prices(prices = normalize_prices(history = history), base = "S&P 500")
+relative <- compute_relative_prices(prices = compute_normalized_prices(history = history), base = "S&P 500")
 plot_compare(prices = relative, base = "S&P 500")
 }

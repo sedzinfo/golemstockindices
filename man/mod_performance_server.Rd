@@ -10,7 +10,7 @@ mod_performance_server(id, summary, history, indices, dark_mode)
 \item{id}{module namespace id, must match the id used in
 \code{\link[=mod_performance_ui]{mod_performance_ui()}}.}
 
-\item{summary}{reactive returning the \code{\link[=index_summary]{index_summary()}} of every index,
+\item{summary}{reactive returning the \code{\link[=compute_index_summary]{compute_index_summary()}} of every index,
 as \code{\link[=mod_overview_server]{mod_overview_server()}} returns it.}
 
 \item{history}{reactive returning the whole price history of every index,
@@ -34,7 +34,7 @@ tab. US dollars and euros come from its price histories, converted with
 \code{\link[=convert_prices]{convert_prices()}}, so the histories are downloaded once for both tabs.
 The CSV file is named like \verb{performance-ytd-2026-11-07.csv}, or
 \verb{performance-ytd-usd-2026-11-07.csv} in US dollars, and holds the changes
-of the chart from \code{\link[=performance_data]{performance_data()}}, unrounded.
+of the chart from \code{\link[=compute_performance]{compute_performance()}}, unrounded.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

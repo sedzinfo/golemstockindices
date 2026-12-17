@@ -66,12 +66,12 @@ mod_seasonality_ui <- function(id) {
 ##########################################################################################
 #' @title Run the Seasonality tab server
 #' @description Analyzes the returns of the index selected in the Timeseries
-#' tab with [seasonality_analysis()], and shows them in words, as a chart and
+#' tab with [compute_seasonality_analysis()], and shows them in words, as a chart and
 #' as a table.
 #' @details The returns are grouped by day of the week, week of the year,
 #' month or year of the US presidential cycle, or by a calendar effect. The CSV
 #' file is named like `s-p-500-seasonality-month-2026-11-07.csv` and holds
-#' [seasonality_csv()]: a row per group.
+#' [compute_seasonality_groups()]: a row per group.
 #' @param id module namespace id, must match the id used in
 #'   [mod_seasonality_ui()].
 #' @param history reactive returning the price history of the selected index,
@@ -106,7 +106,7 @@ mod_seasonality_server <- function(id, history, dark_mode) {
 
     analysis <- reactive({
       validate(need(history(), "Data not available for this index"))
-      seasonality <- seasonality_analysis(history = history(), period = period())
+      seasonality <- compute_seasonality_analysis(history = history(), period = period())
       units <- seasonality_periods[[period()]]$units
       validate(need(seasonality, paste0("Not enough history: the returns need at least two complete ", units, " in a row")))
       seasonality
@@ -127,8 +127,8 @@ mod_seasonality_server <- function(id, history, dark_mode) {
     output$table <- DT::renderDT(seasonality_table(analysis = analysis()))
 
     output$csv <- csv_download(
-      data = reactive(seasonality_csv(analysis = analysis())),
-      stem = reactive(paste0(file_stem(label = analysis()$index), "-seasonality-", analysis()$period))
+      data = reactive(compute_seasonality_groups(analysis = analysis())),
+      stem = reactive(paste0(generate_file_stem(label = analysis()$index), "-seasonality-", analysis()$period))
     )
   })
 }

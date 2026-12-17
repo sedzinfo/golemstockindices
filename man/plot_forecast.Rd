@@ -7,7 +7,7 @@
 plot_forecast(analysis, mode = "light", context_days = 30)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}, with a forecast: there is
+\item{analysis}{result of \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}, with a forecast: there is
 none when the GARCH model could not be fitted}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
@@ -20,7 +20,7 @@ plotly object
 }
 \description{
 Plots the last closes of an index and the forecast of its next days from the
-GARCH model of \code{\link[=volatility_analysis]{volatility_analysis()}}.
+GARCH model of \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}.
 }
 \details{
 The forecast is the median close, and the ranges of the middle half
@@ -38,10 +38,10 @@ history <- data.frame(
   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-plot_forecast(analysis = volatility_analysis(history = history))
+plot_forecast(analysis = compute_volatility_analysis(history = history))
 # the next 14 days after the last 60 closes
 plot_forecast(
-  analysis = volatility_analysis(history = history, forecast_days = 14),
+  analysis = compute_volatility_analysis(history = history, forecast_days = 14),
   context_days = 60
 )
 }

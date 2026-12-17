@@ -7,7 +7,7 @@
 overview_table(summary, indices = get_indices(), history = NULL)
 }
 \arguments{
-\item{summary}{result of \code{\link[=index_summary]{index_summary()}}}
+\item{summary}{result of \code{\link[=compute_index_summary]{compute_index_summary()}}}
 
 \item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}, for the regions
 and currencies}
@@ -19,7 +19,7 @@ of the last year, or \code{NULL} for none}
 DT datatable
 }
 \description{
-Tabulates a row per index of \code{\link[=index_summary]{index_summary()}}, in the order of \code{\link[=get_indices]{get_indices()}}.
+Tabulates a row per index of \code{\link[=compute_index_summary]{compute_index_summary()}}, in the order of \code{\link[=get_indices]{get_indices()}}.
 }
 \details{
 A row has the region of the index, its last close and its date, the
@@ -50,5 +50,5 @@ rates <- data.frame(
   currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
   per_usd = rep(c(0.92, 145), each = length(days))
 )
-overview_table(summary = index_summary(history = history), history = history)
+overview_table(summary = compute_index_summary(history = history), history = history)
 }

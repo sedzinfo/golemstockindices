@@ -21,12 +21,12 @@ nothing, called for registering the module server
 }
 \description{
 Analyzes the falls of the index selected in the Timeseries
-tab from its all-time high with \code{\link[=drawdown_analysis]{drawdown_analysis()}}, and shows them in
+tab from its all-time high with \code{\link[=compute_drawdown_analysis]{compute_drawdown_analysis()}}, and shows them in
 words, as a chart and as a table.
 }
 \details{
 The CSV file is named like \verb{s-p-500-drawdowns-2026-11-06.csv} and
-holds \code{\link[=drawdown_csv]{drawdown_csv()}}: a row per fall of the chosen size.
+holds \code{\link[=compute_drawdown_falls]{compute_drawdown_falls()}}: a row per fall of the chosen size.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

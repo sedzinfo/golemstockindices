@@ -101,19 +101,19 @@ $$\mathrm{upper}_t = \bar{c}_{20,t} + 2\,\mathrm{sd}_{20,t}, \quad \mathrm{lower
 plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
 ```
 
-`bollinger_bands()` and `rsi()` calculate them, for your own charts or tables:
+`compute_bollinger_bands()` and `compute_rsi()` calculate them, for your own charts or tables:
 
 ```{r indicators}
 indicators <- data.frame(
   date = spx$timestamp, close = spx$close,
-  bollinger_bands(close = spx$close), rsi = rsi(close = spx$close)
+  compute_bollinger_bands(close = spx$close), rsi = compute_rsi(close = spx$close)
 )
 tail(indicators, 3)
 ```
 
 ## Compare indices
 
-To compare several indices, download them together and pass them through `normalize_prices()`. It starts every index at 100 on the first date on which all of them have data, so 150 means the price rose by half since that date:
+To compare several indices, download them together and pass them through `compute_normalized_prices()`. It starts every index at 100 on the first date on which all of them have data, so 150 means the price rose by half since that date:
 
 $$\mathrm{index}_t = 100 \times \frac{\mathrm{close}_t}{\mathrm{close}_{t_0}}$$
 
@@ -121,28 +121,28 @@ where $t_0$ is that first date.
 
 ```{r compare, fig.height = 7}
 history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
-prices <- normalize_prices(history = history)
+prices <- compute_normalized_prices(history = history)
 tail(prices[, c("label", "timestamp", "close", "index")])
 plot_compare(prices = prices)
 ```
 
 The Linear and Log buttons switch the vertical axis. On the log axis equal distances are equal percentages. The history is the last year, because that is what `get_history()` downloads when it has no start date.
 
-To see how the indices did against one of them, pass the normalized prices to `relative_prices()` with the label of that index, the base. Each of the other lines is then its ratio to the base, 100 at the start: above 100 the index did better than the base since then, below it worse. Tell `plot_compare()` the base, for the title and a dashed line at 100:
+To see how the indices did against one of them, pass the normalized prices to `compute_relative_prices()` with the label of that index, the base. Each of the other lines is then its ratio to the base, 100 at the start: above 100 the index did better than the base since then, below it worse. Tell `plot_compare()` the base, for the title and a dashed line at 100:
 
 ```{r relative, fig.height = 7}
-plot_compare(prices = relative_prices(prices = prices, base = "S&P 500"), base = "S&P 500")
+plot_compare(prices = compute_relative_prices(prices = prices, base = "S&P 500"), base = "S&P 500")
 ```
 
 ## Currency conversion
 
 Each index is in the money of its shares, so a chart of indices from several countries mixes currencies. `convert_prices()` converts the prices to US dollars (`"USD"`) or euros (`"EUR"`); `"local"`, the default, leaves them as they are. It multiplies each price by the exchange rate of its day, from Yahoo Finance. Volumes and the VIX are left as they are.
 
-Pass the converted history to `normalize_prices()` and tell `plot_compare()` the currency, for the title:
+Pass the converted history to `compute_normalized_prices()` and tell `plot_compare()` the currency, for the title:
 
 ```{r euros, eval = rates, fig.height = 7}
 euros <- convert_prices(history = history, to = "EUR")
-plot_compare(prices = normalize_prices(history = euros), currency = "EUR")
+plot_compare(prices = compute_normalized_prices(history = euros), currency = "EUR")
 ```
 
 `r if (online && !rates) "> The exchange rates could not be downloaded when this page was built, so the chart above is not drawn."`
@@ -151,10 +151,10 @@ The daily rates are not taken at the close of each exchange, so the change of a 
 
 ## Monthly returns
 
-`monthly_returns()` turns an index's prices into a matrix of returns in percent, with a row per year and a column per month. `plot_returns_calendar()` draws it as a heatmap, from red for falls to green for rises:
+`compute_monthly_returns()` turns an index's prices into a matrix of returns in percent, with a row per year and a column per month. `plot_returns_calendar()` draws it as a heatmap, from red for falls to green for rises:
 
 ```{r calendar, fig.height = 7}
-returns <- monthly_returns(history = spx)
+returns <- compute_monthly_returns(history = spx)
 tail(returns, 3)
 plot_returns_calendar(calendar = returns, label = "S&P 500")
 ```

@@ -27,7 +27,7 @@ keeps the levels with the rounding errors of single precision, such as
 4554.97998046875 for 4554.98, so they are rounded to the 7 significant
 digits single precision holds, and to at least the 2 decimals indices are
 published with: 4554.98 for an index, and 0.90496 for the euros a dollar
-buys (see \code{\link[=currency_rates]{currency_rates()}}), which 2 decimals would turn into 0.9. With
+buys (see \code{\link[=get_currency_rates]{get_currency_rates()}}), which 2 decimals would turn into 0.9. With
 \eqn{v} a level, it is rounded to
 \eqn{\min(\max(2, 6 - \lfloor \log_{10} |v| \rfloor), 15)} decimals;
 the volume is rounded to whole numbers.

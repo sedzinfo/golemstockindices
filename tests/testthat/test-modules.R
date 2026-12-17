@@ -22,13 +22,13 @@ test_that("the compare module waits for the index selection, then reports missin
   })
 })
 
-test_that("file_stem() turns an index label into a file name", {
-  expect_equal(file_stem("S&P 500"), "s-p-500")
-  expect_equal(file_stem("Euro Stoxx 50"), "euro-stoxx-50")
+test_that("generate_file_stem() turns an index label into a file name", {
+  expect_equal(generate_file_stem("S&P 500"), "s-p-500")
+  expect_equal(generate_file_stem("Euro Stoxx 50"), "euro-stoxx-50")
 })
 
 test_that("the index pickers group the indices by region", {
-  choices <- index_choices(get_indices())
+  choices <- generate_index_choices(get_indices())
   expect_equal(names(choices), c("US", "Americas", "Europe", "Africa", "Asia-Pacific"))
   expect_equal(choices$Africa, "FTSE/JSE Top 40")
   expect_true(all(c("S&P 500", "VIX") %in% choices$US))
@@ -111,7 +111,7 @@ test_that("the about tab explains every tab, every column of the overview and ev
   for (tab in c("Overview", "Performance", "Timeseries", "Compare", "Returns calendar", "Seasonality", "Volatility", "Drawdowns")) {
     expect_match(page, paste0(">", tab, "</h3>"), fixed = TRUE, label = tab)
   }
-  for (column in names(overview_table(index_summary(history), indices)$x$data)) {
+  for (column in names(overview_table(compute_index_summary(history), indices)$x$data)) {
     expect_match(page, paste0("<code>", column, "</code>"), fixed = TRUE, label = column)
   }
   for (index in get_indices()$label) {
@@ -205,7 +205,7 @@ test_that("the overview shows the open exchanges and returns the summary for the
 })
 
 test_that("the performance tab charts the change over the period picked, and downloads it", {
-  overview_summary <- reactive(index_summary(history))
+  overview_summary <- reactive(compute_index_summary(history))
   testServer(mod_performance_server, args = list(summary = overview_summary, history = reactive(history), indices = indices, dark_mode = light), {
     # the test history has no close of the year before, so no change this year: an empty chart
     expect_no_error(output$plot)
@@ -224,9 +224,9 @@ test_that("the performance and compare tabs convert the indices to the currency 
   indices_with_currency$currency[indices_with_currency$label == "Beta (B)"] <- "EUR"
   indices_with_currency$type[indices_with_currency$label == "Beta (B)"] <- "price"
   rates <- data.frame(currency = "EUR", timestamp = as.Date(c("2024-03-01", "2024-03-28")), per_usd = c(0.5, 0.25))
-  local_mocked_bindings(currency_rates = function(currencies) rates[rates$currency %in% currencies, ])
+  local_mocked_bindings(get_currency_rates = function(currencies) rates[rates$currency %in% currencies, ])
   local_mocked_bindings(get_history = function(labels, start_date, indices) history[history$label %in% labels, ])
-  testServer(mod_performance_server, args = list(summary = reactive(index_summary(history)), history = reactive(history), indices = indices_with_currency, dark_mode = light), {
+  testServer(mod_performance_server, args = list(summary = reactive(compute_index_summary(history)), history = reactive(history), indices = indices_with_currency, dark_mode = light), {
     session$setInputs(period = "day", currency = "USD")
     expect_match(output$plot, "Change on the day in US dollars", fixed = TRUE)
     csv <- utils::read.csv(output$csv)
@@ -247,8 +247,8 @@ test_that("the performance and compare tabs convert the indices to the currency 
     expect_match(output$note$html, "comparison starts on 1 Mar 2024", fixed = TRUE)
   })
   # without exchange rates, the tab says which indices it had to leave out
-  local_mocked_bindings(currency_rates = function(currencies) rates[0, ])
-  testServer(mod_performance_server, args = list(summary = reactive(index_summary(history)), history = reactive(history), indices = indices_with_currency, dark_mode = light), {
+  local_mocked_bindings(get_currency_rates = function(currencies) rates[0, ])
+  testServer(mod_performance_server, args = list(summary = reactive(compute_index_summary(history)), history = reactive(history), indices = indices_with_currency, dark_mode = light), {
     session$setInputs(period = "day", currency = "USD")
     expect_match(output$note$html, "No exchange rates for Beta (B) right now, so it is left out.", fixed = TRUE)
     expect_equal(utils::read.csv(output$csv)$label, "Alpha (A)")

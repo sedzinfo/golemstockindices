@@ -37,14 +37,14 @@ spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
 
 ## Volatility
 
-`volatility_analysis()` asks whether the volatility of the last 21 trading days, and the move of the last 2 days, are normal for the index. It compares them with the index's history and with a GARCH(1,1) model, and forecasts the next 5 trading days. All its windows count trading days, and a year is 252 of them. It needs more than a year of history.
+`compute_volatility_analysis()` asks whether the volatility of the last 21 trading days, and the move of the last 2 days, are normal for the index. It compares them with the index's history and with a GARCH(1,1) model, and forecasts the next 5 trading days. All its windows count trading days, and a year is 252 of them. It needs more than a year of history.
 
 The return of a day is $r_t = \ln(\mathrm{close}_t / \mathrm{close}_{t-1})$, and the volatility of $n$ days is $\mathrm{sd}(r_{t-n+1},\dots,r_t)\sqrt{252}$. The GARCH(1,1) model says that the variance of a day depends on the size of the move before it and on the variance before it:
 
 $$\sigma_t^2 = \omega + \alpha\, e_{t-1}^2 + \beta\, \sigma_{t-1}^2, \quad e_t = r_t - \mu$$
 
 ```{r volatility}
-analysis <- volatility_analysis(history = spx)
+analysis <- compute_volatility_analysis(history = spx)
 text <- volatility_text(analysis = analysis)
 text$month$headline
 writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
@@ -74,29 +74,29 @@ plot_forecast(analysis = analysis)
 
 The GARCH model needs at least 500 days before the last days. Without one, `plot_volatility()` draws only its upper panel, and `plot_forecast()` stops with an error that says there is no forecast.
 
-The arguments of `volatility_analysis()` change the periods. For example, `month_days = 5` and `recent_days = 1` ask about the last week and the last day:
+The arguments of `compute_volatility_analysis()` change the periods. For example, `month_days = 5` and `recent_days = 1` ask about the last week and the last day:
 
 ```{r volatility-week}
-week <- volatility_analysis(history = spx, month_days = 5, recent_days = 1)
+week <- compute_volatility_analysis(history = spx, month_days = 5, recent_days = 1)
 volatility_text(analysis = week)$month$headline
 volatility_text(analysis = week)$recent$headline
 ```
 
-`plot_volatility()` takes `days` for the days of the middle panel and `context_days` for the closes before the forecast, which `plot_forecast()` takes too. The length and the probability of the forecast are set in `volatility_analysis()`, with `forecast_days` and `level`. For example, the next 10 trading days with 90% ranges, after the last 60 closes:
+`plot_volatility()` takes `days` for the days of the middle panel and `context_days` for the closes before the forecast, which `plot_forecast()` takes too. The length and the probability of the forecast are set in `compute_volatility_analysis()`, with `forecast_days` and `level`. For example, the next 10 trading days with 90% ranges, after the last 60 closes:
 
 ```{r forecast-options}
-ten_days <- volatility_analysis(history = spx, forecast_days = 10, level = 0.9)
+ten_days <- compute_volatility_analysis(history = spx, forecast_days = 10, level = 0.9)
 plot_forecast(analysis = ten_days, context_days = 60)
 ```
 
 ## Drawdowns
 
-`drawdown_analysis()` measures how far the index is below its all-time high, and lists its earlier falls of 20% or more with how long they took to recover. The fall of a day is its distance below the highest close so far:
+`compute_drawdown_analysis()` measures how far the index is below its all-time high, and lists its earlier falls of 20% or more with how long they took to recover. The fall of a day is its distance below the highest close so far:
 
 $$\mathrm{fall}_t = \left(\frac{\mathrm{close}_t}{\max_{s \le t} \mathrm{close}_s} - 1\right) \times 100$$
 
 ```{r drawdowns}
-falls <- drawdown_analysis(history = spx)
+falls <- compute_drawdown_analysis(history = spx)
 now <- drawdown_text(analysis = falls)$now
 now$headline
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
@@ -126,11 +126,11 @@ drawdown_table(analysis = falls)
 ```
 :::
 
-To list smaller falls as well, lower `min_depth`, for example `drawdown_analysis(history = spx, min_depth = 10)`.
+To list smaller falls as well, lower `min_depth`, for example `compute_drawdown_analysis(history = spx, min_depth = 10)`.
 
 ## Seasonality
 
-`seasonality_analysis()` asks whether some periods bring better returns than others. The period is one of:
+`compute_seasonality_analysis()` asks whether some periods bring better returns than others. The period is one of:
 
 - `"day"`, the days of the week;
 - `"week"`, the weeks of the year;
@@ -153,7 +153,7 @@ A Kruskal-Wallis test then asks whether the differences could be chance. It rank
 $$H = \frac{12}{N(N+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(N+1)$$
 
 ```{r seasonality}
-months <- seasonality_analysis(history = spx, period = "month")
+months <- compute_seasonality_analysis(history = spx, period = "month")
 text <- seasonality_text(analysis = months)
 text$groups$headline
 text$chance$headline
@@ -178,13 +178,13 @@ seasonality_table(analysis = months)
 The other periods work the same way, for example the days of the week:
 
 ```{r seasonality-day}
-plot_seasonality(analysis = seasonality_analysis(history = spx, period = "day"))
+plot_seasonality(analysis = compute_seasonality_analysis(history = spx, period = "day"))
 ```
 
 and the calendar effects, for example the turn of the month, whose two groups are the days of the turn and the rest of the month:
 
 ```{r seasonality-turn}
-turn <- seasonality_analysis(history = spx, period = "turn")
+turn <- compute_seasonality_analysis(history = spx, period = "turn")
 seasonality_text(analysis = turn)$groups$headline
 seasonality_text(analysis = turn)$chance$headline
 ```

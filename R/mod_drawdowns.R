@@ -51,10 +51,10 @@ mod_drawdowns_ui <- function(id) {
 ##########################################################################################
 #' @title Run the Drawdowns tab server
 #' @description Analyzes the falls of the index selected in the Timeseries
-#' tab from its all-time high with [drawdown_analysis()], and shows them in
+#' tab from its all-time high with [compute_drawdown_analysis()], and shows them in
 #' words, as a chart and as a table.
 #' @details The CSV file is named like `s-p-500-drawdowns-2026-11-06.csv` and
-#' holds [drawdown_csv()]: a row per fall of the chosen size.
+#' holds [compute_drawdown_falls()]: a row per fall of the chosen size.
 #' @param id module namespace id, must match the id used in
 #'   [mod_drawdowns_ui()].
 #' @param history reactive returning the price history of the selected index,
@@ -89,7 +89,7 @@ mod_drawdowns_server <- function(id, history, dark_mode) {
 
     analysis <- reactive({
       validate(need(history(), "Data not available for this index"))
-      drawdowns <- drawdown_analysis(history = history(), min_depth = min_depth())
+      drawdowns <- compute_drawdown_analysis(history = history(), min_depth = min_depth())
       validate(need(drawdowns, "Not enough history: the falls need at least two days of prices"))
       drawdowns
     })
@@ -109,8 +109,8 @@ mod_drawdowns_server <- function(id, history, dark_mode) {
     output$table <- DT::renderDT(drawdown_table(analysis = analysis()))
 
     output$csv <- csv_download(
-      data = reactive(drawdown_csv(analysis = analysis())),
-      stem = reactive(paste0(file_stem(label = analysis()$index), "-drawdowns"))
+      data = reactive(compute_drawdown_falls(analysis = analysis())),
+      stem = reactive(paste0(generate_file_stem(label = analysis()$index), "-drawdowns"))
     )
   })
 }

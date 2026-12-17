@@ -54,10 +54,10 @@ mod_performance_ui <- function(id) {
 #' [convert_prices()], so the histories are downloaded once for both tabs.
 #' The CSV file is named like `performance-ytd-2026-11-07.csv`, or
 #' `performance-ytd-usd-2026-11-07.csv` in US dollars, and holds the changes
-#' of the chart from [performance_data()], unrounded.
+#' of the chart from [compute_performance()], unrounded.
 #' @param id module namespace id, must match the id used in
 #'   [mod_performance_ui()].
-#' @param summary reactive returning the [index_summary()] of every index,
+#' @param summary reactive returning the [compute_index_summary()] of every index,
 #'   as [mod_overview_server()] returns it.
 #' @param history reactive returning the whole price history of every index,
 #'   as [mod_overview_server()] returns it, to convert.
@@ -104,7 +104,7 @@ mod_performance_server <- function(id, summary, history, indices, dark_mode) {
         to = currency(), indices = indices
       )
       validate(need(nrow(converted_prices) > 0, "The exchange rates cannot be downloaded right now"))
-      index_summary(history = converted_prices)
+      compute_index_summary(history = converted_prices)
     })
 
     output$note <- renderUI({
@@ -118,7 +118,7 @@ mod_performance_server <- function(id, summary, history, indices, dark_mode) {
     )
 
     output$csv <- csv_download(
-      data = reactive(performance_data(summary = converted(), indices = indices, period = period(), currency = currency())),
+      data = reactive(compute_performance(summary = converted(), indices = indices, period = period(), currency = currency())),
       stem = function() paste0("performance-", period(), if (currency() != "local") paste0("-", tolower(currency())))
     )
   })

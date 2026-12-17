@@ -34,23 +34,23 @@ reference:
       - get_indices
   - title: Calculations
     contents:
-      - bollinger_bands
+      - compute_bollinger_bands
       - convert_prices
-      - drawdown
-      - drawdown_analysis
-      - drawdown_episodes
+      - compute_drawdown
+      - compute_drawdown_analysis
+      - compute_drawdown_episodes
       - drawdown_text
-      - index_summary
-      - market_status
-      - monthly_returns
-      - moving_average
-      - normalize_prices
-      - relative_prices
-      - rsi
-      - seasonal_returns
-      - seasonality_analysis
+      - compute_index_summary
+      - compute_market_status
+      - compute_monthly_returns
+      - compute_moving_average
+      - compute_normalized_prices
+      - compute_relative_prices
+      - compute_rsi
+      - compute_seasonal_returns
+      - compute_seasonality_analysis
       - seasonality_text
-      - volatility_analysis
+      - compute_volatility_analysis
       - volatility_text
   - title: Charts and tables
     contents:

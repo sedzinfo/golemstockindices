@@ -7,13 +7,13 @@
 seasonality_text(analysis)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}}
 }
 \value{
 list with \code{groups} and \code{chance}, each with a \code{headline} and \code{points}, a character vector of sentences
 }
 \description{
-Writes sentences from the numbers of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, for the Seasonality tab.
+Writes sentences from the numbers of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}, for the Seasonality tab.
 }
 \details{
 The sentences are the best and the worst group, or for a calendar
@@ -30,5 +30,5 @@ history <- data.frame(
   label = "Alpha", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-seasonality_text(analysis = seasonality_analysis(history = history, period = "day"))
+seasonality_text(analysis = compute_seasonality_analysis(history = history, period = "day"))
 }

@@ -7,13 +7,13 @@
 drawdown_table(analysis)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_drawdown_analysis]{compute_drawdown_analysis()}}}
 }
 \value{
 DT datatable
 }
 \description{
-Tabulates the falls of \code{\link[=drawdown_analysis]{drawdown_analysis()}} in a sortable table, the deepest
+Tabulates the falls of \code{\link[=compute_drawdown_analysis]{compute_drawdown_analysis()}} in a sortable table, the deepest
 first.
 }
 \details{
@@ -31,5 +31,5 @@ history <- data.frame(
   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-drawdown_table(analysis = drawdown_analysis(history = history))
+drawdown_table(analysis = compute_drawdown_analysis(history = history))
 }

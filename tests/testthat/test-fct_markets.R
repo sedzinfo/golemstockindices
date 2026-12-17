@@ -1,9 +1,9 @@
 status_at <- function(time) {
-  status <- market_status(as.POSIXct(time, tz = "UTC"))
+  status <- compute_market_status(as.POSIXct(time, tz = "UTC"))
   stats::setNames(paste(status$local_time, status$text), status$exchange)
 }
 
-test_that("market_status() says which exchanges are open on a weekday, in their local time", {
+test_that("compute_market_status() says which exchanges are open on a weekday, in their local time", {
   # Monday 9 November 2026 at 15:00 UTC, after the end of daylight saving time on both sides of the Atlantic
   now <- status_at("2026-11-09 15:00")
   expect_equal(now[["New York"]], "10:00 closes 16:00")
@@ -13,16 +13,16 @@ test_that("market_status() says which exchanges are open on a weekday, in their 
   # midnight in Tokyo is before Tuesday's session, and 23:00 in Hong Kong after Monday's
   expect_equal(now[["Tokyo"]], "00:00 opens 09:00")
   expect_equal(now[["Hong Kong"]], "23:00 opens Tue 09:30")
-  expect_equal(market_status(as.POSIXct("2026-11-09 15:00", tz = "UTC"))$state[1], "open")
+  expect_equal(compute_market_status(as.POSIXct("2026-11-09 15:00", tz = "UTC"))$state[1], "open")
 })
 
-test_that("market_status() knows the lunch breaks of Tokyo and Hong Kong, and the weekend", {
-  lunch <- market_status(as.POSIXct("2026-11-09 03:00", tz = "UTC"))
+test_that("compute_market_status() knows the lunch breaks of Tokyo and Hong Kong, and the weekend", {
+  lunch <- compute_market_status(as.POSIXct("2026-11-09 03:00", tz = "UTC"))
   tokyo <- lunch[lunch$exchange == "Tokyo", ]
   expect_equal(c(tokyo$state, tokyo$text, tokyo$hours), c("lunch", "reopens 12:30", "09:00–11:30, 12:30–15:30"))
   expect_equal(status_at("2026-11-09 04:30")[["Hong Kong"]], "12:30 reopens 13:00")
   # Saturday: every exchange is closed until Monday
-  weekend <- market_status(as.POSIXct("2026-11-07 12:00", tz = "UTC"))
+  weekend <- compute_market_status(as.POSIXct("2026-11-07 12:00", tz = "UTC"))
   expect_true(all(weekend$state == "closed"))
   expect_equal(weekend$text[weekend$exchange == "New York"], "opens Mon 09:30")
   # Friday evening in New York is already Saturday in Tokyo
@@ -30,7 +30,7 @@ test_that("market_status() knows the lunch breaks of Tokyo and Hong Kong, and th
 })
 
 test_that("market_strip() shows an exchange per label, with its times and indices on hover", {
-  status <- market_status(as.POSIXct("2026-11-09 15:00", tz = "UTC"))
+  status <- compute_market_status(as.POSIXct("2026-11-09 15:00", tz = "UTC"))
   html <- as.character(market_strip(status, "overview-exchanges"))
   expect_match(html, "class=\"market open\" title=\"10:00 local time, closes 16:00 · S&amp;P 500, Dow Jones", fixed = TRUE)
   expect_match(html, "class=\"market closed\" title=\"00:00 local time, opens 09:00 · Nikkei 225\"", fixed = TRUE)
@@ -39,7 +39,7 @@ test_that("market_strip() shows an exchange per label, with its times and indice
 })
 
 test_that("market_table() lists each exchange with its times, state and time zone", {
-  status <- market_status(as.POSIXct("2026-11-09 03:00", tz = "UTC"))
+  status <- compute_market_status(as.POSIXct("2026-11-09 03:00", tz = "UTC"))
   html <- as.character(market_table(status))
   expect_equal(lengths(regmatches(html, gregexpr("<tr>", html))), nrow(status) + 1)
   expect_match(html, ">Regular hours</th>", fixed = TRUE)
@@ -63,21 +63,21 @@ test_that("sparkline_svg() draws the last year, green when it rose and red when 
   expect_equal(sparkline_svg(days[1], 100, "Alpha"), "")
 })
 
-test_that("market_status() covers the exchanges from Mexico City to Wellington, west to east", {
-  status <- market_status(as.POSIXct("2026-11-09 15:00", tz = "UTC"))
+test_that("compute_market_status() covers the exchanges from Mexico City to Wellington, west to east", {
+  status <- compute_market_status(as.POSIXct("2026-11-09 15:00", tz = "UTC"))
   expect_equal(status$exchange[c(1, nrow(status))], c("Mexico City", "Wellington"))
   expect_equal(nrow(status), 35)
   # Johannesburg between Athens and Istanbul, Shenzhen next to Shanghai
   expect_equal(diff(match(c("Athens", "Johannesburg", "Istanbul"), status$exchange)), c(1, 1))
   expect_equal(diff(match(c("Shanghai", "Shenzhen"), status$exchange)), 1)
   # Shanghai has a lunch break too: 12:00 there on a Monday
-  shanghai <- market_status(as.POSIXct("2026-11-09 04:00", tz = "UTC"))
+  shanghai <- compute_market_status(as.POSIXct("2026-11-09 04:00", tz = "UTC"))
   expect_equal(shanghai$text[shanghai$exchange == "Shanghai"], "reopens 13:00")
 })
 
-test_that("market_status() moves the close of São Paulo with daylight saving time in the US", {
+test_that("compute_market_status() moves the close of São Paulo with daylight saving time in the US", {
   sao_paulo <- function(time) {
-    status <- market_status(as.POSIXct(time, tz = "UTC"))
+    status <- compute_market_status(as.POSIXct(time, tz = "UTC"))
     status$text[status$exchange == "São Paulo"]
   }
   # June: New York on daylight saving time; November: not

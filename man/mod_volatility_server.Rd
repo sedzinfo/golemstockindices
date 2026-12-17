@@ -21,13 +21,13 @@ nothing, called for registering the module server
 }
 \description{
 Analyzes the price history of the index selected in the
-Timeseries tab with \code{\link[=volatility_analysis]{volatility_analysis()}}, and shows it in words and as a
+Timeseries tab with \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}, and shows it in words and as a
 chart.
 }
 \details{
 The days of the volatility window and of the recent move are
 chosen above the cards. The CSV file is named like
-\verb{s-p-500-volatility-2026-11-06.csv} and holds \code{\link[=volatility_csv]{volatility_csv()}}: a row per
+\verb{s-p-500-volatility-2026-11-06.csv} and holds \code{\link[=compute_volatility_daily]{compute_volatility_daily()}}: a row per
 day, the days of the forecast included.
 }
 \examples{

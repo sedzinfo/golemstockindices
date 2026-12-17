@@ -27,7 +27,7 @@ mod_compare_ui <- function(id, indices, selected = c("S&P 500", "Euro Stoxx 50",
       class = "d-flex flex-wrap align-items-end gap-3",
       selectizeInput(ns("indices"),
         label = "Indices",
-        choices = index_choices(indices = indices),
+        choices = generate_index_choices(indices = indices),
         selected = intersect(selected, indices$label),
         multiple = TRUE,
         width = "28rem",
@@ -58,7 +58,7 @@ mod_compare_ui <- function(id, indices, selected = c("S&P 500", "Euro Stoxx 50",
 #' `compare-usd-2026-11-07.csv` in US dollars, with the columns `date`,
 #' `label`, `currency`, `close` and `index`. With an index picked under
 #' "Relative to", the chart shows the others relative to it with
-#' [relative_prices()], and the CSV file, named like
+#' [compute_relative_prices()], and the CSV file, named like
 #' `compare-vs-s-p-500-2026-11-07.csv`, adds `base` and `relative`. The
 #' download waits until the selection has not changed for 1.5 seconds,
 #' instead of starting on every click in the picker. In another currency, a
@@ -98,7 +98,7 @@ mod_compare_server <- function(id, indices, dark_mode) {
       validate(need(nrow(converted_prices) > 0, "The exchange rates cannot be downloaded right now"))
       converted_prices
     })
-    prices <- reactive(normalize_prices(history = converted()))
+    prices <- reactive(compute_normalized_prices(history = converted()))
 
     # the base can be any selected index; it stays picked while it is selected
     observeEvent(selected(), ignoreNULL = FALSE, {
@@ -113,7 +113,7 @@ mod_compare_server <- function(id, indices, dark_mode) {
       req(base())
       validate(need(base() %in% prices()$label, paste("No prices of", base(), "to compare with")))
       validate(need(length(unique(prices()$label)) >= 2, "Select another index to compare with the base"))
-      relative_prices(prices = prices(), base = base())
+      compute_relative_prices(prices = prices(), base = base())
     })
 
     output$note <- renderUI({
@@ -160,7 +160,7 @@ mod_compare_server <- function(id, indices, dark_mode) {
         paste0(
           "compare",
           if (currency() != "local") paste0("-", tolower(currency())),
-          if (!is.null(base())) paste0("-vs-", file_stem(label = base()))
+          if (!is.null(base())) paste0("-vs-", generate_file_stem(label = base()))
         )
       }
     )

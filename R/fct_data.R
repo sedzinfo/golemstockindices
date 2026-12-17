@@ -18,7 +18,7 @@ yahoo_url <- "https://query1.finance.yahoo.com/v8/finance/chart/"
 #' @examples
 #' golemstockindices:::user_agent
 user_agent <- "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-#' @title Folder and object of the disk cache, see `disk_cache()`
+#' @title Folder and object of the disk cache, see `get_disk_cache()`
 #' @noRd
 #' @examples
 #' ls(golemstockindices:::disk)
@@ -26,8 +26,8 @@ disk <- new.env(parent = emptyenv())
 ##########################################################################################
 # DISK CACHE
 ##########################################################################################
-#' @title Open the disk cache of the downloads
-#' @description Opens the cache in which the price histories are kept between R sessions.
+#' @title Get the disk cache of the downloads
+#' @description Gets the cache in which the price histories are kept between R sessions.
 #' @details The histories survive R restarts: by default in the cache folder of
 #' the package from [tools::R_user_dir()], or in the folder set with
 #' `options(stockindices.cache_dir = )`. Delete the folder to start over.
@@ -37,9 +37,9 @@ disk <- new.env(parent = emptyenv())
 #' @keywords internal
 #' @examples
 #' old <- options(stockindices.cache_dir = tempfile())
-#' golemstockindices:::disk_cache()$keys()
+#' golemstockindices:::get_disk_cache()$keys()
 #' options(old)
-disk_cache <- function() {
+get_disk_cache <- function() {
   cache_dir <- getOption("stockindices.cache_dir", tools::R_user_dir("golemstockindices", which = "cache"))
   if (!identical(disk$dir, cache_dir)) {
     disk$cache <- cachem::cache_disk(cache_dir, max_size = 200 * 1024^2)
@@ -168,7 +168,7 @@ get_indices <- function() {
 #' 4554.97998046875 for 4554.98, so they are rounded to the 7 significant
 #' digits single precision holds, and to at least the 2 decimals indices are
 #' published with: 4554.98 for an index, and 0.90496 for the euros a dollar
-#' buys (see [currency_rates()]), which 2 decimals would turn into 0.9. With
+#' buys (see [get_currency_rates()]), which 2 decimals would turn into 0.9. With
 #' \eqn{v} a level, it is rounded to
 #' \eqn{\min(\max(2, 6 - \lfloor \log_{10} |v| \rfloor), 15)} decimals;
 #' the volume is rounded to whole numbers.
@@ -339,7 +339,7 @@ download_history <- function(index, start_date) {
 #' @title Get the whole price histories of indices, kept on disk and brought up to date
 #' @description Gets the whole price history of each index, from the disk or from Yahoo Finance.
 #' @details For an index not kept yet, the whole history is downloaded, from
-#' its `from` day when it has one, and kept on disk (see [disk_cache()]). A
+#' its `from` day when it has one, and kept on disk (see [get_disk_cache()]). A
 #' kept history more than an hour old is brought up to date with its last two
 #' weeks, which also replace the kept days of those weeks, in case Yahoo
 #' Finance corrected them; when that fails, the kept history is used. The
@@ -353,16 +353,16 @@ download_history <- function(index, start_date) {
 #' # the Bovespa starts in 1995, so its history is short; offline the result is NULL
 #' old <- options(stockindices.cache_dir = tempfile())
 #' indices <- get_indices()
-#' histories <- golemstockindices:::index_histories(indices = indices[indices$label == "Bovespa", ])
+#' histories <- golemstockindices:::get_index_histories(indices = indices[indices$label == "Bovespa", ])
 #' options(old)
-index_histories <- function(indices) {
+get_index_histories <- function(indices) {
   if (nrow(indices) == 0) {
     return(list())
   }
   keys <- paste0("history_", tolower(gsub("[^A-Za-z0-9]", "", indices$symbol)))
-  kept <- lapply(keys, function(key) disk_cache()$get(key))
+  kept <- lapply(keys, function(key) get_disk_cache()$get(key))
   is_missing <- vapply(kept, cachem::is.key_missing, logical(1))
-  is_stale <- !is_missing & vapply(kept, function(entry) !cachem::is.key_missing(entry) && minutes_since(time = entry$time) >= history_minutes, logical(1))
+  is_stale <- !is_missing & vapply(kept, function(entry) !cachem::is.key_missing(entry) && compute_minutes_since(time = entry$time) >= history_minutes, logical(1))
   # what to download: the whole history of the missing ones, the last two weeks of the stale ones
   starts <- rep(as.Date(NA), length(keys))
   for (i in which(is_missing)) {
@@ -380,13 +380,13 @@ index_histories <- function(indices) {
   return(lapply(seq_along(keys), function(i) {
     fresh <- downloaded[[i]]
     if (is_missing[i]) {
-      if (!is.null(fresh)) disk_cache()$set(keys[i], list(history = fresh, time = Sys.time()))
+      if (!is.null(fresh)) get_disk_cache()$set(keys[i], list(history = fresh, time = Sys.time()))
       return(fresh)
     }
     if (is_stale[i] && !is.null(fresh)) {
       older <- kept[[i]]$history[kept[[i]]$history$timestamp < min(fresh$timestamp), ]
       kept[[i]] <- list(history = rbind(older, fresh), time = Sys.time())
-      disk_cache()$set(keys[i], kept[[i]])
+      get_disk_cache()$set(keys[i], kept[[i]])
     }
     return(kept[[i]]$history)
   }))
@@ -418,7 +418,7 @@ get_history <- function(labels, start_date = Sys.Date() - 365, indices = get_ind
     message("No index is labeled ", paste0("\"", unknown, "\"", collapse = ", "), ", see get_indices()$label")
   }
   matched <- indices[match(unique(labels), indices$label, nomatch = 0), , drop = FALSE]
-  history <- do.call(rbind, lapply(index_histories(indices = matched), function(one) {
+  history <- do.call(rbind, lapply(get_index_histories(indices = matched), function(one) {
     if (!is.null(one)) one[one$timestamp >= start_date, ]
   }))
   if (is.null(history) || nrow(history) == 0) {

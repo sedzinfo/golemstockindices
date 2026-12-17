@@ -7,13 +7,13 @@
 seasonality_table(analysis)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}}
 }
 \value{
 DT datatable
 }
 \description{
-Tabulates a row per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, in their natural order.
+Tabulates a row per group of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}, in their natural order.
 }
 \details{
 The table has the numbers of the chart of \code{\link[=plot_seasonality]{plot_seasonality()}}. The
@@ -31,5 +31,5 @@ history <- data.frame(
   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-seasonality_table(analysis = seasonality_analysis(history = history, period = "month"))
+seasonality_table(analysis = compute_seasonality_analysis(history = history, period = "month"))
 }

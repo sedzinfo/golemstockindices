@@ -21,14 +21,14 @@ nothing, called for registering the module server
 }
 \description{
 Analyzes the returns of the index selected in the Timeseries
-tab with \code{\link[=seasonality_analysis]{seasonality_analysis()}}, and shows them in words, as a chart and
+tab with \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}, and shows them in words, as a chart and
 as a table.
 }
 \details{
 The returns are grouped by day of the week, week of the year,
 month or year of the US presidential cycle, or by a calendar effect. The CSV
 file is named like \verb{s-p-500-seasonality-month-2026-11-07.csv} and holds
-\code{\link[=seasonality_csv]{seasonality_csv()}}: a row per group.
+\code{\link[=compute_seasonality_groups]{compute_seasonality_groups()}}: a row per group.
 }
 \examples{
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}

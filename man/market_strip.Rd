@@ -7,7 +7,7 @@
 market_strip(status, table_id = NULL)
 }
 \arguments{
-\item{status}{result of \code{\link[=market_status]{market_status()}}}
+\item{status}{result of \code{\link[=compute_market_status]{compute_market_status()}}}
 
 \item{table_id}{id of that table on the page, for a link to it, or \code{NULL} for none}
 }
@@ -23,6 +23,6 @@ Hovering over a label gives its local time, when that changes and its indices; t
 table of \code{\link[=market_table]{market_table()}} has them all.
 }
 \examples{
-golemstockindices:::market_strip(status = market_status())
+golemstockindices:::market_strip(status = compute_market_status())
 }
 \keyword{internal}

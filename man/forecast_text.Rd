@@ -7,7 +7,7 @@
 forecast_text(analysis, p_text)
 }
 \arguments{
-\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_volatility_analysis]{compute_volatility_analysis()}}}
 
 \item{p_text}{function that formats a p-value}
 }
@@ -29,6 +29,6 @@ history <- data.frame(
   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-golemstockindices:::forecast_text(analysis = volatility_analysis(history = history), p_text = format)
+golemstockindices:::forecast_text(analysis = compute_volatility_analysis(history = history), p_text = format)
 }
 \keyword{internal}

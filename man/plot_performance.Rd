@@ -13,7 +13,7 @@ plot_performance(
 )
 }
 \arguments{
-\item{summary}{result of \code{\link[=index_summary]{index_summary()}}}
+\item{summary}{result of \code{\link[=compute_index_summary]{compute_index_summary()}}}
 
 \item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}; the indices
 without a currency, the VIX, are left out}
@@ -33,7 +33,7 @@ plotly object
 }
 \description{
 Plots one horizontal bar per index, its change over the period in percent, from
-\code{\link[=performance_data]{performance_data()}}.
+\code{\link[=compute_performance]{compute_performance()}}.
 }
 \details{
 The bars are green for rises and red for falls, the best at the top.
@@ -59,11 +59,11 @@ rates <- data.frame(
   currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
   per_usd = rep(c(0.92, 145), each = length(days))
 )
-plot_performance(summary = index_summary(history = history), period = "ytd")
+plot_performance(summary = compute_index_summary(history = history), period = "ytd")
 # in US dollars
 dollars <- convert_prices(history = history, to = "USD", rates = rates)
 plot_performance(
-  summary = index_summary(history = dollars),
+  summary = compute_index_summary(history = dollars),
   period = "ytd", currency = "USD"
 )
 }

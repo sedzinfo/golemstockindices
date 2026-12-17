@@ -17,12 +17,12 @@ app.}
 }
 \value{
 list of two reactives, for \code{\link[=mod_performance_server]{mod_performance_server()}}: \code{summary},
-the \code{\link[=index_summary]{index_summary()}} of every index, and \code{history}, their whole price
+the \code{\link[=compute_index_summary]{compute_index_summary()}} of every index, and \code{history}, their whole price
 histories.
 }
 \description{
 Gets the whole history of every index, sums it up with
-\code{\link[=index_summary]{index_summary()}} and shows it as a table, with a small line of each
+\code{\link[=compute_index_summary]{compute_index_summary()}} and shows it as a table, with a small line of each
 index's last year.
 }
 \details{

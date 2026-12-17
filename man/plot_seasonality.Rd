@@ -7,7 +7,7 @@
 plot_seasonality(analysis, mode = "light")
 }
 \arguments{
-\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
+\item{analysis}{result of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
 page}
@@ -16,7 +16,7 @@ page}
 plotly object
 }
 \description{
-Plots two panels with a bar per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.
+Plots two panels with a bar per group of \code{\link[=compute_seasonality_analysis]{compute_seasonality_analysis()}}.
 }
 \details{
 The upper panel shows the mean return, green above 0 and red below,
@@ -34,6 +34,6 @@ history <- data.frame(
   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-plot_seasonality(analysis = seasonality_analysis(history = history, period = "month"))
-plot_seasonality(analysis = seasonality_analysis(history = history, period = "day"), mode = "dark")
+plot_seasonality(analysis = compute_seasonality_analysis(history = history, period = "month"))
+plot_seasonality(analysis = compute_seasonality_analysis(history = history, period = "day"), mode = "dark")
 }
