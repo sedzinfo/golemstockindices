@@ -2,31 +2,40 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_drawdowns}
 \alias{plot_drawdowns}
-\title{Drawdown chart of an index}
+\title{Plot the falls of an index}
 \usage{
 plot_drawdowns(analysis, mode = "light")
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+page}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Two panels over the whole history. The upper one is the
-close on a log scale with the all-time high so far; the lower one is the
-drawdown, how far each close is below that high (see \code{\link[=drawdown]{drawdown()}}), with
-a dashed line at \code{min_depth} percent. The falls of the analysis are shaded
-from their peak to their recovery, the current one in amber, and their
-troughs carry their rank, as in \code{\link[=drawdown_table]{drawdown_table()}}; hover over a trough
-for its dates.
+Plots two panels over the whole history: the close with its all-time high so
+far, and the drawdown.
+}
+\details{
+The upper panel is the close on a log scale with the all-time high
+so far; the lower one is the drawdown, how far each close is below that high
+(see \code{\link[=drawdown]{drawdown()}}), with a dashed line at \code{min_depth} percent. The falls of
+the analysis are shaded from their peak to their recovery, the current one
+in amber, and their troughs carry their rank, as in \code{\link[=drawdown_table]{drawdown_table()}};
+hover over a trough for its dates.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-plot_drawdowns(analysis = drawdown_analysis(history = spx))
-\dontshow{\}) # examplesIf}
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+plot_drawdowns(analysis = drawdown_analysis(history = history))
 }

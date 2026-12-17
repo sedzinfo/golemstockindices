@@ -2,28 +2,38 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{seasonality_groups_text}
 \alias{seasonality_groups_text}
-\title{The best and the worst group in words}
+\title{Write the best and the worst group in words}
 \usage{
 seasonality_groups_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 }
 \value{
-A list with a \code{headline} and \code{points}.
+list with a \code{headline} and \code{points}
 }
 \description{
-By the mean return, among the groups with at least half the
-returns of the largest group: week 53, which only some years have, would
-otherwise often come first or last by luck. A calendar effect gives both
-of its groups, however few the returns of the effect, and how the effect
-is defined.
+Writes the best and the worst group of an analysis by the mean return.
+}
+\details{
+The groups compared are those with at least half the returns of the
+largest group: week 53, which only some years have, would otherwise often
+come first or last by luck. With \eqn{n_g} the returns of group \eqn{g}, a
+group is left out when \eqn{n_g < \max_h n_h / 2}. A calendar effect gives
+both of its groups, however few the returns of the effect, and how the
+effect is defined.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-analysis <- seasonality_analysis(history = spx, period = "month")
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- as.Date("2018-01-01") + 0:2500
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "Alpha", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+analysis <- seasonality_analysis(history = history, period = "month")
 golemstockindices:::seasonality_groups_text(analysis = analysis)
-\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

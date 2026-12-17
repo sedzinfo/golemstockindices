@@ -12,32 +12,39 @@ convert_prices(
 )
 }
 \arguments{
-\item{history}{Price history from \code{\link[=get_history]{get_history()}}.}
+\item{history}{price history from \code{\link[=get_history]{get_history()}}}
 
-\item{to}{\code{"local"} to leave every index in the money of its shares, \code{"USD"}
-for US dollars or \code{"EUR"} for euros.}
+\item{to}{\code{"local"} to leave every index in the money of its shares, \code{"USD"} for US dollars
+or \code{"EUR"} for euros}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}, for the currency
-of each.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}, for the currency of each}
 
-\item{rates}{Exchange rates from \code{\link[=currency_rates]{currency_rates()}}, downloaded when \code{NULL}.}
+\item{rates}{exchange rates from \code{\link[=currency_rates]{currency_rates()}}, downloaded when \code{NULL}}
 }
 \value{
-\code{history}, with \code{open}, \code{high}, \code{low} and \code{close} in the currency,
-without the days that have no rate.
+\code{history}, with \code{open}, \code{high}, \code{low} and \code{close} in the currency, without the days
+that have no rate
 }
 \description{
-Each price, in the money of the shares of its index, is
-multiplied by the rate of its day, the units of the new currency that a
-unit of that money buys, worked out through the US dollar from the rates
-of Yahoo Finance (see \code{\link[=currency_rates]{currency_rates()}}): a price in yen, for example,
-becomes \verb{price × (euros per dollar) / (yen per dollar)} euros. A day without
-a rate of its own takes the last rate of the week before it; the days
-without one, as before the rates start, between 1996 and 2006 depending on
-the currency, are left out. The volume, the VIX, which is not in the money
-of any shares, and the indices already in the currency are left as they
-are. The daily rates are not taken at the close of each exchange, so the
-change of a single day mixes in a few hours of the moves of the currency;
+Converts the open, high, low and close of each index to US dollars or euros.
+}
+\details{
+Each price, in the money of the shares of its index, is multiplied by the rate of
+its day, the units of the new currency that a unit of that money buys, worked out through
+the US dollar from the rates of Yahoo Finance (see \code{\link[=currency_rates]{currency_rates()}}). For the open, high,
+low and close
+
+\deqn{P^{\text{to}}_t = P_t \, \frac{q^{\text{to}}_t}{q^{\text{from}}_t}}
+
+where \eqn{q^c_t} is the units of currency \eqn{c} that a US dollar buys on day \eqn{t}, and
+\eqn{q^{\text{USD}}_t = 1}. A price in yen, for example, becomes euros with the euros per
+dollar over the yen per dollar.
+
+A day without a rate of its own takes the last rate of the week before it; the days without
+one, as before the rates start, between 1996 and 2006 depending on the currency, are left
+out. The volume, the VIX, which is not in the money of any shares, and the indices already
+in the currency are left as they are. The daily rates are not taken at the close of each
+exchange, so the change of a single day mixes in a few hours of the moves of the currency;
 over weeks and months this matters little.
 }
 \examples{
@@ -52,9 +59,14 @@ rates <- data.frame(
 )
 convert_prices(history = history, to = "USD", rates = rates)
 convert_prices(history = history, to = "EUR", rates = rates)
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+# downloads from Yahoo Finance, kept in a temporary folder
 # the S&P 500 and the DAX in euros, each starting at 100
-euros <- convert_prices(history = get_history(labels = c("S&P 500", "DAX")), to = "EUR")
-plot_compare(prices = normalize_prices(history = euros), currency = "EUR")
-\dontshow{\}) # examplesIf}
+options(stockindices.cache_dir = tempfile())
+history <- get_history(labels = c("S&P 500", "DAX"), start_date = as.Date("2020-01-01"))
+if (!is.null(history)) {
+  euros <- convert_prices(history = history, to = "EUR")
+  if (nrow(euros) > 0) {
+    plot_compare(prices = normalize_prices(history = euros), currency = "EUR")
+  }
+}
 }

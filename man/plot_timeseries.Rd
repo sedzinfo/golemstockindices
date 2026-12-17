@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_timeseries}
 \alias{plot_timeseries}
-\title{Candlestick chart of an index's prices}
+\title{Plot an index as candlesticks}
 \usage{
 plot_timeseries(
   history,
@@ -14,33 +14,36 @@ plot_timeseries(
 )
 }
 \arguments{
-\item{history}{Price history of one index from \code{\link[=get_history]{get_history()}}. The
+\item{history}{price history of one index from \code{\link[=get_history]{get_history()}}; the
 averages and the drawdown use the whole history, so pass all of it and
-zoom with the range buttons.}
+zoom with the range buttons}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+page}
 
-\item{averages}{Days of the moving averages to draw (see
-\code{\link[=moving_average]{moving_average()}}), or \code{NULL} for none.}
+\item{averages}{days of the moving averages to draw (see
+\code{\link[=moving_average]{moving_average()}}), or \code{NULL} for none}
 
-\item{show_drawdown}{\code{TRUE} to add the drawdown chart (see \code{\link[=drawdown]{drawdown()}}).}
+\item{show_drawdown}{\code{TRUE} to add the drawdown chart (see \code{\link[=drawdown]{drawdown()}})}
 
 \item{bollinger}{\code{TRUE} to add the 20-day Bollinger bands to the prices
-(see \code{\link[=bollinger_bands]{bollinger_bands()}}).}
+(see \code{\link[=bollinger_bands]{bollinger_bands()}})}
 
 \item{show_rsi}{\code{TRUE} to add a chart of the 14-day relative strength
-index under the prices (see \code{\link[=rsi]{rsi()}}), with dashed lines at 30 and 70.}
+index under the prices (see \code{\link[=rsi]{rsi()}}), with dashed lines at 30 and 70}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Plots the daily open, high, low and close, in index points,
-with a line through the close, its moving averages, date range buttons and
-a range slider. Underneath, smaller charts show the trading volume, when
-the history has any, and the drawdown: how far the index is below its
-all-time high so far. A click on a legend entry hides or shows that line.
+Plots the daily open, high, low and close of an index, in index points, with a
+line through the close, its moving averages, date range buttons and a range
+slider.
+}
+\details{
+Underneath, smaller charts show the trading volume, when the
+history has any, and the drawdown: how far the index is below its all-time
+high so far. A click on a legend entry hides or shows that line.
 On request, the Bollinger bands are drawn around the prices, and a panel
 of the relative strength index, whose axis always runs from 0 to 100,
 right under them.
@@ -53,12 +56,18 @@ the log axis equal distances are equal percentages, which suits the whole
 history.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-plot_timeseries(history = spx)
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+plot_timeseries(history = history)
 # shorter averages, and no drawdown chart
-plot_timeseries(history = spx, averages = c(20, 100), show_drawdown = FALSE)
+plot_timeseries(history = history, averages = c(20, 100), show_drawdown = FALSE)
 # with the Bollinger bands and the RSI
-plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
-\dontshow{\}) # examplesIf}
+plot_timeseries(history = history, bollinger = TRUE, show_rsi = TRUE)
 }

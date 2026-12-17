@@ -7,19 +7,30 @@
 garch_fit(r)
 }
 \arguments{
-\item{r}{Numeric vector of daily returns, in percent.}
+\item{r}{numeric vector of daily returns, in percent}
 }
 \value{
-A list with \code{mu}, \code{omega}, \code{alpha}, \code{beta}, \code{nu} and \code{start}, the
-variance of the first day, or \code{NULL} when the fit fails.
+list with \code{mu}, \code{omega}, \code{alpha}, \code{beta}, \code{nu} and \code{start}, the
+variance of the first day, or \code{NULL} when the fit fails
 }
 \description{
-The model of daily volatility most used in finance: a day's
-return is \code{mu + sigma(t) * z(t)}, where \code{z} follows a Student-t distribution
-scaled to a variance of 1 and \code{sigma(t)^2} follows \code{\link[=garch_variance]{garch_variance()}}. The
-parameters are fitted by maximum likelihood with \code{\link[stats:optim]{stats::optim()}}, in a
-form that keeps \code{omega} positive, \code{alpha} and \code{beta} positive with
-\code{alpha + beta} below 1, and \code{nu} above 2.
+Fits the model of daily volatility most used in finance by maximum likelihood.
+}
+\details{
+A day's return is \eqn{r_t = \mu + \sigma_t z_t}, where \eqn{z_t}
+follows a Student-t distribution scaled to a variance of 1 and
+\eqn{\sigma_t^2} follows \code{\link[=garch_variance]{garch_variance()}}:
+\deqn{z_t \sim t_\nu \sqrt{\frac{\nu - 2}{\nu}}}
+With \eqn{\varepsilon_t = r_t - \mu}, the log-likelihood to maximize with
+\code{\link[stats:optim]{stats::optim()}} is
+\deqn{\ell = \sum_t \left[ \ln \Gamma \left( \tfrac{\nu+1}{2} \right) - \ln \Gamma \left( \tfrac{\nu}{2} \right) - \tfrac{1}{2} \ln (\pi (\nu - 2)) - \tfrac{1}{2} \ln \sigma_t^2 - \tfrac{\nu+1}{2} \ln \left( 1 + \frac{\varepsilon_t^2}{\sigma_t^2 (\nu - 2)} \right) \right]}
+The parameters are fitted in a form that keeps \eqn{\omega} positive,
+\eqn{\alpha} and \eqn{\beta} positive with \eqn{\alpha + \beta} below 1,
+and \eqn{\nu} above 2. With the numbers \eqn{p_1} to \eqn{p_5} that the
+optimizer changes: \eqn{\mu = p_1}, \eqn{\omega = e^{p_2}},
+\eqn{\alpha + \beta = 0.999 \, \mathrm{logistic}(p_3)},
+\eqn{\alpha = (\alpha + \beta) \, \mathrm{logistic}(p_4)} and
+\eqn{\nu = 2.05 + e^{p_5}}, with \eqn{\sigma_1^2 = \mathrm{var}(r)}.
 }
 \examples{
 set.seed(1)

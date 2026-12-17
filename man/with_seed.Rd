@@ -7,17 +7,19 @@
 with_seed(seed, code)
 }
 \arguments{
-\item{seed}{An integer for \code{\link[=set.seed]{set.seed()}}.}
+\item{seed}{an integer for \code{\link[=set.seed]{set.seed()}}}
 
-\item{code}{The code to run.}
+\item{code}{the code to run}
 }
 \value{
-The value of \code{code}.
+the value of \code{code}
 }
 \description{
-The random numbers repeat from one run to the next, and the
-random state of the R session is put back afterwards, so the code does not
-change the random numbers of the user.
+Runs code so that its random numbers repeat from one run to the next.
+}
+\details{
+The random state of the R session is put back afterwards, so the
+code does not change the random numbers of the user.
 }
 \examples{
 golemstockindices:::with_seed(seed = 1, code = runif(2))

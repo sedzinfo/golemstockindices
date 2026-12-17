@@ -2,26 +2,36 @@
 % Please edit documentation in R/fct_markets.R
 \name{sparkline_svg}
 \alias{sparkline_svg}
-\title{A small line of the last year of closes}
+\title{Build a small line of the last year of closes}
 \usage{
 sparkline_svg(date, close, label, width = 110, height = 26)
 }
 \arguments{
-\item{date}{Dates of the closes, sorted.}
+\item{date}{dates of the closes, sorted}
 
-\item{close}{The closes.}
+\item{close}{the closes}
 
-\item{label}{Name of the index, for screen readers.}
+\item{label}{name of the index, for screen readers}
 
-\item{width, height}{Size in pixels.}
+\item{width, height}{size in pixels}
 }
 \value{
-The SVG as a character string.
+character string, the SVG
 }
 \description{
-An inline SVG for a table cell: the closes of the last 365
-days, thinned to at most 100 points, green when the year ended higher
-than it started and red when lower.
+Builds an inline SVG for a table cell from the closes of the last 365 days.
+}
+\details{
+The closes are thinned to at most 100 points. The line is green when the year ended
+higher than it started and red when lower. For the \eqn{m} closes \eqn{c_k} that are kept,
+on a canvas \eqn{w} pixels wide and \eqn{h} pixels high, the points are
+
+\deqn{x_k = 1 + \frac{k - 1}{m - 1} (w - 2)}
+
+\deqn{y_k = (h - 2) - \frac{c_k - \min c}{\max c - \min c} (h - 4)}
+
+and the line is at \eqn{y_k = h / 2} when all the closes are equal. The color is green when
+\eqn{(c_m / c_1 - 1) \times 100 \ge 0}.
 }
 \examples{
 golemstockindices:::sparkline_svg(

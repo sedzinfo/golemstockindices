@@ -16,12 +16,12 @@ default, so that running the app yourself sends nothing.}
 while the page is open, so that proxies do not close idle connections.
 \code{FALSE} lets the app go to sleep when nobody uses it, as \code{app.R} does.}
 
-\item{...}{Further arguments passed to \code{\link[shiny:shinyApp]{shiny::shinyApp()}}, for example
+\item{...}{further arguments passed to \code{\link[shiny:shinyApp]{shiny::shinyApp()}}, for example
 \code{options = list(port = 8080)}.}
 }
 \value{
-A \code{\link[shiny:shinyApp]{shiny::shinyApp()}} object. Printing it, or calling \code{run_app()}
-at the console, opens the app in the browser.
+\code{\link[shiny:shinyApp]{shiny::shinyApp()}} object, which opens the app in the browser when
+printed, or when \code{run_app()} is called at the console
 }
 \description{
 Starts an interactive 'shiny' application for exploring the
@@ -67,10 +67,12 @@ only the last two weeks are fetched, at most once an hour. No API key is
 needed, but an internet connection is.
 }
 \examples{
-if (interactive()) run_app()
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+run_app()
 
 # on a fixed port
-if (interactive()) run_app(options = list(port = 8080))
+run_app(options = list(port = 8080))
+\dontshow{\}) # examplesIf}
 }
 \keyword{indices}
 \keyword{stocks}

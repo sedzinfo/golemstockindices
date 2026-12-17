@@ -2,24 +2,31 @@
 % Please edit documentation in R/utils_helpers.R
 \name{shade_interval}
 \alias{shade_interval}
-\title{Shades of a table column, around a middle}
+\title{Compute the shades of a table column around a middle}
 \usage{
 shade_interval(values, middle)
 }
 \arguments{
-\item{values}{The numbers of the column, or of the columns that share the
-scale.}
+\item{values}{numbers of the column, or of the columns that share the scale}
 
-\item{middle}{The value that gets no color, such as 0 for changes or 50
-for a share in percent.}
+\item{middle}{value that gets no color, such as 0 for changes or 50 for a share in percent}
 }
 \value{
-The JavaScript of \code{\link[DT:styleInterval]{DT::styleInterval()}}.
+JavaScript of \code{\link[DT:styleInterval]{DT::styleInterval()}}
 }
 \description{
-5 shades of red below the middle and 5 of green above it, up
-to the largest distance from it, and no color near it, for
+Computes 5 shades of red below the middle and 5 of green above it, for
 \code{\link[DT:formatStyle]{DT::formatStyle()}}.
+}
+\details{
+The shades go up to the largest distance from the middle, and there is no color
+near it. With \eqn{m} the \code{middle} and \eqn{L = \max_i |v_i - m|} the largest distance of the
+\code{values}, the 10 cuts between the shades are
+
+\deqn{b_j = m + L \, (-0.9 + 0.2 \, (j - 1)), \quad j = 1, \ldots, 10}
+
+so that the 11 intervals are 5 reds, the interval around the middle with no color, and 5
+greens.
 }
 \examples{
 golemstockindices:::shade_interval(values = c(-3, 1, 2.5), middle = 0)

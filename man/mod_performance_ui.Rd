@@ -2,25 +2,26 @@
 % Please edit documentation in R/mod_performance.R
 \name{mod_performance_ui}
 \alias{mod_performance_ui}
-\title{Performance module - UI}
+\title{Build the Performance tab}
 \usage{
 mod_performance_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-A choice of the period and of the currency, a button that
-downloads the changes as CSV, a line on the indices without exchange rates
-when there are any, and the chart of the performance of the indices from
+Builds a choice of the period and of the currency, a download
+button and the chart of the performance of the indices from
 \code{\link[=plot_performance]{plot_performance()}}, the best at the top.
 }
-\examples{
-\dontrun{
-shiny::fluidPage(golemstockindices:::mod_performance_ui(id = "performance"))
+\details{
+The download button saves the changes as CSV. A line above the
+chart names the indices without exchange rates, when there are any.
 }
+\examples{
+shiny::fluidPage(golemstockindices:::mod_performance_ui(id = "performance"))
 }
 \keyword{internal}

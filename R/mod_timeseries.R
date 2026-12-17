@@ -1,41 +1,46 @@
 ##########################################################################################
-#
+# TIMESERIES TAB
 ##########################################################################################
-#' @title The index pickers' choices, grouped by region
-#' @param indices Data frame of indices from [get_indices()].
-#' @return A named list of index labels, one element per region, for the
+#' @title Group the index choices by region
+#' @description Groups the labels of the indices by region for a picker.
+#' @param indices data frame of indices from [get_indices()]
+#' @return named list of index labels, one element per region, for the
 #'   `choices` of [shiny::selectInput()].
 #' @keywords internal
 #' @examples
 #' golemstockindices:::index_choices(indices = get_indices())
 index_choices <- function(indices) {
-  split(indices$label, factor(indices$region, levels = unique(indices$region)))
+  choices <- split(indices$label, factor(indices$region, levels = unique(indices$region)))
+  return(choices)
 }
 ##########################################################################################
-#
+# TIMESERIES TAB: UI
 ##########################################################################################
-#' @title Timeseries module - UI
-#' @description An index picker, boxes that add the Bollinger bands and the
-#' RSI, a button that downloads the index's daily prices as CSV, and a
-#' candlestick chart of those prices, with the trading volume underneath.
-#' @param id Character. Module namespace id.
-#' @param indices Data frame of indices from [get_indices()], whose labels
+#' @title Build the Timeseries tab
+#' @description Builds an index picker, boxes that add the Bollinger bands and
+#' the RSI, a download button and a candlestick chart of the daily prices of
+#' the index.
+#' @details The download button saves the daily prices of the index as CSV.
+#' The trading volume is under the candlesticks.
+#' @param id module namespace id
+#' @param indices data frame of indices from [get_indices()], whose labels
 #'   fill the picker.
-#' @return A `tagList` of Shiny UI elements.
+#' @return `tagList` of Shiny UI elements
+#' @import shiny
+#' @importFrom plotly plotlyOutput
+#' @importFrom shinycssloaders withSpinner
 #' @keywords internal
 #' @examples
-#' \dontrun{
 #' shiny::fluidPage(golemstockindices:::mod_timeseries_ui(
 #'   id = "timeseries",
 #'   indices = get_indices()
 #' ))
-#' }
 mod_timeseries_ui <- function(id, indices) {
   ns <- NS(id)
-  tagList(
+  page <- tagList(
     div(
       class = "d-flex flex-wrap align-items-end gap-3",
-      selectInput(ns("index"), label = "Index", choices = index_choices(indices), selectize = FALSE, width = "14rem"),
+      selectInput(ns("index"), label = "Index", choices = index_choices(indices = indices), selectize = FALSE, width = "14rem"),
       checkboxGroupInput(ns("indicators"),
         label = "Indicators", inline = TRUE,
         choices = c("Bollinger bands" = "bollinger", "RSI" = "rsi")
@@ -47,59 +52,64 @@ mod_timeseries_ui <- function(id, indices) {
       plotly::plotlyOutput(ns("plot"), width = "100%", height = "calc(100vh - 170px)")
     )
   )
+  return(page)
 }
 ##########################################################################################
-#
+# TIMESERIES TAB: SERVER
 ##########################################################################################
-#' @title Timeseries module - server
-#' @description Gets the whole price history of the selected index, renders
+#' @title Run the Timeseries tab server
+#' @description Gets the whole price history of the selected index and renders
 #' its candlestick chart, with the Bollinger bands and the RSI when their
-#' boxes are ticked, and serves it as a CSV file named like
-#' `s-p-500-history-2026-11-07.csv`, with the columns `date`, `label`,
-#' `open`, `high`, `low`, `close` and `volume`.
-#' @param id Character. Module namespace id, must match the id used in
+#' boxes are ticked.
+#' @details The CSV file is named like `s-p-500-history-2026-11-07.csv` and
+#' has the columns `date`, `label`, `open`, `high`, `low`, `close` and
+#' `volume`.
+#' @param id module namespace id, must match the id used in
 #'   [mod_timeseries_ui()].
-#' @param indices Data frame of indices from [get_indices()].
-#' @param dark_mode Reactive returning `"light"` or `"dark"`, the mode of the
+#' @param indices data frame of indices from [get_indices()]
+#' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
 #'   app.
-#' @return A reactive returning the price history of the selected index, from
+#' @return reactive returning the price history of the selected index, from
 #'   [get_history()], which the Returns calendar, Seasonality, Volatility and
 #'   Drawdowns tabs reuse.
+#' @import shiny
+#' @importFrom plotly renderPlotly
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' function(input, output, session) {
-#'   history <- mod_timeseries_server(
-#'     id = "timeseries", indices = indices,
-#'     dark_mode = reactive(input$dark_mode)
-#'   )
-#' }
-#' }
+#' @examplesIf interactive()
+#' indices <- get_indices()
+#' shiny::runApp(shiny::shinyApp(
+#'   ui = bslib::page_fluid(golemstockindices:::mod_timeseries_ui(id = "timeseries", indices = indices)),
+#'   server = function(input, output, session) {
+#'     history <- golemstockindices:::mod_timeseries_server(
+#'       id = "timeseries", indices = indices, dark_mode = shiny::reactive("light")
+#'     )
+#'   }
+#' ))
 mod_timeseries_server <- function(id, indices, dark_mode) {
   moduleServer(id, function(input, output, session) {
     # downloads live in reactives, so toggling dark mode re-draws without re-downloading;
     # the whole history, which starts in 1927 for the S&P 500
-    history <- reactive(get_history(input$index, as.Date("1900-01-01"), indices))
+    history <- reactive(get_history(labels = input$index, start_date = as.Date("1900-01-01"), indices = indices))
 
     output$plot <- plotly::renderPlotly({
       validate(need(history(), "Data not available for this index"))
-      plot_timeseries(history(), dark_mode(),
+      plot_timeseries(
+        history = history(), mode = dark_mode(),
         bollinger = "bollinger" %in% input$indicators, show_rsi = "rsi" %in% input$indicators
       )
     })
 
     output$csv <- csv_download(
-      reactive({
+      data = reactive({
         req(history())
         data.frame(date = history()$timestamp, history()[c("label", "open", "high", "low", "close", "volume")])
       }),
-      reactive({
+      stem = reactive({
         req(history())
-        paste0(file_stem(unique(history()$label)), "-history")
+        paste0(file_stem(label = unique(history()$label)), "-history")
       })
     )
 
-    history
+    return(history)
   })
 }

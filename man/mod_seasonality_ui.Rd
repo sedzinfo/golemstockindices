@@ -2,29 +2,30 @@
 % Please edit documentation in R/mod_seasonality.R
 \name{mod_seasonality_ui}
 \alias{mod_seasonality_ui}
-\title{Seasonality module - UI}
+\title{Build the Seasonality tab}
 \usage{
 mod_seasonality_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-For the index selected in the Timeseries tab: a choice of
-the returns to compare (days by day of the week, weeks by week of the
-year, months by month or years by year of the US presidential cycle, or a
+Builds a choice of the returns to compare, a download button,
+the seasonality chart and the table of the groups for the index selected in
+the Timeseries tab.
+}
+\details{
+The choice is days by day of the week, weeks by week of the year,
+months by month or years by year of the US presidential cycle, or a
 calendar effect against the rest: the turn of the month, the days before a
-holiday, the Santa rally or Sell in May), a button
-that downloads the numbers as CSV, the seasonality chart, the table of the
-groups, and under it two cards that name the best and the worst group and
-say whether the differences could be chance.
+holiday, the Santa rally or Sell in May. The download button saves the
+numbers as CSV. Under the table, two cards name the best and the worst
+group and say whether the differences could be chance.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemstockindices:::mod_seasonality_ui(id = "seasonality"))
-}
 }
 \keyword{internal}

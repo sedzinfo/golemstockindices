@@ -13,13 +13,13 @@ make_stale <- function(key, minutes) {
 }
 
 test_that("get_indices() lists the indices with their Yahoo Finance symbols", {
-  all <- get_indices()
-  expect_named(all, c("label", "symbol", "region", "currency", "type", "from"))
-  expect_equal(nrow(all), 55)
-  expect_false(anyDuplicated(all$label) > 0 || anyDuplicated(all$symbol) > 0)
-  expect_equal(all$symbol[all$label == "S&P 500"], "^GSPC")
-  expect_equal(all$symbol[all$label == "Athens General"], "GD.AT")
-  expect_equal(all$symbol[all$label == "Shanghai Composite"], "000001.SS")
+  indices <- get_indices()
+  expect_named(indices, c("label", "symbol", "region", "currency", "type", "from"))
+  expect_equal(nrow(indices), 55)
+  expect_false(anyDuplicated(indices$label) > 0 || anyDuplicated(indices$symbol) > 0)
+  expect_equal(indices$symbol[indices$label == "S&P 500"], "^GSPC")
+  expect_equal(indices$symbol[indices$label == "Athens General"], "GD.AT")
+  expect_equal(indices$symbol[indices$label == "Shanghai Composite"], "000001.SS")
   # the columns line up: the indices added later, and those just after them, have their own
   # symbol, region and currency
   check <- data.frame(
@@ -35,21 +35,21 @@ test_that("get_indices() lists the indices with their Yahoo Finance symbols", {
     region = c("US", "US", "Europe", "Europe", "Africa", rep("Asia-Pacific", 8)),
     currency = c("USD", "USD", "GBP", "EUR", "ZAR", "JPY", "CNY", "HKD", "HKD", "KRW", "KRW", "TWD", "MYR")
   )
-  expect_equal(all[match(check$label, all$label), names(check)], check, ignore_attr = TRUE)
-  expect_true(is.na(all$currency[all$label == "VIX"]))
+  expect_equal(indices[match(check$label, indices$label), names(check)], check, ignore_attr = TRUE)
+  expect_true(is.na(indices$currency[indices$label == "VIX"]))
   # the performance indices reinvest the dividends; the VIX has no type, as it has no currency
   expect_setequal(
-    all$label[all$type %in% "total return"],
+    indices$label[indices$type %in% "total return"],
     c("Bovespa", "DAX", "MDAX", "SDAX", "TecDAX", "OSEBX", "OMX Tallinn", "OMX Riga", "OMX Vilnius", "NZX 50")
   )
-  expect_true(all(all$type[!is.na(all$currency)] %in% c("price", "total return")))
-  expect_true(is.na(all$type[all$label == "VIX"]))
-  expect_equal(unique(all$region), c("US", "Americas", "Europe", "Africa", "Asia-Pacific"))
+  expect_true(all(indices$type[!is.na(indices$currency)] %in% c("price", "total return")))
+  expect_true(is.na(indices$type[indices$label == "VIX"]))
+  expect_equal(unique(indices$region), c("US", "Americas", "Europe", "Africa", "Asia-Pacific"))
   # only the Bovespa leaves out the start of its history
-  expect_equal(all$from[all$label == "Bovespa"], as.Date("1995-01-01"))
-  expect_equal(sum(!is.na(all$from)), 1)
+  expect_equal(indices$from[indices$label == "Bovespa"], as.Date("1995-01-01"))
+  expect_equal(sum(!is.na(indices$from)), 1)
   # every index belongs to an exchange of the strip of the open markets
-  expect_setequal(unlist(lapply(exchanges, function(exchange) exchange$indices)), all$label)
+  expect_setequal(unlist(lapply(exchanges, function(exchange) exchange$indices)), indices$label)
 })
 
 test_that("an index with a first day to keep is downloaded from that day", {
@@ -160,7 +160,7 @@ test_that("get_history() downloads only what is missing or old, all at once", {
 })
 
 test_that("get_history() names the labels that match no index", {
-  expect_message(result <- get_history("Unknown (X)", indices = indices), "No index is labelled \"Unknown \\(X\\)\"")
+  expect_message(result <- get_history("Unknown (X)", indices = indices), "No index is labeled \"Unknown \\(X\\)\"")
   expect_null(result)
 })
 

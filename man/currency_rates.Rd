@@ -2,31 +2,33 @@
 % Please edit documentation in R/fct_currency.R
 \name{currency_rates}
 \alias{currency_rates}
-\title{Daily exchange rates against the US dollar}
+\title{Get daily exchange rates against the US dollar}
 \usage{
 currency_rates(currencies)
 }
 \arguments{
-\item{currencies}{Character vector of currency codes, such as "EUR". The US
-dollar, which needs no rate, and \code{NA} are left out.}
+\item{currencies}{character vector of currency codes, such as "EUR": the US dollar, which
+needs no rate, and \code{NA} are left out}
 }
 \value{
-A data frame with a row per currency and day: \code{currency},
-\code{timestamp} (a Date) and \code{per_usd}, the units of the currency a US dollar
-buys. A currency whose rates cannot be downloaded has no rows.
+data frame with a row per currency and day: \code{currency}, \code{timestamp} (a Date) and
+\code{per_usd}, the units of the currency a US dollar buys; a currency whose rates cannot be
+downloaded has no rows
 }
 \description{
-The rates of Yahoo Finance, such as \code{EUR=X}, the euros a US
-dollar buys, from as far back as it has them: 1996 for the yen, 2001 to
-2006 for the other currencies. They are downloaded, kept on disk and
-brought up to date like the prices of the indices (see
-\code{\link[=index_histories]{index_histories()}}). The rates of weekends, when the currency markets are
-closed and Yahoo Finance has a few stray ones, are left out, and so are
-those far from the rates around them (see \code{\link[=bad_rates]{bad_rates()}}).
+Gets the daily rates of Yahoo Finance, such as \code{EUR=X}, the euros a US dollar
+buys.
+}
+\details{
+The rates go back as far as Yahoo Finance has them: 1996 for the yen, 2001 to 2006
+for the other currencies. They are downloaded, kept on disk and brought up to date like the
+prices of the indices (see \code{\link[=index_histories]{index_histories()}}). The rates of weekends, when the currency
+markets are closed and Yahoo Finance has a few stray ones, are left out, and so are those far
+from the rates around them (see \code{\link[=bad_rates]{bad_rates()}}).
 }
 \examples{
-\dontrun{
-golemstockindices:::currency_rates(currencies = c("EUR", "JPY"))
-}
+# downloads from Yahoo Finance, kept in a temporary folder; no rows when offline
+options(stockindices.cache_dir = tempfile())
+head(golemstockindices:::currency_rates(currencies = "EUR"))
 }
 \keyword{internal}

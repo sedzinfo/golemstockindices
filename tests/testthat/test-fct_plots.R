@@ -27,15 +27,15 @@ test_that("the plots default to light mode, and the calendar to a title without 
 
 test_that("plot_timeseries() adds the moving averages and the drawdown, unless asked not to", {
   alpha <- history[history$label == "Alpha (A)", ]
-  trace_names <- function(p) {
-    vapply(plotly::plotly_build(p)$x$data, function(trace) if (is.null(trace$name)) "" else trace$name, "")
+  trace_names <- function(chart) {
+    vapply(plotly::plotly_build(chart)$x$data, function(trace) if (is.null(trace$name)) "" else trace$name, "")
   }
   expect_true(all(c("2-day average", "3-day average", "From high") %in% trace_names(plot_timeseries(alpha, averages = 2:3))))
   plain <- trace_names(plot_timeseries(alpha, averages = NULL, show_drawdown = FALSE))
   expect_false(any(grepl("average|From high", plain)))
 })
 
-test_that("dark mode dims the grid of every panel and the legend stays centred", {
+test_that("dark mode dims the grid of every panel and the legend stays centered", {
   alpha <- history[history$label == "Alpha (A)", ]
   layout <- plotly::plotly_build(plot_timeseries(alpha, "dark"))$x$layout
   for (axis in c("xaxis", "yaxis", "yaxis2", "yaxis3")) {
@@ -83,14 +83,14 @@ test_that("price changes are shaded with see-through colors that suit both modes
 })
 
 test_that("overview_table() lists the indices in their order, with their region and currency", {
-  table <- overview_table(index_summary(history[order(history$label, decreasing = TRUE), ]), indices)$x$data
-  expect_equal(names(table), c(
+  overview_data <- overview_table(index_summary(history[order(history$label, decreasing = TRUE), ]), indices)$x$data
+  expect_equal(names(overview_data), c(
     "Index", "Region", "Close", "Date", "Day", "Year to date", "1 year", "Streak", "From 200-day average",
     "From 52-week low", "From 52-week high", "From high", "High", "High on", "Currency", "Since"
   ))
-  expect_equal(table$Index, c("Alpha (A)", "Beta (B)"))
-  expect_equal(table$Region, c("US", "Europe"))
-  expect_equal(table$Currency, c("USD", NA))
+  expect_equal(overview_data$Index, c("Alpha (A)", "Beta (B)"))
+  expect_equal(overview_data$Region, c("US", "Europe"))
+  expect_equal(overview_data$Currency, c("USD", NA))
 })
 
 test_that("the seasonality chart and table have a bar and a row per group, in their natural order", {
@@ -102,9 +102,9 @@ test_that("the seasonality chart and table have a bar and a row per group, in th
   expect_equal(built$layout$xaxis$type, "category")
   expect_equal(as.character(built$data[[1]]$x), as.character(analysis$groups$group))
   expect_equal(built$layout$shapes[[1]]$y0, 50)
-  table <- seasonality_table(analysis)$x$data
-  expect_equal(names(table), c("Week of the year", "Returns", "Mean", "Median", "Up", "Best", "Worst"))
-  expect_equal(table[[1]], seq_len(nrow(analysis$groups)))
+  seasonality_data <- seasonality_table(analysis)$x$data
+  expect_equal(names(seasonality_data), c("Week of the year", "Returns", "Mean", "Median", "Up", "Best", "Worst"))
+  expect_equal(seasonality_data[[1]], seq_len(nrow(analysis$groups)))
 })
 
 test_that("the timeseries chart switches between a linear and a log axis and fits its axes to the days in view", {
@@ -119,66 +119,66 @@ test_that("the timeseries chart switches between a linear and a log axis and fit
 })
 
 test_that("the performance chart sorts the indices, best at the top, and leaves the VIX out", {
-  summary <- data.frame(
+  index_changes <- data.frame(
     label = c("Alpha (A)", "Beta (B)", "Gamma (C)", "VIX"), date = as.Date("2024-03-28"), close = 100,
     day_pct = c(1, -2, 0.5, 9), week_pct = 1, month_pct = 1, month3_pct = c(2, 4, NA, 1), month6_pct = 1,
     month9_pct = 1, ytd_pct = c(5, NA, -3, 70), year_pct = 1
   )
-  all <- rbind(indices, data.frame(label = c("Gamma (C)", "VIX"), symbol = c("C", "^VIX"), region = "US", currency = c("EUR", NA), type = c("price", NA)))
+  indices_with_extras <- rbind(indices, data.frame(label = c("Gamma (C)", "VIX"), symbol = c("C", "^VIX"), region = "US", currency = c("EUR", NA), type = c("price", NA)))
   # in the shared test data Beta has no currency, for the dash of the overview table
-  all$currency[all$label == "Beta (B)"] <- "EUR"
-  built <- plotly::plotly_build(plot_performance(summary, all, "day"))$x
+  indices_with_extras$currency[indices_with_extras$label == "Beta (B)"] <- "EUR"
+  built <- plotly::plotly_build(plot_performance(index_changes, indices_with_extras, "day"))$x
   expect_equal(as.character(built$data[[1]]$y), c("Beta (B)", "Gamma (C)", "Alpha (A)"))
   expect_equal(unname(unlist(built$layout$title))[1], "Change on the day")
   # an index without the change, such as one younger than the period, is left out too
-  ytd <- plotly::plotly_build(plot_performance(summary, all, "ytd", "dark"))$x
+  ytd <- plotly::plotly_build(plot_performance(index_changes, indices_with_extras, "ytd", "dark"))$x
   expect_equal(as.character(ytd$data[[1]]$y), c("Gamma (C)", "Alpha (A)"))
   expect_equal(as.character(ytd$data[[1]]$text), c("-3.00%", "+5.00%"))
-  months <- plotly::plotly_build(plot_performance(summary, all, "month3"))$x
+  months <- plotly::plotly_build(plot_performance(index_changes, indices_with_extras, "month3"))$x
   expect_equal(as.character(months$data[[1]]$y), c("Alpha (A)", "Beta (B)"))
   expect_equal(unname(unlist(months$layout$title))[1], "Change over the last 3 months")
   # the same rows, best first, are the data of the CSV file
-  data <- performance_data(summary, all, "ytd")
-  expect_equal(names(data), c("label", "region", "currency", "type", "date", "close", "change_pct"))
-  expect_equal(data$label, c("Alpha (A)", "Gamma (C)"))
-  expect_equal(data$change_pct, c(5, -3))
+  performance <- performance_data(index_changes, indices_with_extras, "ytd")
+  expect_equal(names(performance), c("label", "region", "currency", "type", "date", "close", "change_pct"))
+  expect_equal(performance$label, c("Alpha (A)", "Gamma (C)"))
+  expect_equal(performance$change_pct, c(5, -3))
 })
 
 test_that("the performance and compare charts mark the total return indices, and name the currency", {
-  summary <- data.frame(
+  index_changes <- data.frame(
     label = c("Alpha (A)", "Gamma (C)"), date = as.Date("2024-03-28"), close = 100, day_pct = c(1, 2),
     week_pct = 1, month_pct = 1, month3_pct = 1, month6_pct = 1, month9_pct = 1, ytd_pct = 1, year_pct = 1
   )
-  all <- rbind(indices, data.frame(label = "Gamma (C)", symbol = "C", region = "Europe", currency = "EUR", type = "total return"))
-  built <- plotly::plotly_build(plot_performance(summary, all, "day", currency = "USD"))$x
+  indices_with_extras <- rbind(indices, data.frame(label = "Gamma (C)", symbol = "C", region = "Europe", currency = "EUR", type = "total return"))
+  built <- plotly::plotly_build(plot_performance(index_changes, indices_with_extras, "day", currency = "USD"))$x
   expect_equal(as.character(built$data[[1]]$y), c("Alpha (A)", "Gamma (C) (TR)"))
   expect_match(unname(unlist(built$layout$title))[1], "^Change on the day in US dollars<br><sup>\\(TR\\) total return")
   # the CSV keeps the label as it is, and gives the type and the currency
-  data <- performance_data(summary, all, "day", "USD")
-  expect_equal(data$label, c("Gamma (C)", "Alpha (A)"))
-  expect_equal(data$type, c("total return", "price"))
-  expect_equal(data$currency, c("USD", "USD"))
+  performance <- performance_data(index_changes, indices_with_extras, "day", "USD")
+  expect_equal(performance$label, c("Gamma (C)", "Alpha (A)"))
+  expect_equal(performance$type, c("total return", "price"))
+  expect_equal(performance$currency, c("USD", "USD"))
   # the compare chart marks it in the legend, and names the currency in the title
   prices <- normalize_prices(data.frame(
     label = rep(c("Alpha (A)", "Gamma (C)"), each = 2),
     timestamp = rep(as.Date(c("2024-01-02", "2024-01-03")), 2),
     close = c(10, 11, 20, 22)
   ))
-  compare <- plotly::plotly_build(plot_compare(prices, indices = all, currency = "EUR"))$x
+  compare <- plotly::plotly_build(plot_compare(prices, indices = indices_with_extras, currency = "EUR"))$x
   expect_setequal(vapply(compare$data, function(trace) trace$name, ""), c("Alpha (A)", "Gamma (C) (TR)"))
   expect_equal(
     unname(unlist(compare$layout$title))[1],
     "Normalized close (2024-01-02 = 100)<br><sup>In euros · (TR) with dividends reinvested</sup>"
   )
   # without a total return index, nothing to explain
-  local <- plotly::plotly_build(plot_compare(prices[prices$label == "Alpha (A)", ], indices = all))$x
+  local <- plotly::plotly_build(plot_compare(prices[prices$label == "Alpha (A)", ], indices = indices_with_extras))$x
   expect_equal(unname(unlist(local$layout$title))[1], "Normalized close (2024-01-02 = 100)")
 })
 
 test_that("the overview table draws the last year of each index when it has the history", {
-  table <- overview_table(index_summary(history), indices, history)$x$data
-  expect_equal(names(table)[1:5], c("Index", "Region", "Close", "Last year", "Date"))
-  expect_match(table[["Last year"]][1], "^<svg")
+  overview_data <- overview_table(index_summary(history), indices, history)$x$data
+  expect_equal(names(overview_data)[1:5], c("Index", "Region", "Close", "Last year", "Date"))
+  expect_match(overview_data[["Last year"]][1], "^<svg")
 })
 
 test_that("plot_timeseries() adds the Bollinger bands and an RSI panel of a fixed range when asked", {
@@ -212,7 +212,7 @@ test_that("plot_compare() shows the indices relative to a base, with a line at 1
 })
 
 test_that("overview_table() shows the streak in words and keeps it a number", {
-  table <- overview_table(index_summary(history), indices)
-  expect_equal(table$x$data$Streak, c(1L, -1L))
-  expect_match(paste(unlist(table$x$options$columnDefs), collapse = " "), "' down'", fixed = TRUE)
+  overview_table_widget <- overview_table(index_summary(history), indices)
+  expect_equal(overview_table_widget$x$data$Streak, c(1L, -1L))
+  expect_match(paste(unlist(overview_table_widget$x$options$columnDefs), collapse = " "), "' down'", fixed = TRUE)
 })

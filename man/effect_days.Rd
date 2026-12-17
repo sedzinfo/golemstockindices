@@ -2,22 +2,23 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{effect_days}
 \alias{effect_days}
-\title{The group of each trading day in a calendar effect}
+\title{Assign trading days to a calendar effect}
 \usage{
 effect_days(date, period = c("turn", "holiday", "santa"))
 }
 \arguments{
-\item{date}{The trading days, sorted.}
+\item{date}{trading days, sorted}
 
-\item{period}{\code{"turn"}, \code{"holiday"} or \code{"santa"}.}
+\item{period}{\code{"turn"}, \code{"holiday"} or \code{"santa"}}
 }
 \value{
-A factor as long as \code{date}, the days in the effect first, \code{NA}
-for a day whose group is not known.
+factor as long as \code{date}, the days in the effect first, \code{NA} for a day whose group is not known
 }
 \description{
-Puts each trading day of an index in or out of a calendar
-effect, counting the trading days of the index itself, so its own holidays:
+Puts each trading day of an index in or out of a calendar effect, counting the trading days of the index itself, so its own holidays.
+}
+\details{
+The effects are:
 \describe{
 \item{turn}{The turn of the month: the last trading day of a month and
 the first 3 of the next.}
@@ -27,10 +28,16 @@ days; a longer closure is a gap in the data or a crisis.}
 \item{santa}{The Santa rally: the last 5 trading days of December and
 the first 2 of January.}
 }
+For the day before a holiday, the weekdays the exchange stays shut are
+counted from the weekdays between the day and the next trading day,
+\eqn{W(\mathrm{next} - 1) - W(\mathrm{day})}, with \eqn{W} the count of weekdays of
+\code{weekday_count()}, and a day is before a holiday when this is above 0
+and the next trading day is at most 5 calendar days later.
+
 The first and the last month of the history, which may be cut short, have
 no group for the turn of the month and the Santa rally, as the place of a
-day in its month is not known, and the last day has none before a
-holiday, as the next trading day is not known.
+day in its month is not known, and the last day has none before a holiday,
+as the next trading day is not known.
 }
 \examples{
 days <- as.Date("2024-03-25") + 0:14

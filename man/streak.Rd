@@ -2,21 +2,21 @@
 % Please edit documentation in R/fct_calc.R
 \name{streak}
 \alias{streak}
-\title{The current run of rises or falls}
+\title{Count the current run of rises or falls}
 \usage{
 streak(close)
 }
 \arguments{
-\item{close}{Numeric vector of close prices, sorted by date.}
+\item{close}{numeric vector of close prices, sorted by date}
 }
 \value{
-An integer: positive for rises, such as 3 for three rises in a
-row, negative for falls, and 0 when the last close did not move or
-there is only one.
+integer: positive for rises, such as 3 for three rises in a row, negative for falls, and 0 when the last close did not move or there is only one
 }
 \description{
-How many closes in a row, up to the last one, rose or fell
-from the close before. A close equal to the one before ends a run.
+Counts how many closes in a row, up to the last one, rose or fell from the close before.
+}
+\details{
+A close equal to the one before ends a run.
 }
 \examples{
 golemstockindices:::streak(close = c(100, 99, 101, 102, 103))

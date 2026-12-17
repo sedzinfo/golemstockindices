@@ -7,20 +7,18 @@
 download_history(index, start_date)
 }
 \arguments{
-\item{index}{One row of \code{\link[=get_indices]{get_indices()}}.}
+\item{index}{one row of \code{\link[=get_indices]{get_indices()}}}
 
-\item{start_date}{Date. The first day to download.}
+\item{start_date}{first day to download, a Date}
 }
 \value{
-The prices, as described in \code{\link[=parse_chart]{parse_chart()}}, or \code{NULL} when
-nothing could be downloaded.
+the prices, as described in \code{\link[=parse_chart]{parse_chart()}}, or \code{NULL} when nothing could be downloaded
 }
 \description{
-\code{\link[=download_histories]{download_histories()}} for one index.
+Downloads the daily prices of one index, as \code{\link[=download_histories]{download_histories()}} does.
 }
 \examples{
-\dontrun{
-golemstockindices:::download_history(index = get_indices()[1, ], start_date = Sys.Date() - 30)
-}
+# a failed download gives a message and NULL
+golemstockindices:::download_history(index = get_indices()[1, ], start_date = Sys.Date() - 7)
 }
 \keyword{internal}

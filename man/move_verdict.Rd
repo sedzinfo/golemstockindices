@@ -2,24 +2,33 @@
 % Please edit documentation in R/fct_volatility.R
 \name{move_verdict}
 \alias{move_verdict}
-\title{How rare a move is, in words}
+\title{Describe how rare a move is}
 \usage{
 move_verdict(one_in_days, up)
 }
 \arguments{
-\item{one_in_days}{A move this large happens about once in so many trading
-days.}
+\item{one_in_days}{a move this large happens about once in so many trading
+days}
 
-\item{up}{\code{TRUE} for a rise, \code{FALSE} for a fall.}
+\item{up}{\code{TRUE} for a rise, \code{FALSE} for a fall}
 }
 \value{
-A character string such as "rare fall", or \code{NA}.
+character string such as "rare fall", or \code{NA}
 }
 \description{
-The thresholds are in trading days: a move seen about every
-month (21 trading days) or more often is normal, less often than monthly
-but more than once a year unusual, once in 1 to 10 years rare, and rarer
-than that very rare.
+Describes a move in words, from how often a move this large happens.
+}
+\details{
+The thresholds are in trading days. With \eqn{N} the trading days
+between such moves, cut at 21, 252 and \eqn{10 \times 252}, with each
+lower end included:
+\itemize{
+\item normal: \eqn{N < 21}, about every month or more often;
+\item unusual: \eqn{21 \le N < 252}, less often than monthly but more than once
+a year;
+\item rare: \eqn{252 \le N < 2520}, once in 1 to 10 years;
+\item very rare: \eqn{N \ge 2520}.
+}
 }
 \examples{
 golemstockindices:::move_verdict(one_in_days = c(12, 400, 5000), up = c(TRUE, FALSE, FALSE))

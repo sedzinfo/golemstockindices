@@ -2,51 +2,59 @@
 % Please edit documentation in R/mod_performance.R
 \name{mod_performance_server}
 \alias{mod_performance_server}
-\title{Performance module - server}
+\title{Run the Performance tab server}
 \usage{
 mod_performance_server(id, summary, history, indices, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
+\item{id}{module namespace id, must match the id used in
 \code{\link[=mod_performance_ui]{mod_performance_ui()}}.}
 
-\item{summary}{Reactive returning the \code{\link[=index_summary]{index_summary()}} of every index,
+\item{summary}{reactive returning the \code{\link[=index_summary]{index_summary()}} of every index,
 as \code{\link[=mod_overview_server]{mod_overview_server()}} returns it.}
 
-\item{history}{Reactive returning the whole price history of every index,
+\item{history}{reactive returning the whole price history of every index,
 as \code{\link[=mod_overview_server]{mod_overview_server()}} returns it, to convert.}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
 app.}
 }
 \value{
-None. Called for its side effect of registering the module server.
+nothing, called for registering the module server
 }
 \description{
 Shows the change of every index over the period picked, in
-the money of each index from the summary of the Overview tab, or in US
-dollars or euros from its price histories, converted with
+the money of each index or in US dollars or euros.
+}
+\details{
+The money of each index comes from the summary of the Overview
+tab. US dollars and euros come from its price histories, converted with
 \code{\link[=convert_prices]{convert_prices()}}, so the histories are downloaded once for both tabs.
-The CSV file, named like \verb{performance-ytd-2026-11-07.csv}, or
-\verb{performance-ytd-usd-2026-11-07.csv} in US dollars, holds the changes of
-the chart from \code{\link[=performance_data]{performance_data()}}, unrounded.
+The CSV file is named like \verb{performance-ytd-2026-11-07.csv}, or
+\verb{performance-ytd-usd-2026-11-07.csv} in US dollars, and holds the changes
+of the chart from \code{\link[=performance_data]{performance_data()}}, unrounded.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  overview <- mod_overview_server(
-    id = "overview", indices = get_indices(),
-    dark_mode = reactive(input$dark_mode)
-  )
-  mod_performance_server(
-    id = "performance", summary = overview$summary,
-    history = overview$history, indices = get_indices(),
-    dark_mode = reactive(input$dark_mode)
-  )
-}
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+indices <- get_indices()
+shiny::runApp(shiny::shinyApp(
+  ui = bslib::page_fluid(
+    golemstockindices:::mod_overview_ui(id = "overview"),
+    golemstockindices:::mod_performance_ui(id = "performance")
+  ),
+  server = function(input, output, session) {
+    dark_mode <- shiny::reactive("light")
+    overview <- golemstockindices:::mod_overview_server(
+      id = "overview", indices = indices, dark_mode = dark_mode
+    )
+    golemstockindices:::mod_performance_server(
+      id = "performance", summary = overview$summary, history = overview$history,
+      indices = indices, dark_mode = dark_mode
+    )
+  }
+))
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

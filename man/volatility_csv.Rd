@@ -2,29 +2,35 @@
 % Please edit documentation in R/fct_volatility.R
 \name{volatility_csv}
 \alias{volatility_csv}
-\title{The daily data of a volatility analysis, as one table}
+\title{Combine the daily data of a volatility analysis}
 \usage{
 volatility_csv(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=volatility_analysis]{volatility_analysis()}}.}
+\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
 }
 \value{
-A data frame with a row per day, sorted by date: the columns of
+data frame with a row per day, sorted by date: the columns of
 \code{series}, and the forecast columns \code{forecast_sigma}, \code{forecast_low},
 \code{forecast_low_50}, \code{forecast_median}, \code{forecast_high_50} and
-\code{forecast_high}, which are filled on the days ahead only. Without a
-forecast, \code{series} alone.
+\code{forecast_high}, which are filled on the days ahead only; without a
+forecast, \code{series} alone
 }
 \description{
-The \code{series} of \code{\link[=volatility_analysis]{volatility_analysis()}}, followed by the days
-of its forecast, for the CSV button of the Volatility tab.
+Combines the \code{series} of \code{\link[=volatility_analysis]{volatility_analysis()}} and the days of its forecast in
+one table, for the CSV button of the Volatility tab.
 }
 \examples{
-\dontrun{
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-analysis <- volatility_analysis(history = spx)
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+analysis <- volatility_analysis(history = history)
 utils::tail(golemstockindices:::volatility_csv(analysis = analysis), 10)
-}
 }
 \keyword{internal}

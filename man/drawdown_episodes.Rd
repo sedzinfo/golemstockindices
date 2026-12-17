@@ -2,41 +2,52 @@
 % Please edit documentation in R/fct_drawdown.R
 \name{drawdown_episodes}
 \alias{drawdown_episodes}
-\title{Falls of the price from its all-time high}
+\title{Find the falls of the price from its all-time high}
 \usage{
 drawdown_episodes(close, date, min_depth = 0)
 }
 \arguments{
-\item{close}{Numeric vector of close prices, sorted by date.}
+\item{close}{numeric vector of close prices, sorted by date}
 
-\item{date}{Dates of the closes.}
+\item{date}{dates of the closes}
 
-\item{min_depth}{Smallest fall to keep, in percent below the peak: 20
-keeps the falls that went at least 20\% down. The default, 0, keeps them
-all.}
+\item{min_depth}{smallest fall to keep, in percent below the peak: 20 keeps the falls that
+went at least 20\% down, and the default, 0, keeps them all}
 }
 \value{
-A data frame with a row per fall, the deepest first:
-\code{peak_date} and \code{peak_price}, \code{trough_date} and \code{trough_price},
-\code{depth_pct} (from -100 to 0), \code{days_to_trough} (from the peak),
-\code{recovery_date} (\code{NA} while the fall goes on), \code{days_to_recover} (from
-the trough), \code{days_total} (from the peak to the recovery, or to the last
-date while the fall goes on) and \code{ongoing}.
+data frame with a row per fall, the deepest first: \code{peak_date} and \code{peak_price},
+\code{trough_date} and \code{trough_price}, \code{depth_pct} (from -100 to 0), \code{days_to_trough} (from the
+peak), \code{recovery_date} (\code{NA} while the fall goes on), \code{days_to_recover} (from the trough),
+\code{days_total} (from the peak to the recovery, or to the last date while the fall goes on)
+and \code{ongoing}
 }
 \description{
-Splits a price history into its falls, the drawdown episodes.
-A fall starts on the last close at an all-time high, the peak, goes down
-to its lowest close, the trough, and ends on the first close back at or
-above the peak. The last fall is still going on when the price has not got
-back to its high. The highs are those of the history given: for an index
-whose history starts after its real all-time high, the first fall starts
-on the first day.
+Splits a price history into its falls from the all-time high, the drawdown
+episodes.
+}
+\details{
+A fall starts on the last close at an all-time high, the peak, goes down to its
+lowest close, the trough, and ends on the first close back at or above the peak. A close is
+in a fall while it is below the highest close so far, \eqn{c_t < \max_{s \le t} c_s}. The
+last fall is still going on when the price has not gotten back to its high. The highs are
+those of the history given: for an index whose history starts after its real all-time high,
+the first fall starts on the first day.
+
+The depth of a fall, in percent, is
+
+\deqn{D = \left( \frac{c_{\text{trough}}}{c_{\text{peak}}} - 1 \right) \times 100}
+
+and a fall is kept when \eqn{D \le -d}, with \eqn{d} the \code{min_depth}.
 }
 \examples{
-drawdown_episodes(close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5)
+drawdown_episodes(
+  close = c(100, 120, 90, 130, 65, 70),
+  date = as.Date("2026-01-01") + 0:5
+)
 # only the falls of at least 40\%
 drawdown_episodes(
-  close = c(100, 120, 90, 130, 65, 70), date = as.Date("2026-01-01") + 0:5,
+  close = c(100, 120, 90, 130, 65, 70),
+  date = as.Date("2026-01-01") + 0:5,
   min_depth = 40
 )
 }

@@ -2,7 +2,7 @@ light <- reactive("light")
 
 test_that("the timeseries module reports an index it cannot download", {
   testServer(mod_timeseries_server, args = list(indices = indices, dark_mode = light), {
-    expect_message(session$setInputs(index = "Unknown (X)"), "No index is labelled")
+    expect_message(session$setInputs(index = "Unknown (X)"), "No index is labeled")
     expect_error(output$plot, "Data not available for this index")
     expect_error(output$csv)
     expect_null(session$getReturned()())
@@ -16,7 +16,7 @@ test_that("the compare module waits for the index selection, then reports missin
         session$setInputs(indices = "Unknown (X)", start = as.Date("2024-01-01"))
         session$elapse(2000)
       },
-      "No index is labelled"
+      "No index is labeled"
     )
     expect_error(output$plot, "Data not available for the selected indices")
   })
@@ -205,8 +205,8 @@ test_that("the overview shows the open exchanges and returns the summary for the
 })
 
 test_that("the performance tab charts the change over the period picked, and downloads it", {
-  summary <- reactive(index_summary(history))
-  testServer(mod_performance_server, args = list(summary = summary, history = reactive(history), indices = indices, dark_mode = light), {
+  overview_summary <- reactive(index_summary(history))
+  testServer(mod_performance_server, args = list(summary = overview_summary, history = reactive(history), indices = indices, dark_mode = light), {
     # the test history has no close of the year before, so no change this year: an empty chart
     expect_no_error(output$plot)
     session$setInputs(period = "day")
@@ -220,13 +220,13 @@ test_that("the performance tab charts the change over the period picked, and dow
 test_that("the performance and compare tabs convert the indices to the currency picked", {
   # Beta in euros here, whose rates start on 1 March, a month after Alpha's prices: a dollar buys
   # 0.5 euros, then 0.25 on 28 March
-  all <- indices
-  all$currency[all$label == "Beta (B)"] <- "EUR"
-  all$type[all$label == "Beta (B)"] <- "price"
+  indices_with_currency <- indices
+  indices_with_currency$currency[indices_with_currency$label == "Beta (B)"] <- "EUR"
+  indices_with_currency$type[indices_with_currency$label == "Beta (B)"] <- "price"
   rates <- data.frame(currency = "EUR", timestamp = as.Date(c("2024-03-01", "2024-03-28")), per_usd = c(0.5, 0.25))
   local_mocked_bindings(currency_rates = function(currencies) rates[rates$currency %in% currencies, ])
   local_mocked_bindings(get_history = function(labels, start_date, indices) history[history$label %in% labels, ])
-  testServer(mod_performance_server, args = list(summary = reactive(index_summary(history)), history = reactive(history), indices = all, dark_mode = light), {
+  testServer(mod_performance_server, args = list(summary = reactive(index_summary(history)), history = reactive(history), indices = indices_with_currency, dark_mode = light), {
     session$setInputs(period = "day", currency = "USD")
     expect_match(output$plot, "Change on the day in US dollars", fixed = TRUE)
     csv <- utils::read.csv(output$csv)
@@ -235,7 +235,7 @@ test_that("the performance and compare tabs convert the indices to the currency 
     # Beta from 55 euros at 0.5 a dollar to 25 at 0.25: from 110 to 100 dollars
     expect_equal(csv$change_pct, c((121 / 99 - 1) * 100, (100 / 110 - 1) * 100))
   })
-  testServer(mod_compare_server, args = list(indices = all, dark_mode = light), {
+  testServer(mod_compare_server, args = list(indices = indices_with_currency, dark_mode = light), {
     session$setInputs(indices = c("Alpha (A)", "Beta (B)"), start = as.Date("2024-01-01"), currency = "EUR")
     session$elapse(2000)
     csv <- utils::read.csv(output$csv)
@@ -248,7 +248,7 @@ test_that("the performance and compare tabs convert the indices to the currency 
   })
   # without exchange rates, the tab says which indices it had to leave out
   local_mocked_bindings(currency_rates = function(currencies) rates[0, ])
-  testServer(mod_performance_server, args = list(summary = reactive(index_summary(history)), history = reactive(history), indices = all, dark_mode = light), {
+  testServer(mod_performance_server, args = list(summary = reactive(index_summary(history)), history = reactive(history), indices = indices_with_currency, dark_mode = light), {
     session$setInputs(period = "day", currency = "USD")
     expect_match(output$note$html, "No exchange rates for Beta (B) right now, so it is left out.", fixed = TRUE)
     expect_equal(utils::read.csv(output$csv)$label, "Alpha (A)")

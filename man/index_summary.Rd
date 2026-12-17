@@ -2,40 +2,50 @@
 % Please edit documentation in R/fct_calc.R
 \name{index_summary}
 \alias{index_summary}
-\title{Where each index stands}
+\title{Summarize where each index stands}
 \usage{
 index_summary(history)
 }
 \arguments{
-\item{history}{Price history from \code{\link[=get_history]{get_history()}}, with \code{label},
-\code{timestamp} and \code{close} columns.
-
-It also gives the trend of the last year: the current run of rises or
-falls (see \code{\link[=streak]{streak()}}), how far the last close is from its 200-day
-average (see \code{\link[=moving_average]{moving_average()}}), and from the lowest and the highest
-close of the last 52 weeks, the closes after the day a year before.}
+\item{history}{price history from \code{\link[=get_history]{get_history()}}, with \code{label}, \code{timestamp} and \code{close} columns}
 }
 \value{
-A data frame with a row per index, in the order of their first
-rows in \code{history}: \code{label}, \code{date} and \code{close} of the last day,
-\code{day_pct}, \code{week_pct}, \code{month_pct}, \code{month3_pct}, \code{month6_pct},
-\code{month9_pct}, \code{ytd_pct}, \code{year_pct}, \code{high} and
-\code{high_date} of the highest close, \code{from_high_pct} (from -100 to 0),
-\code{first_date}, the first day of the history, \code{streak}, \code{average200}
-and \code{from_average200_pct}, \code{low52} and \code{from_low52_pct} (0 or more),
-and \code{high52} and \code{from_high52_pct} (from -100 to 0). A change is \code{NA}
-when the history does not go back far enough, and the average when it
-has fewer than 200 closes.
+data frame with a row per index, in the order of their first rows in \code{history}: \code{label}, \code{date} and \code{close} of the last day, \code{day_pct}, \code{week_pct}, \code{month_pct}, \code{month3_pct}, \code{month6_pct}, \code{month9_pct}, \code{ytd_pct}, \code{year_pct}, \code{high} and \code{high_date} of the highest close, \code{from_high_pct} (from -100 to 0), \code{first_date}, the first day of the history, \code{streak}, \code{average200} and \code{from_average200_pct}, \code{low52} and \code{from_low52_pct} (0 or more), and \code{high52} and \code{from_high52_pct} (from -100 to 0); a change is \code{NA} when the history does not go back far enough, and the average when it has fewer than 200 closes
 }
 \description{
-For each index of a price history: its last close, and the
-change in percent since the close before, since the last close at least a
-week and 1, 3, 6 and 9 months before, since the last close of the year
-before (year to date) and since the last close at least a year before, and how far it is
-below its highest close. Pass the whole history, as the highest close is
-that of the history given. The months are counted with \code{\link[=months_back]{months_back()}}: a
-month before 31 March is the last day of February, and a year before 29
-February is 28 February.
+Summarizes each index of a price history by its last close, its changes since earlier days, its trend of the last year and its distance from its highs.
+}
+\details{
+For each index: its last close, and the change in percent since the
+close before, since the last close at least a week and 1, 3, 6 and 9 months
+before, since the last close of the year before (year to date) and since
+the last close at least a year before, and how far it is below its highest
+close. Pass the whole history, as the highest close is that of the history
+given. The months are counted with \code{\link[=months_back]{months_back()}}: a month before 31 March
+is the last day of February, and a year before 29 February is 28 February.
+
+It also gives the trend of the last year: the current run of rises or falls
+(see \code{\link[=streak]{streak()}}), how far the last close is from its 200-day average (see
+\code{\link[=moving_average]{moving_average()}}), and from the lowest and the highest close of the last
+52 weeks, the closes after the day a year before.
+
+With \eqn{C_T} the last close, on day \eqn{T}, and \eqn{t_k} the last day at
+or before the reference day of each change, which is the day before (\code{day_pct}),
+\eqn{T} less 7 days (\code{week_pct}), \eqn{T} less \eqn{n} months for 1, 3, 6, 9
+and 12 months (\code{month_pct}, \code{month3_pct}, \code{month6_pct}, \code{month9_pct} and
+\code{year_pct}), and for \code{ytd_pct} the last close before 1 January of the year of
+\eqn{T}, a change is
+
+\deqn{\Delta_k = \left( \frac{C_T}{C_{t_k}} - 1 \right) \times 100}
+
+The distance from the highest close of the history is
+\eqn{(C_T / \max C - 1) \times 100} (\code{from_high_pct}), and from the average
+
+\deqn{\mathrm{from\_average200} = \left( \frac{C_T}{\mathrm{SMA}_{200,T}} - 1 \right) \times 100}
+
+With \eqn{L} and \eqn{H} the lowest and the highest close after the day a
+year before \eqn{T}, \code{from_low52_pct} is \eqn{(C_T / L - 1) \times 100} and
+\code{from_high52_pct} is \eqn{(C_T / H - 1) \times 100}.
 }
 \examples{
 history <- data.frame(

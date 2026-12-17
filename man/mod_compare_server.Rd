@@ -2,30 +2,33 @@
 % Please edit documentation in R/mod_compare.R
 \name{mod_compare_server}
 \alias{mod_compare_server}
-\title{Compare module - server}
+\title{Run the Compare tab server}
 \usage{
 mod_compare_server(id, indices, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
+\item{id}{module namespace id, must match the id used in
 \code{\link[=mod_compare_ui]{mod_compare_ui()}}.}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
 app.}
 }
 \value{
-None. Called for its side effect of registering the module server.
+nothing, called for registering the module server
 }
 \description{
 Gets the price history of the selected indices from the start
-date, converts it to the currency picked with \code{\link[=convert_prices]{convert_prices()}}, renders
-the closes normalized to 100, and serves them as a CSV file named like
-\verb{compare-2026-11-07.csv}, or \verb{compare-usd-2026-11-07.csv} in US dollars,
-with the columns \code{date}, \code{label}, \code{currency}, \code{close} and \code{index}. With an
-index picked under "Relative to", the chart shows the others relative to
-it with \code{\link[=relative_prices]{relative_prices()}}, and the CSV file, named like
+date, converts it to the currency picked with \code{\link[=convert_prices]{convert_prices()}} and
+renders the closes normalized to 100.
+}
+\details{
+The CSV file is named like \verb{compare-2026-11-07.csv}, or
+\verb{compare-usd-2026-11-07.csv} in US dollars, with the columns \code{date},
+\code{label}, \code{currency}, \code{close} and \code{index}. With an index picked under
+"Relative to", the chart shows the others relative to it with
+\code{\link[=relative_prices]{relative_prices()}}, and the CSV file, named like
 \verb{compare-vs-s-p-500-2026-11-07.csv}, adds \code{base} and \code{relative}. The
 download waits until the selection has not changed for 1.5 seconds,
 instead of starting on every click in the picker. In another currency, a
@@ -34,11 +37,16 @@ the rates, which start between 1996 and 2006, make the comparison start
 later than the prices would.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  mod_compare_server(id = "compare", indices = indices, dark_mode = reactive(input$dark_mode))
-}
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+indices <- get_indices()
+shiny::runApp(shiny::shinyApp(
+  ui = bslib::page_fluid(golemstockindices:::mod_compare_ui(id = "compare", indices = indices)),
+  server = function(input, output, session) {
+    golemstockindices:::mod_compare_server(
+      id = "compare", indices = indices, dark_mode = shiny::reactive("light")
+    )
+  }
+))
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

@@ -4,7 +4,7 @@ status_at <- function(time) {
 }
 
 test_that("market_status() says which exchanges are open on a weekday, in their local time", {
-  # Monday 9 November 2026 at 15:00 UTC, after the end of summer time on both sides of the Atlantic
+  # Monday 9 November 2026 at 15:00 UTC, after the end of daylight saving time on both sides of the Atlantic
   now <- status_at("2026-11-09 15:00")
   expect_equal(now[["New York"]], "10:00 closes 16:00")
   expect_equal(now[["London"]], "15:00 closes 16:30")
@@ -75,12 +75,12 @@ test_that("market_status() covers the exchanges from Mexico City to Wellington, 
   expect_equal(shanghai$text[shanghai$exchange == "Shanghai"], "reopens 13:00")
 })
 
-test_that("market_status() moves the close of São Paulo with the summer time of the US", {
+test_that("market_status() moves the close of São Paulo with daylight saving time in the US", {
   sao_paulo <- function(time) {
     status <- market_status(as.POSIXct(time, tz = "UTC"))
     status$text[status$exchange == "São Paulo"]
   }
-  # June: New York on summer time; November: not
+  # June: New York on daylight saving time; November: not
   expect_equal(sao_paulo("2026-06-08 15:00"), "closes 17:00")
   expect_equal(sao_paulo("2026-11-09 15:00"), "closes 18:00")
 })

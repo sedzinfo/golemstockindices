@@ -1,21 +1,23 @@
 ##########################################################################################
-#
+# PERFORMANCE TAB: UI
 ##########################################################################################
-#' @title Performance module - UI
-#' @description A choice of the period and of the currency, a button that
-#' downloads the changes as CSV, a line on the indices without exchange rates
-#' when there are any, and the chart of the performance of the indices from
+#' @title Build the Performance tab
+#' @description Builds a choice of the period and of the currency, a download
+#' button and the chart of the performance of the indices from
 #' [plot_performance()], the best at the top.
-#' @param id Character. Module namespace id.
-#' @return A `tagList` of Shiny UI elements.
+#' @details The download button saves the changes as CSV. A line above the
+#' chart names the indices without exchange rates, when there are any.
+#' @param id module namespace id
+#' @return `tagList` of Shiny UI elements
+#' @import shiny
+#' @importFrom plotly plotlyOutput
+#' @importFrom shinycssloaders withSpinner
 #' @keywords internal
 #' @examples
-#' \dontrun{
 #' shiny::fluidPage(golemstockindices:::mod_performance_ui(id = "performance"))
-#' }
 mod_performance_ui <- function(id) {
   ns <- NS(id)
-  tagList(
+  page <- tagList(
     div(
       class = "d-flex flex-wrap align-items-center gap-3 inline-controls",
       tags$label(`for` = ns("period"), class = "form-label mb-0", "Performance over"),
@@ -39,44 +41,51 @@ mod_performance_ui <- function(id) {
       plotly::plotlyOutput(ns("plot"), width = "100%", height = "calc(100vh - 130px)")
     )
   )
+  return(page)
 }
 ##########################################################################################
-#
+# PERFORMANCE TAB: SERVER
 ##########################################################################################
-#' @title Performance module - server
+#' @title Run the Performance tab server
 #' @description Shows the change of every index over the period picked, in
-#' the money of each index from the summary of the Overview tab, or in US
-#' dollars or euros from its price histories, converted with
+#' the money of each index or in US dollars or euros.
+#' @details The money of each index comes from the summary of the Overview
+#' tab. US dollars and euros come from its price histories, converted with
 #' [convert_prices()], so the histories are downloaded once for both tabs.
-#' The CSV file, named like `performance-ytd-2026-11-07.csv`, or
-#' `performance-ytd-usd-2026-11-07.csv` in US dollars, holds the changes of
-#' the chart from [performance_data()], unrounded.
-#' @param id Character. Module namespace id, must match the id used in
+#' The CSV file is named like `performance-ytd-2026-11-07.csv`, or
+#' `performance-ytd-usd-2026-11-07.csv` in US dollars, and holds the changes
+#' of the chart from [performance_data()], unrounded.
+#' @param id module namespace id, must match the id used in
 #'   [mod_performance_ui()].
-#' @param summary Reactive returning the [index_summary()] of every index,
+#' @param summary reactive returning the [index_summary()] of every index,
 #'   as [mod_overview_server()] returns it.
-#' @param history Reactive returning the whole price history of every index,
+#' @param history reactive returning the whole price history of every index,
 #'   as [mod_overview_server()] returns it, to convert.
-#' @param indices Data frame of indices from [get_indices()].
-#' @param dark_mode Reactive returning `"light"` or `"dark"`, the mode of the
+#' @param indices data frame of indices from [get_indices()]
+#' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
 #'   app.
-#' @return None. Called for its side effect of registering the module server.
+#' @return nothing, called for registering the module server
+#' @import shiny
+#' @importFrom plotly renderPlotly
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' function(input, output, session) {
-#'   overview <- mod_overview_server(
-#'     id = "overview", indices = get_indices(),
-#'     dark_mode = reactive(input$dark_mode)
-#'   )
-#'   mod_performance_server(
-#'     id = "performance", summary = overview$summary,
-#'     history = overview$history, indices = get_indices(),
-#'     dark_mode = reactive(input$dark_mode)
-#'   )
-#' }
-#' }
+#' @examplesIf interactive()
+#' indices <- get_indices()
+#' shiny::runApp(shiny::shinyApp(
+#'   ui = bslib::page_fluid(
+#'     golemstockindices:::mod_overview_ui(id = "overview"),
+#'     golemstockindices:::mod_performance_ui(id = "performance")
+#'   ),
+#'   server = function(input, output, session) {
+#'     dark_mode <- shiny::reactive("light")
+#'     overview <- golemstockindices:::mod_overview_server(
+#'       id = "overview", indices = indices, dark_mode = dark_mode
+#'     )
+#'     golemstockindices:::mod_performance_server(
+#'       id = "performance", summary = overview$summary, history = overview$history,
+#'       indices = indices, dark_mode = dark_mode
+#'     )
+#'   }
+#' ))
 mod_performance_server <- function(id, summary, history, indices, dark_mode) {
   moduleServer(id, function(input, output, session) {
     period <- reactive(if (is.null(input$period)) "ytd" else input$period)
@@ -88,24 +97,29 @@ mod_performance_server <- function(id, summary, history, indices, dark_mode) {
       if (currency() == "local") {
         return(summary())
       }
-      all <- history()
-      last <- stats::ave(as.numeric(all$timestamp), all$label, FUN = max)
-      prices <- convert_prices(all[as.numeric(all$timestamp) >= last - 400, ], currency(), indices)
-      validate(need(nrow(prices) > 0, "The exchange rates cannot be downloaded right now"))
-      index_summary(prices)
+      all_history <- history()
+      last_date <- stats::ave(as.numeric(all_history$timestamp), all_history$label, FUN = max)
+      converted_prices <- convert_prices(
+        history = all_history[as.numeric(all_history$timestamp) >= last_date - 400, ],
+        to = currency(), indices = indices
+      )
+      validate(need(nrow(converted_prices) > 0, "The exchange rates cannot be downloaded right now"))
+      index_summary(history = converted_prices)
     })
 
     output$note <- renderUI({
       req(currency() != "local")
-      text <- missing_rates_text(summary()$label, converted()$label)
-      if (!is.null(text)) helpText(text)
+      missing_text <- missing_rates_text(labels = summary()$label, converted = converted()$label)
+      if (!is.null(missing_text)) helpText(missing_text)
     })
 
-    output$plot <- plotly::renderPlotly(plot_performance(converted(), indices, period(), dark_mode(), currency()))
+    output$plot <- plotly::renderPlotly(
+      plot_performance(summary = converted(), indices = indices, period = period(), mode = dark_mode(), currency = currency())
+    )
 
     output$csv <- csv_download(
-      reactive(performance_data(converted(), indices, period(), currency())),
-      function() paste0("performance-", period(), if (currency() != "local") paste0("-", tolower(currency())))
+      data = reactive(performance_data(summary = converted(), indices = indices, period = period(), currency = currency())),
+      stem = function() paste0("performance-", period(), if (currency() != "local") paste0("-", tolower(currency())))
     )
   })
 }

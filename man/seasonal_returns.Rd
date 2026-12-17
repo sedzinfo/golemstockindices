@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{seasonal_returns}
 \alias{seasonal_returns}
-\title{The return of each complete period of an index}
+\title{Compute the returns of the complete periods of an index}
 \usage{
 seasonal_returns(
   history,
@@ -10,39 +10,43 @@ seasonal_returns(
 )
 }
 \arguments{
-\item{history}{Price history of one index from \code{\link[=get_history]{get_history()}}, with
-\code{timestamp} and \code{close} columns.}
+\item{history}{price history of one index from \code{\link[=get_history]{get_history()}}, with \code{timestamp} and \code{close} columns}
 
-\item{period}{\code{"day"}, \code{"week"}, \code{"month"} or \code{"year"}, or a calendar
-effect: \code{"turn"}, \code{"holiday"}, \code{"santa"} or \code{"half"}.}
+\item{period}{\code{"day"}, \code{"week"}, \code{"month"} or \code{"year"}, or a calendar effect: \code{"turn"}, \code{"holiday"}, \code{"santa"} or \code{"half"}}
 }
 \value{
-A data frame with a row per complete period, the oldest first:
-\code{start} and \code{end}, the first and last day of the period, \code{group}, a
-factor with the groups in their natural order, and \code{return_pct}.
+data frame with a row per complete period, the oldest first: \code{start} and \code{end}, the first and last day of the period, \code{group}, a factor with the groups in their natural order, and \code{return_pct}
 }
 \description{
-A period's return is its last close relative to the last
-close of the period before, in percent, as in \code{\link[=monthly_returns]{monthly_returns()}}. Markets
-close at weekends and on holidays, so a day's return runs from the close of
-the trading day before, as long as it is at most 4 calendar days earlier: a
-weekend or a long weekend, but not a gap in the data. Only complete periods
-count: the period must have ended, either because the history goes on
-after it or because its last close is on its last weekday, and the period
-before must be the one just before it. So the first period, which has none
-before it, and the current one, which has not ended, are left out.
+Computes the return of each complete period of an index, in percent, from its last close and the last close of the period before.
+}
+\details{
+A period's return is as in \code{\link[=monthly_returns]{monthly_returns()}}. With \eqn{C_p} the
+last close of period \eqn{p}, a day, an ISO 8601 week, a month, a year or a
+half of the year, and \eqn{p - 1} the period just before it,
+
+\deqn{r_p = \left( \frac{C_p}{C_{p-1}} - 1 \right) \times 100}
+
+Markets close at weekends and on holidays, so a day's return runs from the
+close of the trading day before, as long as it is at most 4 calendar days
+earlier: a weekend or a long weekend, but not a gap in the data. Only
+complete periods count: the period must have ended, either because the
+history goes on after it or because its last close is on its last weekday,
+and the period before must be the one just before it. So the first period,
+which has none before it, and the current one, which has not ended, are
+left out.
 
 Each return is put in a group: the day of the week for days, the ISO 8601
-week of the year for weeks (Monday to Sunday), the month for months, and
-the year of the 4-year US presidential cycle for years. The elections come
-in years divisible by 4, such as 2024, so 2025 was a post-election year,
-2026 a midterm year and 2027 a pre-election year.
+week of the year for weeks (Monday to Sunday), the month for months, and the
+year of the 4-year US presidential cycle for years. The elections come in
+years divisible by 4, such as 2024, so 2025 was a post-election year, 2026 a
+midterm year and 2027 a pre-election year.
 
-The calendar effects put the returns in two groups: \code{"turn"}, \code{"holiday"}
-and \code{"santa"} the returns of the days, in or out of the turn of the month,
-the day before a holiday or the Santa rally (see \code{\link[=effect_days]{effect_days()}}), and
-\code{"half"} the returns of the halves of the year, May to October and
-November to April, of "Sell in May and go away".
+The calendar effects put the returns in two groups: \code{"turn"},
+\code{"holiday"} and \code{"santa"} split the returns of the days into those in and
+out of the turn of the month, the day before a holiday or the Santa rally
+(see \code{\link[=effect_days]{effect_days()}}), and \code{"half"} splits them into the halves of the year,
+May to October and November to April, of "Sell in May and go away".
 }
 \examples{
 # the weekdays of 2024 to the end of April

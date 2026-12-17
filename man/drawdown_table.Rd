@@ -2,25 +2,34 @@
 % Please edit documentation in R/fct_plots.R
 \name{drawdown_table}
 \alias{drawdown_table}
-\title{Table of the falls of an index}
+\title{Tabulate the falls of an index}
 \usage{
 drawdown_table(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 }
 \value{
-A DT datatable.
+DT datatable
 }
 \description{
-A sortable table of the falls of \code{\link[=drawdown_analysis]{drawdown_analysis()}}, the
-deepest first, with the numbers of the chart of \code{\link[=plot_drawdowns]{plot_drawdowns()}}. The
+Tabulates the falls of \code{\link[=drawdown_analysis]{drawdown_analysis()}} in a sortable table, the deepest
+first.
+}
+\details{
+The table has the numbers of the chart of \code{\link[=plot_drawdowns]{plot_drawdowns()}}. The
 fall is shaded red, more strongly the deeper it is, and the current fall,
-which has not got back to its high, is in bold.
+which has not gotten back to its high, is in bold.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-drawdown_table(analysis = drawdown_analysis(history = spx))
-\dontshow{\}) # examplesIf}
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+drawdown_table(analysis = drawdown_analysis(history = history))
 }

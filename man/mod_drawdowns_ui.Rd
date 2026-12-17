@@ -2,26 +2,27 @@
 % Please edit documentation in R/mod_drawdowns.R
 \name{mod_drawdowns_ui}
 \alias{mod_drawdowns_ui}
-\title{Drawdowns module - UI}
+\title{Build the Drawdowns tab}
 \usage{
 mod_drawdowns_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-For the index selected in the Timeseries tab: two cards that
-say in words how far the index is below its all-time high and how that
-compares with its earlier falls, a choice of the smallest fall to list, a
-button that downloads the falls as CSV, the drawdown chart and the table
-of the falls.
+Builds cards that say how far the index selected in the
+Timeseries tab is below its all-time high, a choice of the smallest fall to
+list, a download button, the drawdown chart and the table of the falls.
+}
+\details{
+The two cards say in words how far the index is below its
+all-time high and how that compares with its earlier falls. The download
+button saves the falls as CSV.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemstockindices:::mod_drawdowns_ui(id = "drawdowns"))
-}
 }
 \keyword{internal}

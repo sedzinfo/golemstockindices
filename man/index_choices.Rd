@@ -2,19 +2,19 @@
 % Please edit documentation in R/mod_timeseries.R
 \name{index_choices}
 \alias{index_choices}
-\title{The index pickers' choices, grouped by region}
+\title{Group the index choices by region}
 \usage{
 index_choices(indices)
 }
 \arguments{
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 }
 \value{
-A named list of index labels, one element per region, for the
+named list of index labels, one element per region, for the
 \code{choices} of \code{\link[shiny:selectInput]{shiny::selectInput()}}.
 }
 \description{
-The index pickers' choices, grouped by region
+Groups the labels of the indices by region for a picker.
 }
 \examples{
 golemstockindices:::index_choices(indices = get_indices())

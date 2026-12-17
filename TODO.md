@@ -19,13 +19,39 @@ Ideas for golemstockindices. Unless noted, each uses only the daily prices the a
 
 ## Help pages
 
-- [ ] **index_summary()** (R/fct_calc.R:269-272): the paragraph "It also gives the trend of the last year" sits under `@param history`, so the help page shows it as part of that argument. Move it above the `@param` lines.
-- [ ] **R/fct_data.R:255**: the help of `get_history()` says "49 indices"; there are 55.
-- [ ] British spellings in text users see: "labelled" in the `get_history()` message (R/fct_data.R:436), and "has not got back" in `drawdown_text()` (R/fct_drawdown.R:268) and in the help of `drawdown_table()` (R/fct_plots.R:635). American: "labeled" and "has not gotten back".
+- [ ] **drawdown_text()** (R/fct_drawdown.R:361, in `drawdown_history_text()`): "has not got back" is British. American: "has not gotten back". The text is the same in golemcrypto and golemmarkets (`dev/equivalence.R` compares it), so change it in all three at once.
+- [ ] **volatility_level() and volume_verdict()** (R/fct_volatility.R:233, 446): the code includes the upper end of each band, so the 60th percentile is still "normal". The help now says what the code does (the old help said "below the 60th"). Check that this is what is meant.
+- [ ] **Help pages of the helpers**: about 85 helpers use `@keywords internal`, so each has a man page, while AGENTS.md says an internal helper gets `@noRd`. Keep `@keywords internal` where an exported page links to the helper (months_back, streak, currency_rates, bad_rates, garch_*, kupiec_test, volume_ratio, effect_days, market_strip, market_table, sparkline_svg, performance_data, disk_cache, fetch_all, parse_chart, download_histories, index_histories, about_text, the *_csv helpers); use `@noRd` for the rest. Needs your OK (man/ pages and the examples that check runs).
+- [ ] **run_app()** (R/run_app.R:9): the `\describe{}` list could become Markdown bullets, as in `volatility_analysis()`. Both styles are in the package now.
+
+## Names (proposals, each needs your OK)
+
+Nothing was renamed. AGENTS.md wants a verb first in every name, `get_` only for data from elsewhere, and text helpers with the `str_` prefix. A rename touches R/, the roxygen links, man/, NAMESPACE, `_pkgdown.yml`, tests, the three vignettes, README, `inst/app/about.md`, and the same functions in golemcrypto and golemmarkets (`dev/equivalence.R` compares them by name), so do it in the three packages at once.
+
+- [ ] **Exported functions without a verb**: `relative_prices`, `monthly_returns`, `moving_average`, `bollinger_bands`, `rsi`, `drawdown`, `index_summary`, `seasonal_returns`, `market_status` become `compute_<name>` (`normalize_prices` could be `compute_normalized_prices`; `seasonality_analysis` could be `report_seasonality_analysis`). `get_indices()` builds the list itself, so it could become `generate_indices()` or stay as an exception.
+- [ ] **Internal helpers**: `months_back`, `streak`, `performance_data`, `period_bounds`, `iso_week`, `weekday_count`, `effect_days` become `compute_*`; `disk_cache` -> `create_disk_cache`; `fetch_all`, `download_histories`, `download_history`, `index_histories` -> `get_*`; `currency_rates` -> `get_currency_rates`; `bad_rates` -> `compute_bad_rates`; `garch_fit`, `garch_forecast`, `garch_risk`, `kupiec_test`, `volume_ratio` -> `compute_*`.
+- [ ] **Text helpers**: `fmt`, `signed`, `ordinal`, `with_article`, `and_list`, `short_date`, `long_date` -> `str_number`, `str_signed`, `str_ordinal`, `str_article`, `str_and_list`, `str_short_date`, `str_long_date`; `days_text`, `spread_text`, `falls_text`, `price_text`, `p_text` could join as `str_*`. The returned text must not change.
+- [ ] **Export the helpers that are useful on their own** (the garch functions, `kupiec_test`, `volume_ratio`, `streak`, `months_back`, `currency_rates`, `bad_rates`): `@keywords internal` becomes `@export`, and `_pkgdown.yml` must list them.
+- [ ] **Arguments**: `p` of `compact_traces()` and `plot_theme()` could be `chart`, and `data` of `csv_download()` something that says what it holds. Arguments are API, so not changed.
+- [ ] **context_days**: 21 in `plot_volatility()` (R/fct_plots.R:473) and 30 in `plot_forecast()`. The help pages and analyses.Rmd now say so. Making them the same changes a default; golemcrypto uses the same value in both.
+- [ ] The plot functions repeat `plot_theme(mode = mode)`; they could take a list of styling options. A change of the API, a suggestion only.
+
+## README and site
+
+- [ ] **README.md**: keep or drop `## Dependencies` and `## Contributing`? Both are kept, and both are now before `## Development`, as AGENTS.md has it. If you drop one, remove its section.
+- [ ] **Yahoo Finance terms**: is showing the data on a public site acceptable? If yes, add a sentence on the terms to the About tab (`inst/app/about.md`, Data and updates) and to README Acknowledgments. The README sentence "for personal use" in `## Data Source` is unchanged until then.
+- [ ] **_pkgdown.yml:15**: the comment on the preview card names LinkedIn; reword it if you want.
+- [ ] **About tab formulas** (`inst/app/about.md`): the formulas are plain text in code blocks, as the app has no math renderer. `$...$` needs MathJax or KaTeX (a new dependency and a change to `manifest.json`).
+- [ ] **inst/app/www/styles.css:91**: `rgba(25, 135, 84, 0.25)` is Bootstrap's success green and is the only color code in the file. apps.css has no name for it; add one (for example `--sedz-success-rgb`) or use `rgba(var(--bs-success-rgb), 0.25)`.
+
+## Code to decide on
+
+- [ ] **R/fct_data.R:141**: the commented-out first version of `get_indices()` (22 indices) stays after `get_indices()`. Delete it if it is no longer needed.
+- [ ] **R/mod_drawdowns.R:39**: the commented-out `# uiOutput(ns("summary")),` is dead code in the UI. Delete it?
+- [ ] The `panel()` closure in `plot_scales()` and other short inner closures (`price_fall()`) do not end in `return()`; left as they are.
 
 ## Articles
 
-- [ ] **analyses.Rmd:65**: says `plot_forecast()` "draws the lower panel on its own: the last 30 closes", but line 59 says that panel of `plot_volatility()` shows the last 21. The defaults differ: `context_days = 21` in `plot_volatility()` (R/fct_plots.R:401) and 30 in `plot_forecast()` (R/fct_plots.R:484), whose help page also calls it the lower panel on its own. golemcrypto uses the same value in both.
-- [ ] **analyses.Rmd:99**: "has not got back to its high" is British. American: "has not gotten back to its high", or "has not recovered yet".
+- [ ] **Formulas**: the help pages and analyses.Rmd, golemstockindices.Rmd and market.Rmd now have formulas; the About tab does not (see above). The vignettes were not knitted (they download from Yahoo Finance), so check the new `$...$` and `$$...$$` in a render.
 - [ ] **docs/TODO.html**: this TODO.md is a page of the live site (https://sedzinfo.github.io/golemstockindices/TODO.html), in docs/sitemap.xml:119 and search.json, with no link to it. pkgdown 2.2.1 renders every Markdown file at the root except README, LICENSE and NEWS (`pkgdown:::package_mds()`), whatever `.Rbuildignore` says, so each build makes it again.
-- [ ] **golemstockindices.Rmd:83, 120, 128, 139**: on phones, the Linear and Log buttons of `plot_compare()` cover the start of its title ("tive to S&P 500"), and the range buttons of `plot_timeseries()` run under them, so "1 month", "7 days" and "all" are cut or hidden.
+- [ ] **golemstockindices.Rmd:83, 126, 134, 145**: on phones, the Linear and Log buttons of `plot_compare()` cover the start of its title ("tive to S&P 500"), and the range buttons of `plot_timeseries()` run under them, so "1 month", "7 days" and "all" are cut or hidden.

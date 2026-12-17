@@ -2,26 +2,33 @@
 % Please edit documentation in R/fct_volatility.R
 \name{forecast_text}
 \alias{forecast_text}
-\title{The forecast and the value at risk in words}
+\title{Describe the forecast and the value at risk in words}
 \usage{
 forecast_text(analysis, p_text)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=volatility_analysis]{volatility_analysis()}}.}
+\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
 
-\item{p_text}{Function that formats a p-value.}
+\item{p_text}{function that formats a p-value}
 }
 \value{
-A list with a \code{headline} and \code{points}, a character vector of
-sentences.
+list with a \code{headline} and \code{points}, a character vector of
+sentences
 }
 \description{
-The third card of the Volatility tab, see \code{\link[=volatility_text]{volatility_text()}}.
+Builds the sentences of the third card of the Volatility tab, see
+\code{\link[=volatility_text]{volatility_text()}}.
 }
 \examples{
-\dontrun{
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-golemstockindices:::forecast_text(analysis = volatility_analysis(history = spx), p_text = format)
-}
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+golemstockindices:::forecast_text(analysis = volatility_analysis(history = history), p_text = format)
 }
 \keyword{internal}

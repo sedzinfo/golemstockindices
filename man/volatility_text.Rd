@@ -2,24 +2,30 @@
 % Please edit documentation in R/fct_volatility.R
 \name{volatility_text}
 \alias{volatility_text}
-\title{The volatility analysis in words}
+\title{Describe the volatility analysis in words}
 \usage{
 volatility_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=volatility_analysis]{volatility_analysis()}}.}
+\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}}
 }
 \value{
-A list with \code{month}, \code{recent} and \code{forecast}, each with a \code{headline} and
-\code{points}, a character vector of sentences.
+list with \code{month}, \code{recent} and \code{forecast}, each with a \code{headline}
+and \code{points}, a character vector of sentences
 }
 \description{
-Sentences built from the numbers of \code{\link[=volatility_analysis]{volatility_analysis()}},
-for the Volatility tab.
+Builds sentences from the numbers of \code{\link[=volatility_analysis]{volatility_analysis()}}, for the Volatility
+tab.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-volatility_text(analysis = volatility_analysis(history = spx))
-\dontshow{\}) # examplesIf}
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+volatility_text(analysis = volatility_analysis(history = history))
 }

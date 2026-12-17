@@ -2,22 +2,26 @@
 % Please edit documentation in R/fct_calc.R
 \name{monthly_returns}
 \alias{monthly_returns}
-\title{Monthly returns of an index}
+\title{Compute monthly returns of an index}
 \usage{
 monthly_returns(history)
 }
 \arguments{
-\item{history}{Price history of one index from \code{\link[=get_history]{get_history()}}, with
-\code{timestamp} and \code{close} columns, sorted by date.}
+\item{history}{price history of one index from \code{\link[=get_history]{get_history()}}, with \code{timestamp} and \code{close} columns, sorted by date}
 }
 \value{
-A year by month matrix of returns in percent, rounded to 2
-decimals, with the years as row names and \code{month.abb} as column names.
+year by month matrix of returns in percent, rounded to 2 decimals, with the years as row names and \code{month.abb} as column names
 }
 \description{
-Each month's return is its last close relative to the last close
-of the month before, in percent. The first month, and the months still to
-come, are \code{NA}.
+Computes the return of each month, in percent, from its last close and the last close of the month before.
+}
+\details{
+The first month, and the months still to come, are \code{NA}. With
+\eqn{C_m} the last close of month \eqn{m}, the return is
+
+\deqn{r_m = \left( \frac{C_m}{C_{m-1}} - 1 \right) \times 100}
+
+rounded to 2 decimals.
 }
 \examples{
 history <- data.frame(

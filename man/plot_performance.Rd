@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_performance}
 \alias{plot_performance}
-\title{Performance of the indices over a period}
+\title{Plot the performance of the indices over a period}
 \usage{
 plot_performance(
   summary,
@@ -13,42 +13,57 @@ plot_performance(
 )
 }
 \arguments{
-\item{summary}{The result of \code{\link[=index_summary]{index_summary()}}.}
+\item{summary}{result of \code{\link[=index_summary]{index_summary()}}}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}; the indices
-without a currency, the VIX, are left out.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}; the indices
+without a currency, the VIX, are left out}
 
 \item{period}{\code{"day"}, \code{"week"}, \code{"month"}, \code{"month3"}, \code{"month6"},
-\code{"month9"} (3, 6 and 9 months), \code{"ytd"} (year to date) or \code{"year"}.}
+\code{"month9"} (3, 6 and 9 months), \code{"ytd"} (year to date) or \code{"year"}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+page}
 
 \item{currency}{\code{"local"} for a summary of the prices in the money of each
 index, or the currency they were converted to with \code{\link[=convert_prices]{convert_prices()}},
-\code{"USD"} or \code{"EUR"}, for the title.}
+\code{"USD"} or \code{"EUR"}, for the title}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-One horizontal bar per index, its change over the period in
-percent, green for rises and red for falls, the best at the top, from
-\code{\link[=performance_data]{performance_data()}}. The VIX is left out: it measures the fear in the
-market rather than the value of shares, and its swings of tens of percent
-would squeeze the others. The performance indices, whose changes include
-the dividends that the others leave out, are marked (TR), for total return.
+Plots one horizontal bar per index, its change over the period in percent, from
+\code{\link[=performance_data]{performance_data()}}.
+}
+\details{
+The bars are green for rises and red for falls, the best at the top.
+The VIX is left out: it measures the fear in the market rather than the
+value of shares, and its swings of tens of percent would squeeze the others.
+The performance indices, whose changes include the dividends that the
+others leave out, are marked (TR), for total return.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-indices <- get_indices()
-history <- get_history(labels = indices$label, start_date = as.Date("2020-01-01"))
-plot_performance(summary = index_summary(history = history), indices = indices, period = "ytd")
+# made-up histories of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+history <- do.call(rbind, lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
+  close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+  data.frame(
+    label = label, timestamp = days, open = close, high = close * 1.01,
+    low = close * 0.99, close = close, volume = 1e6
+  )
+}))
+# a made-up exchange rate for each currency
+rates <- data.frame(
+  currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
+  per_usd = rep(c(0.92, 145), each = length(days))
+)
+plot_performance(summary = index_summary(history = history), period = "ytd")
 # in US dollars
-dollars <- convert_prices(history = history, to = "USD")
+dollars <- convert_prices(history = history, to = "USD", rates = rates)
 plot_performance(
-  summary = index_summary(history = dollars), indices = indices,
+  summary = index_summary(history = dollars),
   period = "ytd", currency = "USD"
 )
-\dontshow{\}) # examplesIf}
 }

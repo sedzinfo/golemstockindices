@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_compare}
 \alias{plot_compare}
-\title{Line chart of normalized close prices}
+\title{Plot normalized close prices}
 \usage{
 plot_compare(
   prices,
@@ -13,41 +13,57 @@ plot_compare(
 )
 }
 \arguments{
-\item{prices}{Prices from \code{\link[=normalize_prices]{normalize_prices()}}.}
+\item{prices}{prices from \code{\link[=normalize_prices]{normalize_prices()}}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+page}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}, for the indices
-to mark (TR).}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}, for the indices
+to mark (TR)}
 
 \item{currency}{\code{"local"} for prices in the money of each index, or the
 currency they were converted to with \code{\link[=convert_prices]{convert_prices()}}, \code{"USD"} or
-\code{"EUR"}, for the title.}
+\code{"EUR"}, for the title}
 
 \item{base}{\code{NULL} for the normalized prices, or the label of the index
 that \code{prices}, from \code{\link[=relative_prices]{relative_prices()}}, are relative to, for the title
-and a dashed line at 100, where an index did as well as the base.}
+and a dashed line at 100, where an index did as well as the base}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-One line per index, with buttons that switch the y axis between
-a linear and a log scale. The performance indices, whose closes include the
-dividends that the others leave out, are marked (TR), for total return.
+Plots one line per index, with buttons that switch the y axis between a linear
+and a log scale.
+}
+\details{
+The performance indices, whose closes include the dividends that
+the others leave out, are marked (TR), for total return.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
+# made-up histories of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+history <- do.call(rbind, lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
+  close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+  data.frame(
+    label = label, timestamp = days, open = close, high = close * 1.01,
+    low = close * 0.99, close = close, volume = 1e6
+  )
+}))
+# a made-up exchange rate for each currency
+rates <- data.frame(
+  currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
+  per_usd = rep(c(0.92, 145), each = length(days))
+)
 plot_compare(prices = normalize_prices(history = history))
 # in US dollars
 plot_compare(
-  prices = normalize_prices(history = convert_prices(history = history, to = "USD")),
+  prices = normalize_prices(history = convert_prices(history = history, to = "USD", rates = rates)),
   currency = "USD"
 )
 # against the S&P 500
 relative <- relative_prices(prices = normalize_prices(history = history), base = "S&P 500")
 plot_compare(prices = relative, base = "S&P 500")
-\dontshow{\}) # examplesIf}
 }

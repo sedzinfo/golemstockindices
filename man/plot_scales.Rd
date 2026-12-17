@@ -2,24 +2,27 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_scales}
 \alias{plot_scales}
-\title{Linear and log axes side by side}
+\title{Plot linear and log axes side by side}
 \usage{
 plot_scales(mode = "light")
 }
 \arguments{
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+page}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-An example for the About tab: two made-up indices that grow at
-steady rates, one doubling every year and one by 25\% a year, on a linear axis
-and on a log axis. On the log axis both are straight lines, and the steeper
+Plots two made-up indices on a linear axis and on a log axis, as an example for
+the About tab.
+}
+\details{
+The indices grow at steady rates, one doubling every year and one
+by 25\% a year. On the log axis both are straight lines, and the steeper
 line is the faster growth.
 }
 \examples{
-golemstockindices:::plot_scales()
+golemstockindices:::plot_scales(mode = "light")
 }
 \keyword{internal}

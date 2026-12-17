@@ -71,9 +71,9 @@ test_that("without enough days for the model, the last days are judged without i
 })
 
 test_that("plot_volatility() draws the volatility and the recent moves", {
-  p <- plot_volatility(volatility_analysis(garch_history()), mode = "dark")
-  expect_s3_class(p, "plotly")
-  expect_no_error(plotly::plotly_build(p))
+  volatility_chart <- plot_volatility(volatility_analysis(garch_history()), mode = "dark")
+  expect_s3_class(volatility_chart, "plotly")
+  expect_no_error(plotly::plotly_build(volatility_chart))
 })
 
 test_that("t_quantile() and garch_risk() match the normal distribution for large nu", {
@@ -160,8 +160,8 @@ test_that("without a model, the third card gives the last year's value at risk o
 })
 
 test_that("plot_volatility() has a panel for the forecast", {
-  p <- plotly::plotly_build(plot_volatility(volatility_analysis(garch_history())))
-  expect_true("yaxis3" %in% names(p$x$layout))
+  volatility_chart <- plotly::plotly_build(plot_volatility(volatility_analysis(garch_history())))
+  expect_true("yaxis3" %in% names(volatility_chart$x$layout))
 })
 
 test_that("volume_ratio() compares each day with the median of the days before", {

@@ -7,14 +7,17 @@
 file_stem(label)
 }
 \arguments{
-\item{label}{Character string, such as an index label.}
+\item{label}{character string, such as an index label}
 }
 \value{
-A character string that can be used in a file name.
+character string that can be used in a file name
 }
 \description{
-Lower case, with every run of characters other than letters and
-digits replaced by a hyphen, so that "S&P 500" becomes "s-p-500".
+Turns a label into lower case, with every run of characters other than letters
+and digits replaced by a hyphen.
+}
+\details{
+For example "S&P 500" becomes "s-p-500".
 }
 \examples{
 golemstockindices:::file_stem(label = "S&P 500")

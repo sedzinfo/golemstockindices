@@ -2,19 +2,19 @@
 % Please edit documentation in R/fct_volatility.R
 \name{how_often}
 \alias{how_often}
-\title{How often something happens, in words}
+\title{Describe how often something happens}
 \usage{
 how_often(per_year)
 }
 \arguments{
-\item{per_year}{Times a year.}
+\item{per_year}{times a year}
 }
 \value{
-A character string such as "about 3 times a year" or "about once
-every 4 years".
+character vector
 }
 \description{
-How often something happens, in words
+Describes a frequency in words, such as "about 3 times a year" or "about once
+every 4 years".
 }
 \examples{
 golemstockindices:::how_often(per_year = c(0, 0.25, 3))

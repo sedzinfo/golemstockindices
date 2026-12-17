@@ -7,24 +7,28 @@
 index_histories(indices)
 }
 \arguments{
-\item{indices}{Rows of \code{\link[=get_indices]{get_indices()}}.}
+\item{indices}{rows of \code{\link[=get_indices]{get_indices()}}}
 }
 \value{
-A list with an element per row: the whole price history of the
-index, or \code{NULL} when it could not be downloaded.
+list with an element per row: the whole price history of the index, or \code{NULL} when it could not be downloaded
 }
 \description{
-For an index not kept yet, the whole history is downloaded,
-from its \code{from} day when it has one, and kept on disk (see
-\code{\link[=disk_cache]{disk_cache()}}). A kept history more than an hour old is brought up to date
-with its last two weeks, which also replace the kept days of those weeks, in
-case Yahoo Finance corrected them; when that fails, the kept history is
-used. The downloads of all the indices run at the same time (see
+Gets the whole price history of each index, from the disk or from Yahoo Finance.
+}
+\details{
+For an index not kept yet, the whole history is downloaded, from
+its \code{from} day when it has one, and kept on disk (see \code{\link[=disk_cache]{disk_cache()}}). A
+kept history more than an hour old is brought up to date with its last two
+weeks, which also replace the kept days of those weeks, in case Yahoo
+Finance corrected them; when that fails, the kept history is used. The
+downloads of all the indices run at the same time (see
 \code{\link[=download_histories]{download_histories()}}).
 }
 \examples{
-\dontrun{
-golemstockindices:::index_histories(indices = get_indices()[1:3, ])
-}
+# the Bovespa starts in 1995, so its history is short; offline the result is NULL
+old <- options(stockindices.cache_dir = tempfile())
+indices <- get_indices()
+histories <- golemstockindices:::index_histories(indices = indices[indices$label == "Bovespa", ])
+options(old)
 }
 \keyword{internal}

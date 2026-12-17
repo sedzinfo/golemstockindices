@@ -32,16 +32,16 @@ test_that("index_summary() says where each index stands against the day, year an
     timestamp = as.Date(c("2024-12-31", "2025-06-30", "2025-12-31", "2026-01-02", "2026-01-05")),
     close = c(100, 150, 120, 126, 132)
   )
-  summary <- index_summary(one[c(5, 1:4), ])
-  expect_equal(summary$date, as.Date("2026-01-05"))
-  expect_equal(summary$close, 132)
-  expect_equal(summary$day_pct, (132 / 126 - 1) * 100)
+  overview_summary <- index_summary(one[c(5, 1:4), ])
+  expect_equal(overview_summary$date, as.Date("2026-01-05"))
+  expect_equal(overview_summary$close, 132)
+  expect_equal(overview_summary$day_pct, (132 / 126 - 1) * 100)
   # against the last close of 2025, and the last close on or before 5 January 2025
-  expect_equal(summary$ytd_pct, 10)
-  expect_equal(summary$year_pct, 32)
-  expect_equal(c(summary$high, summary$from_high_pct), c(150, -12))
-  expect_equal(summary$high_date, as.Date("2025-06-30"))
-  expect_equal(summary$first_date, as.Date("2024-12-31"))
+  expect_equal(overview_summary$ytd_pct, 10)
+  expect_equal(overview_summary$year_pct, 32)
+  expect_equal(c(overview_summary$high, overview_summary$from_high_pct), c(150, -12))
+  expect_equal(overview_summary$high_date, as.Date("2025-06-30"))
+  expect_equal(overview_summary$first_date, as.Date("2024-12-31"))
   # a history too short for a year has no change over a year, and the rows follow the history
   both <- index_summary(history)
   expect_equal(both$label, c("Alpha (A)", "Beta (B)"))
@@ -51,16 +51,16 @@ test_that("index_summary() says where each index stands against the day, year an
 test_that("index_summary() measures the change over a week and 1, 3, 6 and 9 months too", {
   days <- as.Date("2026-01-01") + 0:60
   one <- data.frame(label = "Alpha", timestamp = days, close = seq_along(days) + 99)
-  summary <- index_summary(one)
+  overview_summary <- index_summary(one)
   # the last close is on 2 March, 160; a week before, on 23 February, 153; a month before, on 2 February, 132
-  expect_equal(summary$week_pct, (160 / 153 - 1) * 100)
-  expect_equal(summary$month_pct, (160 / 132 - 1) * 100)
+  expect_equal(overview_summary$week_pct, (160 / 153 - 1) * 100)
+  expect_equal(overview_summary$month_pct, (160 / 132 - 1) * 100)
   expect_equal(
-    names(summary)[4:11],
+    names(overview_summary)[4:11],
     c("day_pct", "week_pct", "month_pct", "month3_pct", "month6_pct", "month9_pct", "ytd_pct", "year_pct")
   )
   # two months of history: no change over 3 months or more
-  expect_true(is.na(summary$month3_pct))
+  expect_true(is.na(overview_summary$month3_pct))
   # 300 days from 1 January 2026 end on 27 October; 3, 6 and 9 months before are 27 July, 27 April
   # and 27 January, the 208th, 117th and 27th days
   long <- data.frame(label = "Alpha", timestamp = as.Date("2026-01-01") + 0:299, close = 1:300)
@@ -94,25 +94,25 @@ test_that("index_summary() counts back from the end of a month to the end of a s
 })
 
 test_that("closes_text() gives the day most indices closed on, and the others by day", {
-  all <- get_indices()
+  indices <- get_indices()
   friday <- as.Date("2026-11-06")
-  summary <- data.frame(label = all$label, date = friday)
-  expect_equal(closes_text(summary, all), "Daily closes from Yahoo Finance, up to 6 Nov 2026")
+  last_days <- data.frame(label = indices$label, date = friday)
+  expect_equal(closes_text(last_days, indices), "Daily closes from Yahoo Finance, up to 6 Nov 2026")
   # the hour of trading of Mumbai on Diwali, a Sunday, puts the Sensex ahead of the rest
-  summary$date[summary$label == "Sensex"] <- as.Date("2026-11-08")
-  expect_equal(closes_text(summary, all), "Daily closes from Yahoo Finance, up to 6 Nov 2026; 8 Nov 2026 for Sensex")
+  last_days$date[last_days$label == "Sensex"] <- as.Date("2026-11-08")
+  expect_equal(closes_text(last_days, indices), "Daily closes from Yahoo Finance, up to 6 Nov 2026; 8 Nov 2026 for Sensex")
   # a weekday morning in Europe: Asia-Pacific has closed today, and a holiday keeps the Bovespa behind
-  summary$date <- as.Date("2026-11-09")
-  summary$date[all$region == "Asia-Pacific"] <- as.Date("2026-11-10")
-  summary$date[summary$label == "Bovespa"] <- friday
+  last_days$date <- as.Date("2026-11-09")
+  last_days$date[indices$region == "Asia-Pacific"] <- as.Date("2026-11-10")
+  last_days$date[last_days$label == "Bovespa"] <- friday
   expect_equal(
-    closes_text(summary, all),
+    closes_text(last_days, indices),
     "Daily closes from Yahoo Finance, up to 9 Nov 2026; 10 Nov 2026 for the Asia-Pacific indices; 6 Nov 2026 for Bovespa"
   )
   # more than four indices that are not a whole region are counted, as the table has their days
-  summary$date <- friday
-  summary$date[summary$label %in% c("DAX", "CAC 40", "IBEX 35", "FTSE MIB", "SMI")] <- as.Date("2026-11-05")
-  expect_equal(closes_text(summary, all), "Daily closes from Yahoo Finance, up to 6 Nov 2026; 5 Nov 2026 for 5 indices")
+  last_days$date <- friday
+  last_days$date[last_days$label %in% c("DAX", "CAC 40", "IBEX 35", "FTSE MIB", "SMI")] <- as.Date("2026-11-05")
+  expect_equal(closes_text(last_days, indices), "Daily closes from Yahoo Finance, up to 6 Nov 2026; 5 Nov 2026 for 5 indices")
 })
 
 test_that("streak() counts the closes in a row that rose or fell", {
@@ -128,15 +128,15 @@ test_that("streak() counts the closes in a row that rose or fell", {
 test_that("index_summary() measures the distance from the 200-day average and the 52-week low and high", {
   trading <- function(close) data.frame(label = "Alpha (A)", timestamp = weekdays_from("2024-01-01", length(close)), close = close)
   one <- trading(c(seq(100, 299), 250, 260))
-  summary <- index_summary(one)
+  overview_summary <- index_summary(one)
   last <- 260
-  expect_equal(summary$streak, 1L)
-  expect_equal(summary$average200, mean(utils::tail(one$close, 200)))
-  expect_equal(summary$from_average200_pct, (last / mean(utils::tail(one$close, 200)) - 1) * 100)
+  expect_equal(overview_summary$streak, 1L)
+  expect_equal(overview_summary$average200, mean(utils::tail(one$close, 200)))
+  expect_equal(overview_summary$from_average200_pct, (last / mean(utils::tail(one$close, 200)) - 1) * 100)
   # 202 weekdays are less than a year: all of the history counts
-  expect_equal(c(summary$low52, summary$high52), c(100, 299))
-  expect_equal(summary$from_high52_pct, (last / 299 - 1) * 100)
-  expect_equal(summary$from_low52_pct, (last / 100 - 1) * 100)
+  expect_equal(c(overview_summary$low52, overview_summary$high52), c(100, 299))
+  expect_equal(overview_summary$from_high52_pct, (last / 299 - 1) * 100)
+  expect_equal(overview_summary$from_low52_pct, (last / 100 - 1) * 100)
   # younger than 200 days: no average
   expect_true(is.na(index_summary(trading(1:50))$from_average200_pct))
   # the 52 weeks leave out the closes a year or more before

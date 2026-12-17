@@ -2,24 +2,25 @@
 % Please edit documentation in R/fct_drawdown.R
 \name{drawdown_csv}
 \alias{drawdown_csv}
-\title{The falls of a drawdown analysis, as one table}
+\title{Build the falls of a drawdown analysis as one table}
 \usage{
 drawdown_csv(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 }
 \value{
-The \code{episodes} of the analysis, with the depth renamed
-\code{fall_pct}.
+the \code{episodes} of the analysis, with the depth renamed \code{fall_pct}
 }
 \description{
-The table behind the CSV button of the Drawdowns tab.
+Builds the table behind the CSV button of the Drawdowns tab.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-head(golemstockindices:::drawdown_csv(analysis = drawdown_analysis(history = spx)))
-\dontshow{\}) # examplesIf}
+history <- data.frame(
+  label = "Alpha (A)",
+  timestamp = as.Date("2026-01-01") + 0:10,
+  close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
+)
+golemstockindices:::drawdown_csv(analysis = drawdown_analysis(history = history))
 }
 \keyword{internal}

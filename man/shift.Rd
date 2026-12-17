@@ -7,16 +7,15 @@
 shift(x, days)
 }
 \arguments{
-\item{x}{A vector.}
+\item{x}{a vector}
 
-\item{days}{Number of days.}
+\item{days}{number of days, \eqn{d}}
 }
 \value{
-\code{x} without its last \code{days} values, after \code{days} \code{NA}s, so that
-day t holds the value of day t - days.
+\code{x} without its last \code{days} values, after \code{days} \code{NA}s
 }
 \description{
-Shift a vector later by some days
+Shifts a vector later, so that day \eqn{t} holds the value of day \eqn{t - d}.
 }
 \examples{
 golemstockindices:::shift(x = 1:5, days = 2)

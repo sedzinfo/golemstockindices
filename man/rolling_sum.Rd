@@ -3,24 +3,31 @@
 \name{rolling_sum}
 \alias{rolling_sum}
 \alias{rolling_sd}
-\title{Rolling sum and standard deviation}
+\title{Compute a rolling sum and standard deviation}
 \usage{
 rolling_sum(x, width)
 
 rolling_sd(x, width)
 }
 \arguments{
-\item{x}{Numeric vector without \code{NA}.}
+\item{x}{numeric vector without \code{NA}}
 
-\item{width}{Number of days in each window.}
+\item{width}{number of days in each window}
 }
 \value{
-A numeric vector as long as \code{x}.
+numeric vector as long as \code{x}
 }
 \description{
-Right-aligned windows: the value of day t covers days
-t - width + 1 to t, and the first \code{width - 1} days are \code{NA}. Computed from
-cumulative sums, so a long history takes no time.
+Computes the sum and the standard deviation of right-aligned windows.
+}
+\details{
+The value of day \eqn{t} covers days \eqn{t - w + 1} to \eqn{t},
+where \eqn{w} is the \code{width}, and the first \code{width - 1} days are \code{NA}.
+They are computed from cumulative sums, so a long history takes no time:
+\deqn{S_t = \sum_{k=0}^{w-1} x_{t-k}, \qquad
+s_t = \sqrt{\frac{1}{w-1} \left( \sum_{k=0}^{w-1} x_{t-k}^2 - w \bar{x}_t^2 \right)}}
+where \eqn{\bar{x}_t = S_t / w}. The values are centered on their mean
+first, which leaves \eqn{s_t} as it is and keeps the sums of squares small.
 }
 \examples{
 golemstockindices:::rolling_sum(x = 1:5, width = 2)

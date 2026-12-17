@@ -2,29 +2,42 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_returns_calendar}
 \alias{plot_returns_calendar}
-\title{Heatmap of monthly returns by year}
+\title{Plot monthly returns by year}
 \usage{
 plot_returns_calendar(calendar, label = NULL, mode = "light")
 }
 \arguments{
-\item{calendar}{Matrix from \code{\link[=monthly_returns]{monthly_returns()}}.}
+\item{calendar}{matrix from \code{\link[=monthly_returns]{monthly_returns()}}}
 
-\item{label}{Label of the index for the title, or \code{NULL} for none.}
+\item{label}{label of the index for the title, or \code{NULL} for none}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+page}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Months are colored from red to green by their return. The color
-limit is the 95th percentile of the absolute returns, so a few extreme
-months do not wash out the rest.
+Plots a heatmap with a month in each cell, colored from red to green by its
+return.
+}
+\details{
+The color limit is the 95th percentile of the absolute returns, so
+a few extreme months do not wash out the rest. With \eqn{r_{y,m}} the
+return of month \eqn{m} of year \eqn{y}, the color scale runs from
+\eqn{-c} to \eqn{c}, where
+\deqn{c = Q_{0.95}(|r_{y,m}|)}
+and \eqn{Q_{0.95}} is the 95th percentile of the months that have a return.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-plot_returns_calendar(calendar = monthly_returns(history = spx), label = "S&P 500")
-\dontshow{\}) # examplesIf}
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+plot_returns_calendar(calendar = monthly_returns(history = history), label = "S&P 500")
 }

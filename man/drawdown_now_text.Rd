@@ -2,23 +2,25 @@
 % Please edit documentation in R/fct_drawdown.R
 \name{drawdown_now_text}
 \alias{drawdown_now_text}
-\title{The current fall in words}
+\title{Write the current fall in words}
 \usage{
 drawdown_now_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 }
 \value{
-A list with a \code{headline} and \code{points}.
+list with a \code{headline} and \code{points}
 }
 \description{
-The current fall in words
+Writes the headline and the sentences of the card on the current fall.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-golemstockindices:::drawdown_now_text(analysis = drawdown_analysis(history = spx))
-\dontshow{\}) # examplesIf}
+history <- data.frame(
+  label = "Alpha (A)",
+  timestamp = as.Date("2026-01-01") + 0:10,
+  close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
+)
+golemstockindices:::drawdown_now_text(analysis = drawdown_analysis(history = history))
 }
 \keyword{internal}

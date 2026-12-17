@@ -1,5 +1,5 @@
 ##########################################################################################
-#
+# RUN THE APP
 ##########################################################################################
 #' @title Launch the Stock Market Indices app
 #' @description Starts an interactive 'shiny' application for exploring the
@@ -48,26 +48,27 @@
 #' @param keep_alive `TRUE` (the default) to ping the server every 15 seconds
 #'   while the page is open, so that proxies do not close idle connections.
 #'   `FALSE` lets the app go to sleep when nobody uses it, as `app.R` does.
-#' @param ... Further arguments passed to [shiny::shinyApp()], for example
+#' @param ... further arguments passed to [shiny::shinyApp()], for example
 #'   `options = list(port = 8080)`.
-#' @return A [shiny::shinyApp()] object. Printing it, or calling `run_app()`
-#'   at the console, opens the app in the browser.
+#' @return [shiny::shinyApp()] object, which opens the app in the browser when
+#'   printed, or when `run_app()` is called at the console
 #' @import shiny
 #' @importFrom plotly %>%
 #' @keywords stocks indices timeseries
 #' @export
-#' @examples
-#' if (interactive()) run_app()
+#' @examplesIf interactive()
+#' run_app()
 #'
 #' # on a fixed port
-#' if (interactive()) run_app(options = list(port = 8080))
+#' run_app(options = list(port = 8080))
 run_app <- function(analytics = FALSE, keep_alive = TRUE, ...) {
   indices <- get_indices()
-  shinyApp(
+  app <- shinyApp(
     # a function, so that the page is built at each visit: the dates it holds, such as the start
     # date of the Compare tab, are then those of the visit, not of the day the app started
-    ui = function(request) app_ui(indices, analytics, keep_alive),
-    server = app_server(indices),
+    ui = function(request) app_ui(indices = indices, analytics = analytics, keep_alive = keep_alive),
+    server = app_server(indices = indices),
     ...
   )
+  return(app)
 }

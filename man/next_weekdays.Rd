@@ -2,20 +2,22 @@
 % Please edit documentation in R/fct_volatility.R
 \name{next_weekdays}
 \alias{next_weekdays}
-\title{The next weekdays after a date}
+\title{Find the next weekdays after a date}
 \usage{
 next_weekdays(date, n)
 }
 \arguments{
-\item{date}{A Date.}
+\item{date}{a Date}
 
-\item{n}{Number of weekdays.}
+\item{n}{number of weekdays}
 }
 \value{
-The \code{n} weekdays after \code{date}.
+the \code{n} weekdays after \code{date}
 }
 \description{
-The days of a forecast: markets are closed at weekends.
+Finds the days of a forecast: markets are closed at weekends.
+}
+\details{
 Holidays are not known, so a forecast day can fall on one.
 }
 \examples{

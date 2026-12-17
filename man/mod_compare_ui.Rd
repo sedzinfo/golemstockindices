@@ -2,7 +2,7 @@
 % Please edit documentation in R/mod_compare.R
 \name{mod_compare_ui}
 \alias{mod_compare_ui}
-\title{Compare module - UI}
+\title{Build the Compare tab}
 \usage{
 mod_compare_ui(
   id,
@@ -11,27 +11,28 @@ mod_compare_ui(
 )
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}, whose labels
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}, whose labels
 fill the picker.}
 
-\item{selected}{The indices selected at start: the S&P 500, the Euro
+\item{selected}{indices selected at start: the S&P 500, the Euro
 Stoxx 50 and the Nikkei 225, one for each region.}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-A picker for up to 10 indices, a start date, a currency, an
-index to show the others relative to, a button that downloads the
-normalized closes as CSV, a line on what the
-conversion to another currency changed when it changed something, and a
-chart of the indices' closes normalized to 100.
+Builds a picker for up to 10 indices, a start date, a
+currency, an index to show the others relative to, a download button and
+the chart of the closes normalized to 100.
+}
+\details{
+The download button saves the normalized closes as CSV. A line
+above the chart says what the conversion to another currency changed, when
+it changed something.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemstockindices:::mod_compare_ui(id = "compare", indices = get_indices()))
-}
 }
 \keyword{internal}

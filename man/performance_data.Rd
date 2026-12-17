@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_calc.R
 \name{performance_data}
 \alias{performance_data}
-\title{The change of each index over a period, the best first}
+\title{Compute the change of each index over a period}
 \usage{
 performance_data(
   summary,
@@ -12,37 +12,32 @@ performance_data(
 )
 }
 \arguments{
-\item{summary}{The result of \code{\link[=index_summary]{index_summary()}}.}
+\item{summary}{result of \code{\link[=index_summary]{index_summary()}}}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 
-\item{period}{\code{"day"}, \code{"week"}, \code{"month"}, \code{"month3"}, \code{"month6"},
-\code{"month9"} (3, 6 and 9 months), \code{"ytd"} (year to date) or \code{"year"}.}
+\item{period}{\code{"day"}, \code{"week"}, \code{"month"}, \code{"month3"}, \code{"month6"}, \code{"month9"} (3, 6 and 9 months), \code{"ytd"} (year to date) or \code{"year"}}
 
-\item{currency}{\code{"local"} for a summary of the prices in the money of
-each index, or the currency they were converted to with
-\code{\link[=convert_prices]{convert_prices()}}, \code{"USD"} or \code{"EUR"}, which then fills the \code{currency}
-column.}
+\item{currency}{\code{"local"} for a summary of the prices in the money of each index, or the currency they were converted to with \code{\link[=convert_prices]{convert_prices()}}, \code{"USD"} or \code{"EUR"}, which then fills the \code{currency} column}
 }
 \value{
-A data frame with a row per index, the best first: \code{label},
-\code{region}, \code{currency}, \code{type} ("total return" or "price", see
-\code{\link[=get_indices]{get_indices()}}), \code{date} and \code{close} of the last day, and \code{change_pct},
-the change over the period in percent.
+data frame with a row per index, the best first: \code{label}, \code{region}, \code{currency}, \code{type} ("total return" or "price", see \code{\link[=get_indices]{get_indices()}}), \code{date} and \code{close} of the last day, and \code{change_pct}, the change over the period in percent
 }
 \description{
-The data of the Performance tab: the chart of
-\code{\link[=plot_performance]{plot_performance()}} and its CSV file. The indices without a currency, the
-VIX, are left out, as it measures the fear in the market rather than the
-value of shares, and so are the indices without the change, such as those
-younger than the period.
+Computes the data of the Performance tab: the change of each index over a period, the best first.
+}
+\details{
+The data are those of the chart of \code{\link[=plot_performance]{plot_performance()}} and of its
+CSV file. The indices without a currency, the VIX, are left out, as it
+measures the fear in the market rather than the value of shares, and so are
+the indices without the change, such as those younger than the period.
 }
 \examples{
-summary <- data.frame(
+index_changes <- data.frame(
   label = c("S&P 500", "DAX", "VIX"), date = as.Date("2026-11-06"), close = c(6700, 23500, 19),
   day_pct = c(0.4, -0.8, 5), week_pct = 1, month_pct = 2, month3_pct = 4, month6_pct = 8,
   month9_pct = 12, ytd_pct = c(14, 18, -10), year_pct = 15
 )
-golemstockindices:::performance_data(summary = summary, indices = get_indices(), period = "day")
+golemstockindices:::performance_data(summary = index_changes, indices = get_indices(), period = "day")
 }
 \keyword{internal}

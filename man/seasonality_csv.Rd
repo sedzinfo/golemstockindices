@@ -2,25 +2,30 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{seasonality_csv}
 \alias{seasonality_csv}
-\title{The groups of a seasonality analysis, as one table}
+\title{Combine the groups of a seasonality analysis into one table}
 \usage{
 seasonality_csv(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 }
 \value{
-The \code{groups} of the analysis, with the period in front and the
-group column named after the period, such as \code{month}.
+the \code{groups} of the analysis, with the period in front and the group column named after the period, such as \code{month}
 }
 \description{
-The table behind the CSV button of the Seasonality tab.
+Combines the groups of an analysis into the table behind the CSV button of the Seasonality tab.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-analysis <- seasonality_analysis(history = spx, period = "month")
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- as.Date("2018-01-01") + 0:2500
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "Alpha", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+analysis <- seasonality_analysis(history = history, period = "month")
 golemstockindices:::seasonality_csv(analysis = analysis)
-\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

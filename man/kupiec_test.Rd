@@ -2,24 +2,29 @@
 % Please edit documentation in R/fct_volatility.R
 \name{kupiec_test}
 \alias{kupiec_test}
-\title{Kupiec test of a value at risk}
+\title{Test a value at risk with the Kupiec test}
 \usage{
 kupiec_test(exceedances, days, p)
 }
 \arguments{
-\item{exceedances}{Number of days with a loss beyond the value at risk.}
+\item{exceedances}{number of days with a loss beyond the value at risk}
 
-\item{days}{Number of days tested.}
+\item{days}{number of days tested}
 
-\item{p}{The share of days it should be exceeded on, such as 0.05.}
+\item{p}{the share of days it should be exceeded on, such as 0.05}
 }
 \value{
-The p-value of the test.
+numeric vector of the p-values of the test
 }
 \description{
-Is the value at risk exceeded as often as it should be? The
-likelihood ratio test of Kupiec (1995) compares the share of days with a
-loss beyond it with the share it promises, such as 5\%.
+Tests whether the value at risk is exceeded as often as it should be.
+}
+\details{
+The likelihood ratio test of Kupiec (1995) compares the share of days
+with a loss beyond the value at risk with the share it promises, such as 5\%.
+With \eqn{x} exceedances in \eqn{N} days:
+\deqn{LR = 2 \left[ \ln L(x/N) - \ln L(p) \right], \quad \ln L(q) = (N - x) \ln (1 - q) + x \ln q, \quad \text{p-value} = P(\chi^2_1 \ge LR)}
+A term with a zero factor, \eqn{x = 0} or \eqn{x = N}, is left out.
 }
 \examples{
 golemstockindices:::kupiec_test(exceedances = c(13, 30), days = 252, p = 0.05)

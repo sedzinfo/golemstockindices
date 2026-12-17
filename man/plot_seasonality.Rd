@@ -2,30 +2,38 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_seasonality}
 \alias{plot_seasonality}
-\title{Seasonality chart of an index}
+\title{Plot the seasonality of an index}
 \usage{
 plot_seasonality(analysis, mode = "light")
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+page}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-Two panels with a bar per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.
-The upper one shows the mean return, green above 0 and red below, with the
-median as a diamond; the lower one shows the share of the returns above 0,
-with a dashed line at 50\%. Hover over a bar for all the numbers of its
-group.
+Plots two panels with a bar per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.
+}
+\details{
+The upper panel shows the mean return, green above 0 and red below,
+with the median as a diamond; the lower panel shows the share of the returns
+above 0, with a dashed line at 50\%. Hover over a bar for all the numbers of
+its group.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-plot_seasonality(analysis = seasonality_analysis(history = spx, period = "month"))
-plot_seasonality(analysis = seasonality_analysis(history = spx, period = "day"), mode = "dark")
-\dontshow{\}) # examplesIf}
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+plot_seasonality(analysis = seasonality_analysis(history = history, period = "month"))
+plot_seasonality(analysis = seasonality_analysis(history = history, period = "day"), mode = "dark")
 }

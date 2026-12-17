@@ -2,40 +2,45 @@
 % Please edit documentation in R/mod_timeseries.R
 \name{mod_timeseries_server}
 \alias{mod_timeseries_server}
-\title{Timeseries module - server}
+\title{Run the Timeseries tab server}
 \usage{
 mod_timeseries_server(id, indices, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
+\item{id}{module namespace id, must match the id used in
 \code{\link[=mod_timeseries_ui]{mod_timeseries_ui()}}.}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
 app.}
 }
 \value{
-A reactive returning the price history of the selected index, from
+reactive returning the price history of the selected index, from
 \code{\link[=get_history]{get_history()}}, which the Returns calendar, Seasonality, Volatility and
 Drawdowns tabs reuse.
 }
 \description{
-Gets the whole price history of the selected index, renders
+Gets the whole price history of the selected index and renders
 its candlestick chart, with the Bollinger bands and the RSI when their
-boxes are ticked, and serves it as a CSV file named like
-\verb{s-p-500-history-2026-11-07.csv}, with the columns \code{date}, \code{label},
-\code{open}, \code{high}, \code{low}, \code{close} and \code{volume}.
+boxes are ticked.
+}
+\details{
+The CSV file is named like \verb{s-p-500-history-2026-11-07.csv} and
+has the columns \code{date}, \code{label}, \code{open}, \code{high}, \code{low}, \code{close} and
+\code{volume}.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  history <- mod_timeseries_server(
-    id = "timeseries", indices = indices,
-    dark_mode = reactive(input$dark_mode)
-  )
-}
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+indices <- get_indices()
+shiny::runApp(shiny::shinyApp(
+  ui = bslib::page_fluid(golemstockindices:::mod_timeseries_ui(id = "timeseries", indices = indices)),
+  server = function(input, output, session) {
+    history <- golemstockindices:::mod_timeseries_server(
+      id = "timeseries", indices = indices, dark_mode = shiny::reactive("light")
+    )
+  }
+))
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

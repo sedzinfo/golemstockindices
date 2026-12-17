@@ -2,39 +2,52 @@
 % Please edit documentation in R/mod_volatility.R
 \name{mod_volatility_server}
 \alias{mod_volatility_server}
-\title{Volatility module - server}
+\title{Run the Volatility tab server}
 \usage{
 mod_volatility_server(id, history, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
+\item{id}{module namespace id, must match the id used in
 \code{\link[=mod_volatility_ui]{mod_volatility_ui()}}.}
 
-\item{history}{Reactive returning the price history of the selected index,
+\item{history}{reactive returning the price history of the selected index,
 from \code{\link[=mod_timeseries_server]{mod_timeseries_server()}}.}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
 app.}
 }
 \value{
-None. Called for its side effect of registering the module server.
+nothing, called for registering the module server
 }
 \description{
 Analyzes the price history of the index selected in the
-Timeseries tab with \code{\link[=volatility_analysis]{volatility_analysis()}}, with the days of the
-volatility window and of the recent move chosen above the cards, and
-shows it in words and as a chart. The CSV file, named like
-\verb{s-p-500-volatility-2026-11-06.csv}, holds \code{\link[=volatility_csv]{volatility_csv()}}: a row
-per day, the days of the forecast included.
+Timeseries tab with \code{\link[=volatility_analysis]{volatility_analysis()}}, and shows it in words and as a
+chart.
+}
+\details{
+The days of the volatility window and of the recent move are
+chosen above the cards. The CSV file is named like
+\verb{s-p-500-volatility-2026-11-06.csv} and holds \code{\link[=volatility_csv]{volatility_csv()}}: a row per
+day, the days of the forecast included.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server(id = "timeseries", indices = indices, dark_mode = dark_mode)
-  mod_volatility_server(id = "volatility", history = history, dark_mode = dark_mode)
-}
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+days <- seq(Sys.Date() - 800, Sys.Date(), by = "day")
+days <- days[as.integer(format(days, "\%u")) < 6]
+close <- 100 * cumprod(1 + 0.01 * sin(seq_along(days) * 1.7))
+history <- data.frame(
+  timestamp = days, label = "S&P 500", open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+shiny::runApp(shiny::shinyApp(
+  ui = bslib::page_fluid(golemstockindices:::mod_volatility_ui(id = "volatility")),
+  server = function(input, output, session) {
+    golemstockindices:::mod_volatility_server(
+      id = "volatility", history = shiny::reactive(history),
+      dark_mode = shiny::reactive("light")
+    )
+  }
+))
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

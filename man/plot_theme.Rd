@@ -7,20 +7,23 @@
 plot_theme(p, mode)
 }
 \arguments{
-\item{p}{A plotly object.}
+\item{p}{plotly object}
 
-\item{mode}{\code{"light"} or \code{"dark"}, the value of the dark mode toggle.}
+\item{mode}{\code{"light"} or \code{"dark"}, the value of the dark mode toggle}
 }
 \value{
-The plotly object \code{p}, with its layout changed.
+the plotly object \code{p}, with its layout changed
 }
 \description{
-plotly ignores the Bootstrap theme, so the backgrounds are
-made transparent and the text and grid colors are switched to suit the mode,
-on every axis of a chart with several panels.
+Makes the backgrounds of a plotly chart transparent and switches its text and
+grid colors to suit the mode.
+}
+\details{
+plotly ignores the Bootstrap theme. The colors are set on every axis of a chart
+with several panels.
 }
 \examples{
-p <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
-golemstockindices:::plot_theme(p = p, mode = "dark")
+chart <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
+golemstockindices:::plot_theme(p = chart, mode = "dark")
 }
 \keyword{internal}

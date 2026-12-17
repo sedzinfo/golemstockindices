@@ -2,23 +2,26 @@
 % Please edit documentation in R/utils_helpers.R
 \name{change_color}
 \alias{change_color}
-\title{Color of a price change}
+\title{Compute the color of a price change}
 \usage{
 change_color(strength, gain)
 }
 \arguments{
-\item{strength}{Numbers from 0, no change, to 1, the largest change.}
+\item{strength}{numbers from 0, no change, to 1, the largest change}
 
-\item{gain}{\code{TRUE} for gains, \code{FALSE} for losses.}
+\item{gain}{\code{TRUE} for gains, \code{FALSE} for losses}
 }
 \value{
-CSS \code{rgba()} colors, one per \code{strength}.
+character vector of CSS \code{rgba()} colors, one per \code{strength}
 }
 \description{
-Losses are red and gains green, more opaque the larger the
-change, so that changes near zero take the color of the page in light and
-dark mode. At most 75\% opaque, so the text on top stays readable in both
-modes.
+Computes CSS colors that are red for losses and green for gains, more opaque
+the larger the change.
+}
+\details{
+Changes near zero take the color of the page in light and dark mode. The colors are
+at most 75\% opaque, so the text on top stays readable in both modes. With \eqn{s} the
+\code{strength}, the opacity is \eqn{\alpha = 0.75 \, s}.
 }
 \examples{
 golemstockindices:::change_color(strength = c(0, 0.5, 1), gain = TRUE)

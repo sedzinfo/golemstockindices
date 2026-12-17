@@ -1,4 +1,4 @@
-# Stock Market Indices
+# golemstockindices: an interactive explorer of the major stock market indices
 
 **[Open the live app](https://sedzinfo-golemstockindices.share.connect.posit.cloud/)** · [Help pages](https://sedzinfo.github.io/golemstockindices/reference/)
 
@@ -13,6 +13,7 @@ An interactive R Shiny application for exploring the major stock market indices 
 - **Performance**: The indices side by side in one chart, the best at the top, over the day, a week, 1, 3, 6 or 9 months, this year or a year
 - **Interactive Candlestick Charts**: The whole history of an index, back to 1927 for the S&P 500, with the volume, the 50- and 200-day moving averages, the drawdown, and optional Bollinger bands and RSI
 - **Index Comparison**: Compare up to 10 indices, each starting at 100, on a linear or log scale, or relative to one of them, such as the Nasdaq-100 against the S&P 500
+- **Currency Conversion**: Show the indices in US dollars or euros instead of the money of their shares, with the exchange rates from Yahoo Finance
 - **Returns Calendar**: Monthly returns by year
 - **Seasonality**: Whether some days of the week, weeks of the year, months or years of the US presidential cycle bring better returns than others, and the calendar effects of the turn of the month, the days before holidays, the Santa rally and Sell in May, with a test of whether the differences could be chance
 - **Volatility**: Whether the volatility of the last weeks and the move of the last days are normal, against the index's history and a GARCH model, and a forecast of the next 5 trading days with the value at risk
@@ -81,6 +82,8 @@ pak::local_install("path/to/golemstockindices")
 
 ## Usage
 
+### Start the app
+
 Launch the Shiny app with just two lines of code:
 
 ```r
@@ -90,36 +93,7 @@ run_app()
 
 The application will open in your default web browser. No API key is needed. Any [`shiny::shinyApp()`](https://shiny.posit.co/r/reference/shiny/latest/shinyapp.html) option can be passed on, for example `run_app(options = list(port = 8080))`.
 
-## Screenshots
-
-### Overview
-![The 35 exchanges, from Mexico City to Wellington, with a dot for open or closed, and where the 55 indices stand: the last close with a line of the last year, the change on the day, this year and over a year, the run of rises or falls, and the distance from the 200-day average, the 52-week low and high and the all-time high](man/figures/stock1.png)
-
-### Performance (dark mode)
-![The 54 stock indices side by side by their change this year, the best at the top, green for rises and red for falls, with the total return indices marked (TR)](man/figures/stock2.png)
-
-### Index Chart
-![Candlestick, volume and drawdown chart of the S&P 500 since 1927, on a log scale](man/figures/stock3.png)
-
-### Zoomed In (dark mode)
-![The last 3 months of the S&P 500, with the vertical axes fitted to the days in view](man/figures/stock4.png)
-
-### Index Comparison
-![The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year, each starting at 100](man/figures/stock5.png)
-
-### Returns Calendar (dark mode)
-![Monthly returns of the S&P 500 by year since 1927](man/figures/stock6.png)
-
-### Seasonality
-![S&P 500 returns by year of the US presidential cycle since 1928, with a table of the years, the best and the worst year, and a Kruskal-Wallis test of whether the differences could be chance](man/figures/stock7.png)
-
-### Volatility (dark mode)
-![The volatility of the S&P 500 since 1927, its last 63 trading days in GARCH standard deviations and the forecast of its next 5 trading days, with whether the volatility of its last month and the move of its last 2 trading days are normal, and the value at risk](man/figures/stock8.png)
-
-### Drawdowns
-![How far the S&P 500 is below its all-time high and its 12 falls of 20% or more since 1927, on a log-scale chart, a chart of the distance from the high and a table of the falls](man/figures/stock9.png)
-
-## Using the Functions in R
+### Use the functions in R
 
 The data, calculations and charts of the app are also available as functions, for scripts and R Markdown reports:
 
@@ -128,8 +102,8 @@ library(golemstockindices)
 
 # the indices, and where each stands
 get_indices()
-all <- get_history(labels = get_indices()$label, start_date = as.Date("1900-01-01"))
-overview_table(summary = index_summary(history = all))
+histories <- get_history(labels = get_indices()$label, start_date = as.Date("1900-01-01"))
+overview_table(summary = index_summary(history = histories))
 
 # one index since 2020: candlestick chart and monthly returns
 spx <- get_history(labels = "S&P 500", start_date = as.Date("2020-01-01"))
@@ -167,9 +141,42 @@ plot_compare(prices = normalize_prices(history = history))
 # the same, relative to the S&P 500: above 100, better than the S&P 500
 relative <- relative_prices(prices = normalize_prices(history = history), base = "S&P 500")
 plot_compare(prices = relative, base = "S&P 500")
+
+# the same indices in euros instead of the money of their shares
+euros <- convert_prices(history = history, to = "EUR")
+plot_compare(prices = normalize_prices(history = euros), currency = "EUR")
 ```
 
 Indices are picked by their label, such as `"S&P 500"`, and `get_indices()` lists all of them with their Yahoo Finance symbols. The histories are kept on disk between R sessions (see [Data Source](#data-source)).
+
+## Screenshots
+
+### Overview
+![The 35 exchanges, from Mexico City to Wellington, with a dot for open or closed, and where the 55 indices stand: the last close with a line of the last year, the change on the day, this year and over a year, the run of rises or falls, and the distance from the 200-day average, the 52-week low and high and the all-time high](man/figures/stock1.png)
+
+### Performance (dark mode)
+![The 54 stock indices side by side by their change this year, the best at the top, green for rises and red for falls, with the total return indices marked (TR)](man/figures/stock2.png)
+
+### Index Chart
+![Candlestick, volume and drawdown chart of the S&P 500 since 1927, on a log scale](man/figures/stock3.png)
+
+### Zoomed In (dark mode)
+![The last 3 months of the S&P 500, with the vertical axes fitted to the days in view](man/figures/stock4.png)
+
+### Index Comparison
+![The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year, each starting at 100](man/figures/stock5.png)
+
+### Returns Calendar (dark mode)
+![Monthly returns of the S&P 500 by year since 1927](man/figures/stock6.png)
+
+### Seasonality
+![S&P 500 returns by year of the US presidential cycle since 1928, with a table of the years, the best and the worst year, and a Kruskal-Wallis test of whether the differences could be chance](man/figures/stock7.png)
+
+### Volatility (dark mode)
+![The volatility of the S&P 500 since 1927, its last 63 trading days in GARCH standard deviations and the forecast of its next 5 trading days, with whether the volatility of its last month and the move of its last 2 trading days are normal, and the value at risk](man/figures/stock8.png)
+
+### Drawdowns
+![How far the S&P 500 is below its all-time high and its 12 falls of 20% or more since 1927, on a log-scale chart, a chart of the distance from the high and a table of the falls](man/figures/stock9.png)
 
 ## Application Overview
 
@@ -196,6 +203,7 @@ Indices are picked by their label, such as `"S&P 500"`, and `get_indices()` list
 - Each index's close starts at 100 on the first date all of them have data
 - Switch between a linear and a log scale
 - Show the indices relative to one of them: a line that rises did better than that index
+- Pick the currency: the money of each index, US dollars or euros
 
 ### Returns Calendar Tab
 - Monthly returns by year for the index selected in the Timeseries tab
@@ -231,6 +239,7 @@ This package relies on several R packages:
 - `DT` - Interactive tables
 - `shinycssloaders` - Loading spinners
 - `curl` and `jsonlite` - Downloads from Yahoo Finance
+- `htmlwidgets` - Saving the charts
 - `cachem` - The histories kept on disk
 
 All dependencies will be automatically installed with the package.
@@ -242,6 +251,10 @@ The daily prices come from [Yahoo Finance](https://finance.yahoo.com/), which of
 Each index's whole history is downloaded in a single request the first time it is needed, and kept on disk between R sessions, in the folder given by `tools::R_user_dir("golemstockindices", "cache")`. When it is more than an hour old, only its last two weeks are downloaded again. To keep the downloads somewhere else, set `options(stockindices.cache_dir = "path/to/folder")`, and delete the folder to start over.
 
 Markets close at weekends and on holidays, so the histories have a price for each trading day of the index's exchange, on the exchange's own dates. The last day counts once its exchange has closed.
+
+## Contributing
+
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/sedzinfo/golemstockindices/issues).
 
 ## Development
 
@@ -257,8 +270,13 @@ The package follows the layout of a [golem](https://thinkr-open.github.io/golem/
 | `R/fct_seasonality.R` | The returns by day, week, month and year of the presidential cycle, and their text |
 | `R/fct_volatility.R` | The volatility analysis, with its GARCH model, forecast and value at risk, and its text |
 | `R/fct_drawdown.R` | The falls from the all-time high and their text |
+| `R/fct_currency.R` | The exchange rates and the conversion of prices |
+| `R/fct_markets.R` | Which exchanges are open, and the strip and table of them |
 | `R/fct_plots.R` | The plotly charts and the tables |
-| `R/utils_helpers.R` | Color scales and light/dark mode helpers |
+| `R/utils_helpers.R` | Colors, light/dark mode helpers and the summary cards |
+| `R/utils_analytics.R` | `shared_css()` for the shared stylesheet, and the cookie banner and Google Analytics |
+| `R/utils_download.R` | The CSV download buttons |
+| `R/app_config.R` | Paths inside the installed package |
 | `inst/app/www/` | Favicon, styles and the keep-alive script |
 | `inst/app/about.md` | The text of the About tab |
 | `tests/testthat/` | Tests, which run offline on small sample data |
@@ -272,9 +290,17 @@ Run the tests with `devtools::test()`, and the full package check with `devtools
 - **Posit Connect Cloud** deploys from the GitHub repository and its `manifest.json`. Make it with `rsconnect::writeManifest(appDir = ".", appPrimaryDoc = "app.R")` and commit it; make it again whenever files are added or the packages are updated.
 - **shinyapps.io**: connect your account once, with the `rsconnect::setAccountInfo()` line from Account, Tokens, then run `rsconnect::deployApp(appName = "golemstockindices")` from the package folder.
 
-## Contributing
+## Acknowledgments
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/sedzinfo/golemstockindices/issues).
+The daily prices and exchange rates are from [Yahoo Finance](https://finance.yahoo.com/), used for personal exploration of market data: see Data Source. The Bollinger bands, the RSI, the GARCH model and the Kupiec test follow the sources under References. The analysis code is adapted from [golemcrypto](https://github.com/sedzinfo/golemcrypto).
+
+## References
+
+- Bollerslev, T. (1986). Generalized autoregressive conditional heteroskedasticity. *Journal of Econometrics*, 31(3), 307-327.
+- Bollinger, J. (2001). *Bollinger on Bollinger Bands*. McGraw-Hill.
+- Kruskal, W. H., & Wallis, W. A. (1952). Use of ranks in one-criterion variance analysis. *Journal of the American Statistical Association*, 47(260), 583-621.
+- Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk measurement models. *Journal of Derivatives*, 3(2), 73-84.
+- Wilder, J. W. (1978). *New Concepts in Technical Trading Systems*. Trend Research.
 
 ---
 

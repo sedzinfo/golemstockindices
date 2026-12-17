@@ -2,28 +2,32 @@
 % Please edit documentation in R/fct_calc.R
 \name{relative_prices}
 \alias{relative_prices}
-\title{Normalized prices relative to one of the indices}
+\title{Compute prices relative to one index}
 \usage{
 relative_prices(prices, base)
 }
 \arguments{
-\item{prices}{Prices from \code{\link[=normalize_prices]{normalize_prices()}}.}
+\item{prices}{prices from \code{\link[=normalize_prices]{normalize_prices()}}}
 
-\item{base}{The label of the index to divide by, one of those of
-\code{prices}.}
+\item{base}{label of the index to divide by, one of those of \code{prices}}
 }
 \value{
-The rows of \code{prices} of the other indices, with \code{index} the
-ratio to the base times 100, the base's own \code{index} in \code{base_index},
-and \code{base}.
+the rows of \code{prices} of the other indices, with \code{index} the ratio to the base times 100, the base's own \code{index} in \code{base_index}, and \code{base}
 }
 \description{
-The relative strength of each index against a base index:
-the ratio of their normalized prices, so 100 on the first common date, as
-in \code{\link[=normalize_prices]{normalize_prices()}}. A line that rises did better than the base, one
-that falls did worse, and 120 means 20\% better since the start. The
-exchanges have holidays of their own, so on a day the base has no close,
-its last close before stands in.
+Divides the normalized price of each index by that of a base index, times 100.
+}
+\details{
+This is the relative strength of each index against the base,
+100 on the first common date, as in \code{\link[=normalize_prices]{normalize_prices()}}. A line that rises
+did better than the base, one that falls did worse, and 120 means 20\%
+better since the start. The exchanges have holidays of their own, so on a
+day the base has no close, its last close before stands in. With
+\eqn{I} the normalized prices and \eqn{b} the base, the \code{index} column is
+
+\deqn{R_{i,t} = 100 \, \frac{I_{i,t}}{I_{b,s(t)}}, \quad s(t) = \max \{ s \le t : \text{the base has a close on } s \}}
+
+and \code{base_index} is \eqn{I_{b,s(t)}}. A row with no such day \eqn{s} is left out.
 }
 \examples{
 history <- data.frame(

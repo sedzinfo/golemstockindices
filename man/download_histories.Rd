@@ -7,26 +7,26 @@
 download_histories(indices, starts)
 }
 \arguments{
-\item{indices}{Rows of \code{\link[=get_indices]{get_indices()}}.}
+\item{indices}{rows of \code{\link[=get_indices]{get_indices()}}}
 
-\item{starts}{Dates, one per row: the first day to download.}
+\item{starts}{dates, one per row: the first day to download}
 }
 \value{
-A list with an element per row: the prices, as described in
-\code{\link[=parse_chart]{parse_chart()}}, or \code{NULL} when nothing could be downloaded.
+list with an element per row: the prices, as described in \code{\link[=parse_chart]{parse_chart()}}, or \code{NULL} when nothing could be downloaded
 }
 \description{
-Asks Yahoo Finance for the daily prices of each index from its
-start date to now, one request per index, all sent at once (see
+Asks Yahoo Finance for the daily prices of each index from its start date to now.
+}
+\details{
+There is one request per index, all sent at once (see
 \code{\link[=fetch_all]{fetch_all()}}). A failed download is reported as a message instead of an
 error, and the other indices are still read.
 }
 \examples{
-\dontrun{
+# a failed download gives a message and NULL
 golemstockindices:::download_histories(
-  indices = get_indices()[1:3, ],
-  starts = rep(Sys.Date() - 30, 3)
+  indices = get_indices()[1, ],
+  starts = Sys.Date() - 7
 )
-}
 }
 \keyword{internal}

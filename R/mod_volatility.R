@@ -1,24 +1,26 @@
 ##########################################################################################
-#
+# VOLATILITY TAB: UI
 ##########################################################################################
-#' @title Volatility module - UI
-#' @description For the index selected in the Timeseries tab: a choice of the
-#' days of the volatility window and of the recent move, a button that
-#' downloads the daily data behind them as CSV, the volatility chart, and
-#' under it three cards that say in words whether the volatility of the
+#' @title Build the Volatility tab
+#' @description Builds a choice of the days of the volatility window and of
+#' the recent move, a download button, the volatility chart and three cards
+#' for the index selected in the Timeseries tab.
+#' @details The download button saves the daily data behind the chart as CSV.
+#' The cards under the chart say in words whether the volatility of the
 #' window and the recent move are normal, and what the next days may bring.
-#' @param id Character. Module namespace id.
-#' @return A `tagList` of Shiny UI elements.
+#' @param id module namespace id
+#' @return `tagList` of Shiny UI elements
+#' @import shiny
+#' @importFrom plotly plotlyOutput
+#' @importFrom shinycssloaders withSpinner
 #' @keywords internal
 #' @examples
-#' \dontrun{
 #' shiny::fluidPage(golemstockindices:::mod_volatility_ui(id = "volatility"))
-#' }
 mod_volatility_ui <- function(id) {
   ns <- NS(id)
   # a column that fills the window: the controls take the height of their text and the chart
   # the rest, see styles.css; the cards follow below it
-  tagList(
+  page <- tagList(
     div(
       class = "fill-page",
       div(
@@ -48,34 +50,46 @@ mod_volatility_ui <- function(id) {
     ),
     div(class = "mt-3 mb-4", uiOutput(ns("summary")))
   )
+  return(page)
 }
 ##########################################################################################
-#
+# VOLATILITY TAB: SERVER
 ##########################################################################################
-#' @title Volatility module - server
+#' @title Run the Volatility tab server
 #' @description Analyzes the price history of the index selected in the
-#' Timeseries tab with [volatility_analysis()], with the days of the
-#' volatility window and of the recent move chosen above the cards, and
-#' shows it in words and as a chart. The CSV file, named like
-#' `s-p-500-volatility-2026-11-06.csv`, holds [volatility_csv()]: a row
-#' per day, the days of the forecast included.
-#' @param id Character. Module namespace id, must match the id used in
+#' Timeseries tab with [volatility_analysis()], and shows it in words and as a
+#' chart.
+#' @details The days of the volatility window and of the recent move are
+#' chosen above the cards. The CSV file is named like
+#' `s-p-500-volatility-2026-11-06.csv` and holds [volatility_csv()]: a row per
+#' day, the days of the forecast included.
+#' @param id module namespace id, must match the id used in
 #'   [mod_volatility_ui()].
-#' @param history Reactive returning the price history of the selected index,
+#' @param history reactive returning the price history of the selected index,
 #'   from [mod_timeseries_server()].
-#' @param dark_mode Reactive returning `"light"` or `"dark"`, the mode of the
+#' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
 #'   app.
-#' @return None. Called for its side effect of registering the module server.
+#' @return nothing, called for registering the module server
+#' @import shiny
+#' @importFrom plotly renderPlotly
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' function(input, output, session) {
-#'   dark_mode <- reactive(input$dark_mode)
-#'   history <- mod_timeseries_server(id = "timeseries", indices = indices, dark_mode = dark_mode)
-#'   mod_volatility_server(id = "volatility", history = history, dark_mode = dark_mode)
-#' }
-#' }
+#' @examplesIf interactive()
+#' days <- seq(Sys.Date() - 800, Sys.Date(), by = "day")
+#' days <- days[as.integer(format(days, "%u")) < 6]
+#' close <- 100 * cumprod(1 + 0.01 * sin(seq_along(days) * 1.7))
+#' history <- data.frame(
+#'   timestamp = days, label = "S&P 500", open = close, high = close * 1.01,
+#'   low = close * 0.99, close = close, volume = 1e6
+#' )
+#' shiny::runApp(shiny::shinyApp(
+#'   ui = bslib::page_fluid(golemstockindices:::mod_volatility_ui(id = "volatility")),
+#'   server = function(input, output, session) {
+#'     golemstockindices:::mod_volatility_server(
+#'       id = "volatility", history = shiny::reactive(history),
+#'       dark_mode = shiny::reactive("light")
+#'     )
+#'   }
+#' ))
 mod_volatility_server <- function(id, history, dark_mode) {
   moduleServer(id, function(input, output, session) {
     month_days <- reactive(if (is.null(input$month_days)) 21 else as.numeric(input$month_days))
@@ -83,27 +97,27 @@ mod_volatility_server <- function(id, history, dark_mode) {
 
     analysis <- reactive({
       validate(need(history(), "Data not available for this index"))
-      analysis <- volatility_analysis(history(), month_days = month_days(), recent_days = recent_days())
-      validate(need(analysis, "Not enough history for the volatility analysis: it needs more than a year of prices that move"))
-      analysis
+      volatility <- volatility_analysis(history = history(), month_days = month_days(), recent_days = recent_days())
+      validate(need(volatility, "Not enough history for the volatility analysis: it needs more than a year of prices that move"))
+      volatility
     })
 
     output$summary <- renderUI({
-      text <- volatility_text(analysis())
+      analysis_text <- volatility_text(analysis = analysis())
       bslib::layout_columns(
         col_widths = bslib::breakpoints(sm = 12, lg = 6, xl = 4),
         class = "mt-2",
-        summary_card(text$month),
-        summary_card(text$recent),
-        summary_card(text$forecast)
+        summary_card(part = analysis_text$month),
+        summary_card(part = analysis_text$recent),
+        summary_card(part = analysis_text$forecast)
       )
     })
 
-    output$plot <- plotly::renderPlotly(plot_volatility(analysis(), dark_mode()))
+    output$plot <- plotly::renderPlotly(plot_volatility(analysis = analysis(), mode = dark_mode()))
 
     output$csv <- csv_download(
-      reactive(volatility_csv(analysis())),
-      reactive(paste0(file_stem(analysis()$index), "-volatility"))
+      data = reactive(volatility_csv(analysis = analysis())),
+      stem = reactive(paste0(file_stem(label = analysis()$index), "-volatility"))
     )
   })
 }

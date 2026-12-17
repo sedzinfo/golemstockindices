@@ -1,25 +1,28 @@
 ##########################################################################################
-#
+# SEASONALITY TAB: UI
 ##########################################################################################
-#' @title Seasonality module - UI
-#' @description For the index selected in the Timeseries tab: a choice of
-#' the returns to compare (days by day of the week, weeks by week of the
-#' year, months by month or years by year of the US presidential cycle, or a
+#' @title Build the Seasonality tab
+#' @description Builds a choice of the returns to compare, a download button,
+#' the seasonality chart and the table of the groups for the index selected in
+#' the Timeseries tab.
+#' @details The choice is days by day of the week, weeks by week of the year,
+#' months by month or years by year of the US presidential cycle, or a
 #' calendar effect against the rest: the turn of the month, the days before a
-#' holiday, the Santa rally or Sell in May), a button
-#' that downloads the numbers as CSV, the seasonality chart, the table of the
-#' groups, and under it two cards that name the best and the worst group and
-#' say whether the differences could be chance.
-#' @param id Character. Module namespace id.
-#' @return A `tagList` of Shiny UI elements.
+#' holiday, the Santa rally or Sell in May. The download button saves the
+#' numbers as CSV. Under the table, two cards name the best and the worst
+#' group and say whether the differences could be chance.
+#' @param id module namespace id
+#' @return `tagList` of Shiny UI elements
+#' @import shiny
+#' @importFrom plotly plotlyOutput
+#' @importFrom shinycssloaders withSpinner
+#' @importFrom DT DTOutput
 #' @keywords internal
 #' @examples
-#' \dontrun{
 #' shiny::fluidPage(golemstockindices:::mod_seasonality_ui(id = "seasonality"))
-#' }
 mod_seasonality_ui <- function(id) {
   ns <- NS(id)
-  tagList(
+  page <- tagList(
     # the chart fills the window, as in the Volatility tab, and the table and the cards follow
     div(
       class = "fill-page two-panels",
@@ -56,63 +59,76 @@ mod_seasonality_ui <- function(id) {
     div(class = "mt-3", DT::DTOutput(ns("table"))),
     div(class = "mt-3 mb-4", uiOutput(ns("summary")))
   )
+  return(page)
 }
 ##########################################################################################
-#
+# SEASONALITY TAB: SERVER
 ##########################################################################################
-#' @title Seasonality module - server
+#' @title Run the Seasonality tab server
 #' @description Analyzes the returns of the index selected in the Timeseries
-#' tab by day of the week, week of the year, month or year of the US
-#' presidential cycle, or by a calendar effect, with [seasonality_analysis()], and shows them in words, as a chart
-#' and as a table. The CSV file, named like
-#' `s-p-500-seasonality-month-2026-11-07.csv`, holds [seasonality_csv()]:
-#' a row per group.
-#' @param id Character. Module namespace id, must match the id used in
+#' tab with [seasonality_analysis()], and shows them in words, as a chart and
+#' as a table.
+#' @details The returns are grouped by day of the week, week of the year,
+#' month or year of the US presidential cycle, or by a calendar effect. The CSV
+#' file is named like `s-p-500-seasonality-month-2026-11-07.csv` and holds
+#' [seasonality_csv()]: a row per group.
+#' @param id module namespace id, must match the id used in
 #'   [mod_seasonality_ui()].
-#' @param history Reactive returning the price history of the selected index,
+#' @param history reactive returning the price history of the selected index,
 #'   from [mod_timeseries_server()].
-#' @param dark_mode Reactive returning `"light"` or `"dark"`, the mode of the
+#' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
 #'   app.
-#' @return None. Called for its side effect of registering the module server.
+#' @return nothing, called for registering the module server
+#' @import shiny
+#' @importFrom plotly renderPlotly
+#' @importFrom DT renderDT
 #' @keywords internal
-#' @examples
-#' \dontrun{
-#' # inside app_server():
-#' function(input, output, session) {
-#'   dark_mode <- reactive(input$dark_mode)
-#'   history <- mod_timeseries_server(id = "timeseries", indices = indices, dark_mode = dark_mode)
-#'   mod_seasonality_server(id = "seasonality", history = history, dark_mode = dark_mode)
-#' }
-#' }
+#' @examplesIf interactive()
+#' days <- seq(Sys.Date() - 800, Sys.Date(), by = "day")
+#' days <- days[as.integer(format(days, "%u")) < 6]
+#' close <- 100 * cumprod(1 + 0.01 * sin(seq_along(days) * 1.7))
+#' history <- data.frame(
+#'   timestamp = days, label = "S&P 500", open = close, high = close * 1.01,
+#'   low = close * 0.99, close = close, volume = 1e6
+#' )
+#' shiny::runApp(shiny::shinyApp(
+#'   ui = bslib::page_fluid(golemstockindices:::mod_seasonality_ui(id = "seasonality")),
+#'   server = function(input, output, session) {
+#'     golemstockindices:::mod_seasonality_server(
+#'       id = "seasonality", history = shiny::reactive(history),
+#'       dark_mode = shiny::reactive("light")
+#'     )
+#'   }
+#' ))
 mod_seasonality_server <- function(id, history, dark_mode) {
   moduleServer(id, function(input, output, session) {
     period <- reactive(if (is.null(input$period)) "month" else input$period)
 
     analysis <- reactive({
       validate(need(history(), "Data not available for this index"))
-      analysis <- seasonality_analysis(history(), period())
+      seasonality <- seasonality_analysis(history = history(), period = period())
       units <- seasonality_periods[[period()]]$units
-      validate(need(analysis, paste0("Not enough history: the returns need at least two complete ", units, " in a row")))
-      analysis
+      validate(need(seasonality, paste0("Not enough history: the returns need at least two complete ", units, " in a row")))
+      seasonality
     })
 
     output$summary <- renderUI({
-      text <- seasonality_text(analysis())
+      analysis_text <- seasonality_text(analysis = analysis())
       bslib::layout_columns(
         col_widths = bslib::breakpoints(sm = 12, lg = 6),
         class = "mt-2",
-        summary_card(text$groups),
-        summary_card(text$chance)
+        summary_card(part = analysis_text$groups),
+        summary_card(part = analysis_text$chance)
       )
     })
 
-    output$plot <- plotly::renderPlotly(plot_seasonality(analysis(), dark_mode()))
+    output$plot <- plotly::renderPlotly(plot_seasonality(analysis = analysis(), mode = dark_mode()))
 
-    output$table <- DT::renderDT(seasonality_table(analysis()))
+    output$table <- DT::renderDT(seasonality_table(analysis = analysis()))
 
     output$csv <- csv_download(
-      reactive(seasonality_csv(analysis())),
-      reactive(paste0(file_stem(analysis()$index), "-seasonality-", analysis()$period))
+      data = reactive(seasonality_csv(analysis = analysis())),
+      stem = reactive(paste0(file_stem(label = analysis()$index), "-seasonality-", analysis()$period))
     )
   })
 }

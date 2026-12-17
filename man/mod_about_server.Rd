@@ -2,30 +2,29 @@
 % Please edit documentation in R/mod_about.R
 \name{mod_about_server}
 \alias{mod_about_server}
-\title{About module - server}
+\title{Run the About tab server}
 \usage{
 mod_about_server(id, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
+\item{id}{module namespace id, must match the id used in
 \code{\link[=mod_about_ui]{mod_about_ui()}}.}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
 app.}
 }
 \value{
-None. Called for its side effect of registering the module server.
+nothing, called for registering the module server
 }
 \description{
 Draws the example of the linear and log axes in the light or
 dark mode of the app.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  mod_about_server(id = "about", dark_mode = reactive(input$dark_mode))
-}
-}
+shiny::testServer(
+  golemstockindices:::mod_about_server,
+  args = list(dark_mode = shiny::reactiveVal("light")),
+  session$flushReact()
+)
 }
 \keyword{internal}

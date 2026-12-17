@@ -2,24 +2,26 @@
 % Please edit documentation in R/fct_drawdown.R
 \name{drawdown_text}
 \alias{drawdown_text}
-\title{The drawdown analysis in words}
+\title{Write the drawdown analysis in words}
 \usage{
 drawdown_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}.}
+\item{analysis}{result of \code{\link[=drawdown_analysis]{drawdown_analysis()}}}
 }
 \value{
-A list with \code{now} and \code{history}, each with a \code{headline} and
-\code{points}, a character vector of sentences.
+list with \code{now} and \code{history}, each with a \code{headline} and \code{points}, a character
+vector of sentences
 }
 \description{
-Sentences built from the numbers of \code{\link[=drawdown_analysis]{drawdown_analysis()}},
-for the Drawdowns tab.
+Writes sentences from the numbers of \code{\link[=drawdown_analysis]{drawdown_analysis()}} for the Drawdowns
+tab.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-drawdown_text(analysis = drawdown_analysis(history = spx))
-\dontshow{\}) # examplesIf}
+history <- data.frame(
+  label = "Alpha (A)",
+  timestamp = as.Date("2026-01-01") + 0:10,
+  close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
+)
+drawdown_text(analysis = drawdown_analysis(history = history))
 }

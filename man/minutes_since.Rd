@@ -2,18 +2,22 @@
 % Please edit documentation in R/utils_helpers.R
 \name{minutes_since}
 \alias{minutes_since}
-\title{Minutes since a time}
+\title{Count the minutes since a time}
 \usage{
 minutes_since(time)
 }
 \arguments{
-\item{time}{POSIXct.}
+\item{time}{POSIXct time}
 }
 \value{
-The number of minutes from \code{time} until now.
+number of minutes from \code{time} until now
 }
 \description{
-Minutes since a time
+Counts the minutes from a time until now.
+}
+\details{
+With \eqn{t} the \code{time} and \eqn{t_0} the time now, in seconds, the result is
+\eqn{(t_0 - t) / 60}.
 }
 \examples{
 golemstockindices:::minutes_since(time = Sys.time() - 90)

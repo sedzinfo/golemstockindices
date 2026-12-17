@@ -2,30 +2,23 @@
 % Please edit documentation in R/fct_data.R
 \name{get_indices}
 \alias{get_indices}
-\title{The stock market indices of the app}
+\title{Get the stock market indices of the app}
 \usage{
 get_indices()
 }
 \value{
-A data frame with a row per index: \code{label}, \code{symbol} on Yahoo
-Finance, \code{region} ("US", "Americas", "Europe", "Africa" or
-"Asia-Pacific"), the
-\code{currency} of the shares in it, its \code{type}, "total return" for the
-performance indices, in which the dividends of the companies are
-reinvested, such as the DAX, or "price" for those that leave them out,
-such as the S&P 500, and \code{from}, the first day to keep, or
-\code{NA} to keep all of the history. The VIX is a measure of the expected
-volatility of the S&P 500, in percent a year, so its currency and type
-are \code{NA}.
-The Bovespa starts in 1995: in the hyperinflation of Brazil before the
-real, its returns of thousands of percent a year in the money of the time would swamp
-every analysis.
+data frame with a row per index: \code{label}, \code{symbol} on Yahoo Finance, \code{region} ("US", "Americas", "Europe", "Africa" or "Asia-Pacific"), \code{currency} of the shares, \code{type} ("total return" for the performance indices, in which the dividends are reinvested, such as the DAX, or "price" for those that leave them out, such as the S&P 500) and \code{from}, the first day to keep, or \code{NA} to keep all of the history
 }
 \description{
-The major indices of the US, the rest of the Americas,
-Europe, Africa and Asia-Pacific, and the VIX, with their symbols on Yahoo
-Finance. The \code{label} column holds the names, such as "S&P 500", that pick
-indices in \code{\link[=get_history]{get_history()}}.
+Gets the major indices of the US, the rest of the Americas, Europe, Africa and Asia-Pacific, and the VIX, with their symbols on Yahoo Finance.
+}
+\details{
+The \code{label} column holds the names, such as "S&P 500", that pick
+indices in \code{\link[=get_history]{get_history()}}. The VIX is a measure of the expected volatility
+of the S&P 500, in percent a year, so its currency and type are \code{NA}. The
+Bovespa starts in 1995: in the hyperinflation of Brazil before the real, its
+returns of thousands of percent a year in the money of the time would swamp
+every analysis.
 }
 \examples{
 get_indices()

@@ -2,29 +2,32 @@
 % Please edit documentation in R/fct_calc.R
 \name{bollinger_bands}
 \alias{bollinger_bands}
-\title{Bollinger bands of prices}
+\title{Compute the Bollinger bands of prices}
 \usage{
 bollinger_bands(close, days = 20, width = 2)
 }
 \arguments{
-\item{close}{Numeric vector of close prices, sorted by date.}
+\item{close}{numeric vector of close prices, sorted by date}
 
-\item{days}{Number of days of the average, 20 by default.}
+\item{days}{number of days of the average, 20 by default}
 
-\item{width}{Number of standard deviations from the average to the bands,
-2 by default.}
+\item{width}{number of standard deviations from the average to the bands, 2 by default}
 }
 \value{
-A data frame as long as \code{close} with \code{middle}, \code{upper} and
-\code{lower}, \code{NA} for the first \code{days - 1} days.
+data frame as long as \code{close} with \code{middle}, \code{upper} and \code{lower}, \code{NA} for the first \code{days - 1} days
 }
 \description{
-John Bollinger's bands: the moving average of the last \code{days}
-closes (see \code{\link[=moving_average]{moving_average()}}), and \code{width} standard deviations of those
-closes above and below it. The bands widen when the index swings and
-narrow when it is calm; a close outside them is far from its recent level.
-The standard deviation is that of the closes in the window, divided by
-\code{days} and not \code{days - 1}, as Bollinger defined it.
+Computes the moving average of the last \code{days} closes and the bands \code{width} standard deviations above and below it.
+}
+\details{
+These are John Bollinger's bands. They widen when the index swings
+and narrow when it is calm; a close outside them is far from its recent
+level. The moving average is that of \code{\link[=moving_average]{moving_average()}}. The standard
+deviation is that of the closes in the window, divided by \code{days} and not
+\code{days - 1}, as Bollinger defined it. With \eqn{n} the \code{days} and \eqn{w}
+the \code{width},
+
+\deqn{M_t = \mathrm{SMA}_t, \quad s_t = \sqrt{\frac{1}{n} \sum_{k=0}^{n-1} (C_{t-k} - M_t)^2}, \quad U_t = M_t + w \, s_t, \quad L_t = M_t - w \, s_t}
 }
 \examples{
 bollinger_bands(close = c(10, 11, 12, 11, 10, 12, 14), days = 3)

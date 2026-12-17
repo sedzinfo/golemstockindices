@@ -2,26 +2,27 @@
 % Please edit documentation in R/fct_markets.R
 \name{market_status}
 \alias{market_status}
-\title{Which exchanges are open}
+\title{Check which exchanges are open}
 \usage{
 market_status(now = Sys.time())
 }
 \arguments{
-\item{now}{The time to judge, now by default.}
+\item{now}{time to judge, now by default}
 }
 \value{
-A data frame with a row per exchange, from west to east:
-\code{exchange}, \code{local_time} (such as "10:42"), \code{state} ("open", "lunch" or
-"closed"), \code{text}, when that changes (such as "closes 16:00", "reopens
-12:30" or "opens Mon 09:30"), \code{hours}, the regular sessions of the day
-(such as "09:00–11:30, 12:30–15:30"), \code{time_zone} and \code{indices}, the
-labels of its indices joined by commas.
+data frame with a row per exchange, from west to east: \code{exchange}, \code{local_time}
+(such as "10:42"), \code{state} ("open", "lunch" or "closed"), \code{text}, when that changes (such
+as "closes 16:00", "reopens 12:30" or "opens Mon 09:30"), \code{hours}, the regular sessions of
+the day (such as "09:00–11:30, 12:30–15:30"), \code{time_zone} and \code{indices}, the
+labels of its indices joined by commas
 }
 \description{
-For each exchange of the indices: its local time, and whether
-it is open, at lunch or closed, with when that changes, from its regular
-sessions on weekdays. Holidays are not known, so on a holiday an exchange
-shows as open.
+Checks for each exchange whether it is open, at lunch or closed, and when that
+changes.
+}
+\details{
+The check uses the regular sessions of the exchange on weekdays, and its local
+time. Holidays are not known, so on a holiday an exchange shows as open.
 }
 \examples{
 market_status()

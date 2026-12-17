@@ -2,39 +2,52 @@
 % Please edit documentation in R/mod_seasonality.R
 \name{mod_seasonality_server}
 \alias{mod_seasonality_server}
-\title{Seasonality module - server}
+\title{Run the Seasonality tab server}
 \usage{
 mod_seasonality_server(id, history, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
+\item{id}{module namespace id, must match the id used in
 \code{\link[=mod_seasonality_ui]{mod_seasonality_ui()}}.}
 
-\item{history}{Reactive returning the price history of the selected index,
+\item{history}{reactive returning the price history of the selected index,
 from \code{\link[=mod_timeseries_server]{mod_timeseries_server()}}.}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
 app.}
 }
 \value{
-None. Called for its side effect of registering the module server.
+nothing, called for registering the module server
 }
 \description{
 Analyzes the returns of the index selected in the Timeseries
-tab by day of the week, week of the year, month or year of the US
-presidential cycle, or by a calendar effect, with \code{\link[=seasonality_analysis]{seasonality_analysis()}}, and shows them in words, as a chart
-and as a table. The CSV file, named like
-\verb{s-p-500-seasonality-month-2026-11-07.csv}, holds \code{\link[=seasonality_csv]{seasonality_csv()}}:
-a row per group.
+tab with \code{\link[=seasonality_analysis]{seasonality_analysis()}}, and shows them in words, as a chart and
+as a table.
+}
+\details{
+The returns are grouped by day of the week, week of the year,
+month or year of the US presidential cycle, or by a calendar effect. The CSV
+file is named like \verb{s-p-500-seasonality-month-2026-11-07.csv} and holds
+\code{\link[=seasonality_csv]{seasonality_csv()}}: a row per group.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  dark_mode <- reactive(input$dark_mode)
-  history <- mod_timeseries_server(id = "timeseries", indices = indices, dark_mode = dark_mode)
-  mod_seasonality_server(id = "seasonality", history = history, dark_mode = dark_mode)
-}
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+days <- seq(Sys.Date() - 800, Sys.Date(), by = "day")
+days <- days[as.integer(format(days, "\%u")) < 6]
+close <- 100 * cumprod(1 + 0.01 * sin(seq_along(days) * 1.7))
+history <- data.frame(
+  timestamp = days, label = "S&P 500", open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+shiny::runApp(shiny::shinyApp(
+  ui = bslib::page_fluid(golemstockindices:::mod_seasonality_ui(id = "seasonality")),
+  server = function(input, output, session) {
+    golemstockindices:::mod_seasonality_server(
+      id = "seasonality", history = shiny::reactive(history),
+      dark_mode = shiny::reactive("light")
+    )
+  }
+))
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

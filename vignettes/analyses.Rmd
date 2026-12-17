@@ -39,6 +39,10 @@ spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
 
 `volatility_analysis()` asks whether the volatility of the last 21 trading days, and the move of the last 2 days, are normal for the index. It compares them with the index's history and with a GARCH(1,1) model, and forecasts the next 5 trading days. All its windows count trading days, and a year is 252 of them. It needs more than a year of history.
 
+The return of a day is $r_t = \ln(\mathrm{close}_t / \mathrm{close}_{t-1})$, and the volatility of $n$ days is $\mathrm{sd}(r_{t-n+1},\dots,r_t)\sqrt{252}$. The GARCH(1,1) model says that the variance of a day depends on the size of the move before it and on the variance before it:
+
+$$\sigma_t^2 = \omega + \alpha\, e_{t-1}^2 + \beta\, \sigma_{t-1}^2, \quad e_t = r_t - \mu$$
+
 ```{r volatility}
 analysis <- volatility_analysis(history = spx)
 text <- volatility_text(analysis = analysis)
@@ -62,7 +66,7 @@ analysis$forecast$days
 plot_volatility(analysis = analysis)
 ```
 
-`plot_forecast()` draws the lower panel on its own: the last 30 closes, then the median close of the next 5 trading days, with the ranges of the middle half and of 95% around it. The ranges start from the last close. Hover over the median line for the ranges of a day:
+`plot_forecast()` draws a chart like the lower panel on its own: by default the last 30 closes (`context_days = 30`), then the median close of the next 5 trading days, with the ranges of the middle half and of 95% around it. The ranges start from the last close. Hover over the median line for the ranges of a day:
 
 ```{r plot-forecast}
 plot_forecast(analysis = analysis)
@@ -87,7 +91,9 @@ plot_forecast(analysis = ten_days, context_days = 60)
 
 ## Drawdowns
 
-`drawdown_analysis()` measures how far the index is below its all-time high, and lists its earlier falls of 20% or more with how long they took to recover:
+`drawdown_analysis()` measures how far the index is below its all-time high, and lists its earlier falls of 20% or more with how long they took to recover. The fall of a day is its distance below the highest close so far:
+
+$$\mathrm{fall}_t = \left(\frac{\mathrm{close}_t}{\max_{s \le t} \mathrm{close}_s} - 1\right) \times 100$$
 
 ```{r drawdowns}
 falls <- drawdown_analysis(history = spx)
@@ -96,7 +102,7 @@ now$headline
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
 ```
 
-The falls are in `falls$episodes`, the deepest first. A fall that has not got back to its high yet is marked `ongoing`:
+The falls are in `falls$episodes`, the deepest first. A fall that has not gotten back to its high yet is marked `ongoing`:
 
 ```{r episodes}
 columns <- c(
@@ -138,7 +144,13 @@ or a calendar effect, its returns against the rest:
 - `"santa"`, the Santa rally: the last 5 trading days of December and the first 2 of January;
 - `"half"`, Sell in May: May to October against November to April.
 
-A Kruskal-Wallis test then asks whether the differences could be chance.
+The return of a period is its last close against the last close of the period before:
+
+$$r_p = \left(\frac{\mathrm{last\ close\ of\ the\ period}}{\mathrm{last\ close\ of\ the\ period\ before}} - 1\right) \times 100$$
+
+A Kruskal-Wallis test then asks whether the differences could be chance. It ranks all $N$ returns together, and compares the sums of ranks $R_i$ of the $k$ groups, which have $n_i$ returns each (the formula is without the correction for tied ranks, which the test also makes):
+
+$$H = \frac{12}{N(N+1)} \sum_{i=1}^{k} \frac{R_i^2}{n_i} - 3(N+1)$$
 
 ```{r seasonality}
 months <- seasonality_analysis(history = spx, period = "month")

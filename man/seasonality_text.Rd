@@ -2,26 +2,33 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{seasonality_text}
 \alias{seasonality_text}
-\title{The seasonality analysis in words}
+\title{Write the seasonality analysis in words}
 \usage{
 seasonality_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 }
 \value{
-A list with \code{groups} and \code{chance}, each with a \code{headline} and
-\code{points}, a character vector of sentences.
+list with \code{groups} and \code{chance}, each with a \code{headline} and \code{points}, a character vector of sentences
 }
 \description{
-Sentences built from the numbers of \code{\link[=seasonality_analysis]{seasonality_analysis()}},
-for the Seasonality tab: the best and the worst group, or for a calendar
-effect its two groups, and whether the differences between the groups
-could be chance.
+Writes sentences from the numbers of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, for the Seasonality tab.
+}
+\details{
+The sentences are the best and the worst group, or for a calendar
+effect its two groups, and whether the differences between the groups could
+be chance.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-seasonality_text(analysis = seasonality_analysis(history = spx, period = "day"))
-\dontshow{\}) # examplesIf}
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- as.Date("2018-01-01") + 0:2500
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "Alpha", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+seasonality_text(analysis = seasonality_analysis(history = history, period = "day"))
 }

@@ -2,21 +2,23 @@
 % Please edit documentation in R/fct_markets.R
 \name{market_table}
 \alias{market_table}
-\title{The table of the exchanges and their trading hours}
+\title{Build the table of the exchanges and their trading hours}
 \usage{
 market_table(status)
 }
 \arguments{
-\item{status}{The result of \code{\link[=market_status]{market_status()}}.}
+\item{status}{result of \code{\link[=market_status]{market_status()}}}
 }
 \value{
-A \code{table} of Shiny UI elements.
+\code{table} of Shiny UI elements
 }
 \description{
-A row per exchange, from west to east: its indices, its local
-time, whether it is open, at lunch or closed, with the dot of the strip of
-\code{\link[=market_strip]{market_strip()}}, when that changes, its regular sessions and its time
-zone.
+Builds a row per exchange, from west to east, with its indices, local time,
+state, regular sessions and time zone.
+}
+\details{
+The state is open, at lunch or closed, with the dot of the strip of
+\code{\link[=market_strip]{market_strip()}}, and when that changes.
 }
 \examples{
 golemstockindices:::market_table(status = market_status())

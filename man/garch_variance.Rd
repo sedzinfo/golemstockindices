@@ -2,24 +2,28 @@
 % Please edit documentation in R/fct_volatility.R
 \name{garch_variance}
 \alias{garch_variance}
-\title{Conditional variance of a GARCH(1,1) model}
+\title{Compute the conditional variance of a GARCH(1,1) model}
 \usage{
 garch_variance(e, omega, alpha, beta, start)
 }
 \arguments{
-\item{e}{Numeric vector of the returns minus their mean.}
+\item{e}{numeric vector of the returns minus their mean}
 
-\item{omega, alpha, beta}{The parameters of the model.}
+\item{omega, alpha, beta}{the parameters of the model}
 
-\item{start}{The variance of the first day.}
+\item{start}{the variance of the first day}
 }
 \value{
-A numeric vector of variances, as long as \code{e}.
+numeric vector of variances, as long as \code{e}
 }
 \description{
-\code{variance(t) = omega + alpha * e(t-1)^2 + beta * variance(t-1)},
-started at \code{start}. Each day's variance depends only on the days before it,
-so it is the variance the model expects for that day.
+Computes the variance the model expects for each day, started at \code{start}.
+}
+\details{
+Each day's variance depends only on the days before it:
+\deqn{\sigma_t^2 = \omega + \alpha \, \varepsilon_{t-1}^2 + \beta \, \sigma_{t-1}^2, \quad \sigma_1^2 = \text{start}, \quad \varepsilon_t = r_t - \mu}
+where \eqn{r_t} is the return of day \eqn{t} and \eqn{\mu} its mean, so
+that \code{e} holds \eqn{\varepsilon_t}.
 }
 \examples{
 golemstockindices:::garch_variance(

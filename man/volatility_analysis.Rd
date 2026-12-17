@@ -2,7 +2,7 @@
 % Please edit documentation in R/fct_volatility.R
 \name{volatility_analysis}
 \alias{volatility_analysis}
-\title{Volatility analysis of an index}
+\title{Analyze the volatility of an index}
 \usage{
 volatility_analysis(
   history,
@@ -15,25 +15,25 @@ volatility_analysis(
 )
 }
 \arguments{
-\item{history}{Price history of one index from \code{\link[=get_history]{get_history()}}, sorted by
-date. The comparisons use the whole history, so pass all of it.}
+\item{history}{price history of one index from \code{\link[=get_history]{get_history()}}, sorted by
+date; the comparisons use the whole history, so pass all of it}
 
-\item{month_days}{Trading days of the volatility window, the "month": 21,
-or for example 5 for the last week or 63 for the last quarter.}
+\item{month_days}{trading days of the volatility window, the "month": 21,
+or for example 5 for the last week or 63 for the last quarter}
 
-\item{recent_days}{Trading days in the recent move, such as 1 for the last
-day alone.}
+\item{recent_days}{trading days in the recent move, such as 1 for the last
+day alone}
 
-\item{garch_years}{Years of history to fit the GARCH model to.}
+\item{garch_years}{years of history to fit the GARCH model to}
 
-\item{forecast_days}{Trading days to forecast, the weekdays after the last
-day.}
+\item{forecast_days}{trading days to forecast, the weekdays after the last
+day}
 
-\item{level}{Probability of the forecast ranges, and of the value at risk:
-0.95 is the 95\% range and the worst 5\% of days.}
+\item{level}{probability of the forecast ranges, and of the value at risk:
+0.95 is the 95\% range and the worst 5\% of days}
 
-\item{volume_days}{Trading days before each day whose median volume the
-day's volume is compared with.}
+\item{volume_days}{trading days before each day whose median volume the
+day's volume is compared with}
 }
 \value{
 \code{NULL} when the history is not longer than a year and the longer
@@ -41,12 +41,24 @@ of \code{month_days} and \code{recent_days}, or the price did not move at all in
 the year before the month or the last days, otherwise a list with
 \itemize{
 \item \code{index}, \code{first_date} and \code{last_date};
-\item \code{month}: a list of the month's measures, see the code;
-\item \code{recent}: a list of the measures of the last days, with a \code{days} data
-frame of each day's return, GARCH measures, \code{volume}, \code{volume_ratio}
-and \code{volume_one_in_days} (\code{NA} without volume);
-\item \code{garch}: the fitted model, or \code{NULL} when it could not be fitted or
-there are fewer than 500 days before the last days;
+\item \code{month}: \code{from}, the first day of the window; \code{return_pct} and
+\code{return_percentile}; \code{volatility} (annualized, in percent),
+\code{volatility_year_before}, \code{volatility_median} and
+\code{volatility_percentile}; \code{level} ("normal", "elevated", "high" or
+"extreme"); \code{variance_ratio} against the year before, with the p-values
+\code{p_f} (F test) and \code{p_fligner} (Fligner-Killeen test); \code{biggest_date},
+\code{biggest_pct} and \code{biggest_sigma}, the largest daily move in standard
+deviations of the year before, and \code{biggest_per_year}, how many days a
+year move that far;
+\item \code{recent}: \code{from}; \code{return_pct}, \code{percentile} and \code{per_year}; \code{z} and
+\code{z_per_year}, the move in standard deviations of the year before;
+\code{garch_z} and \code{one_in_days}, the move against the volatility the model
+expected, and how many trading days it takes to see one that large;
+\code{days}, a data frame with a row per day (\code{date}, \code{return_pct},
+\code{garch_z}, \code{one_in_days}, \code{volume}, \code{volume_ratio} and
+\code{volume_one_in_days}, \code{NA} where not available);
+\item \code{garch}: the fitted model from \code{\link[=garch_fit]{garch_fit()}}, or \code{NULL} when it could
+not be fitted or there are fewer than 500 days before the last days;
 \item \code{forecast}: \code{NULL} without a model, otherwise a list with \code{days}, a
 data frame with a row per day ahead: its \code{date}, \code{sigma} (the daily
 standard deviation the model expects, in percent) and the closes
@@ -62,28 +74,41 @@ Kupiec test;
 \item \code{series}: a data frame with a row per day and the columns \code{date},
 \code{close}, \code{volume}, \code{return_pct}, \code{volume_ratio} (see
 \code{\link[=volume_ratio]{volume_ratio()}}), \code{volatility_month} (of the \code{month_days} days up
-to the day, annualized, in percent),
-\code{garch_sigma} (the daily standard deviation the model expected, in
-percent), \code{garch_z} (the day's move in those standard deviations) and
-\code{garch_var} (the model's value at risk for the day, in percent);
+to the day, annualized, in percent), \code{garch_sigma} (the daily
+standard deviation the model expected, in percent), \code{garch_z} (the
+day's move in those standard deviations) and \code{garch_var} (the model's
+value at risk for the day, in percent);
 \item \code{settings}: \code{month_days}, \code{recent_days}, \code{garch_years},
-\code{forecast_days}, \code{level} and \code{volume_days}.
+\code{forecast_days}, \code{level} and \code{volume_days}
 }
 }
 \description{
-Is the index's recent volatility normal? The analysis looks at
-the daily log returns, \code{log(close(t) / close(t-1))}, from the close of one
-trading day to the next, in two ways. All the windows count trading days,
-and a year is 252 of them.
+Analyzes whether the recent volatility of an index is normal, from its daily log
+returns.
+}
+\details{
+The daily log returns are
+\eqn{r_t = \ln (C_t / C_{t-1})}, from the close \eqn{C_t} of one trading day
+to the next. All the windows count trading days, and a year is 252 of them.
+With \eqn{m} the \code{month_days}, \eqn{k} the \code{recent_days}, \eqn{s_m} the
+standard deviation (divisor \eqn{m - 1}) of the last \eqn{m} returns and
+\eqn{\text{pct}(x) = 100 (e^x - 1)}:
 
 \strong{The last month} (\code{month_days} trading days, 21 by default): its
-volatility, the standard deviation of the daily returns times \code{sqrt(252)},
-against the year before
-it and against every past period of the same length; an F test and the
-Fligner-Killeen test, which is robust to a few extreme days, of whether
-its variance is larger than the year before; its largest daily move, in
-standard deviations of the year before; and its return against every past
-period of the same length.
+volatility against the year before it and against every past period of the
+same length; an F test of whether its variance is larger than the year
+before, and the Fligner-Killeen test, which is robust to a few extreme days,
+of whether it differs; its
+largest daily move, in standard deviations of the year before; and its return
+against every past period of the same length.
+\deqn{\text{volatility} = 100 \sqrt{252} \, s_m, \qquad \text{return} = \text{pct} \left( \sum_{t \in \text{last } m} r_t \right), \qquad \text{variance ratio} = \frac{s_m^2}{s_{\text{year before}}^2}}
+The percentiles are \eqn{100 \cdot \mathrm{mean}(x_s \le x_T)}, over all
+the windows \eqn{s} of the history, with \eqn{x_T} the value of the last one.
+The largest move is \eqn{\max |r_t| / s_{\text{year before}}} over the last
+month, and \code{biggest_per_year} is
+\eqn{252 \cdot \mathrm{mean}(|r_t| / s_{t-1} \ge \text{biggest sigma})} over
+all the days of the history, with \eqn{s_{t-1}} the standard deviation of the
+252 returns up to the day before.
 
 \strong{The last days} (\code{recent_days} days): their return against every past
 period of as many days; the same, in standard deviations of the year
@@ -92,26 +117,45 @@ fitted to the \code{garch_years} years before them, which judges each day
 against the volatility the model expected for it given the days before;
 and each day's volume against the \code{volume_days} days before it (see
 \code{\link[=volume_ratio]{volume_ratio()}}), judged by how often the index's volume was as far from
-usual.
+usual. The move in standard deviations is
+\deqn{z = \frac{\sum_{t \in \text{last } k} r_t}{s_{252} \sqrt{k}}}
+with \eqn{s_{252}} the standard deviation of the 252 returns before the
+\eqn{k} days. \code{per_year} is 252 times the share of the windows of \eqn{k}
+days whose return was at least as far from 0 in the same direction,
+and \code{z_per_year} the same for \eqn{z}. With the model, the move is
+\deqn{z^{\text{garch}} = \frac{\sum \varepsilon_t}{\sqrt{\sum \sigma_t^2}}, \qquad \text{one in days} = \frac{1}{P(z^{\text{garch}})}}
+over the last \eqn{k} days, with \eqn{P} from \code{\link[=tail_probability]{tail_probability()}}.
 
 \strong{The next days} (\code{forecast_days} days): the same model, with its
 variance brought up to the last day, forecasts the volatility and the range
 of the price (see \code{\link[=garch_forecast]{garch_forecast()}}), and gives the value at risk and the
-expected shortfall of the next day (see \code{\link[=garch_risk]{garch_risk()}}). A Kupiec test (see
-\code{\link[=kupiec_test]{kupiec_test()}}) checks how often the model's value at risk was exceeded
-over the last year. The value at risk and expected shortfall of the last
-year's daily returns are given without the model too.
+expected shortfall of the next day (see \code{\link[=garch_risk]{garch_risk()}}). The closes of the
+ranges are \eqn{C_T \, e^{R/100}} for a log return \eqn{R} in percent. The
+half-life and the long-run volatility of the model are
+\deqn{\text{half-life} = \frac{\ln 0.5}{\ln (\alpha + \beta)}, \qquad \sigma_{\text{long run}} = \sqrt{\frac{\omega}{1 - \alpha - \beta}}}
+A Kupiec test (see \code{\link[=kupiec_test]{kupiec_test()}}) checks how often the model's value at
+risk was exceeded over the last year. The value at risk and expected
+shortfall of the last year's daily returns are given without the model too:
+with \eqn{x = \text{pct}(r)} of the last 252 days and \eqn{c} the
+\eqn{(1 - L)} quantile of \eqn{x}, for the \code{level} \eqn{L},
+\eqn{\mathrm{VaR} = -c} and \eqn{\mathrm{ES} = -\mathrm{mean}(x \mid x \le c)}.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-analysis <- volatility_analysis(history = spx)
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+analysis <- volatility_analysis(history = history)
 analysis$month$level
 analysis$recent$days
 analysis$forecast$days
 volatility_text(analysis = analysis)
 # the volatility of the last week, and the move of the last day
-week <- volatility_analysis(history = spx, month_days = 5, recent_days = 1)
+week <- volatility_analysis(history = history, month_days = 5, recent_days = 1)
 volatility_text(analysis = week)$month$headline
-\dontshow{\}) # examplesIf}
 }

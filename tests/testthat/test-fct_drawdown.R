@@ -103,11 +103,11 @@ test_that("plot_drawdowns() shades each fall and marks its trough", {
 })
 
 test_that("drawdown_table() lists the falls and hides the column of the current one", {
-  table <- drawdown_table(drawdown_analysis(closes(c(100, 40, 100, 120, 60, 80))))
-  expect_s3_class(table, "datatables")
-  expect_equal(nrow(table$x$data), 2)
-  expect_equal(names(table$x$data)[1:6], c("#", "Peak", "High", "Trough", "Low", "Fall"))
-  hidden <- Filter(function(column) isFALSE(column$visible), table$x$options$columnDefs)
+  falls_table <- drawdown_table(drawdown_analysis(closes(c(100, 40, 100, 120, 60, 80))))
+  expect_s3_class(falls_table, "datatables")
+  expect_equal(nrow(falls_table$x$data), 2)
+  expect_equal(names(falls_table$x$data)[1:6], c("#", "Peak", "High", "Trough", "Low", "Fall"))
+  hidden <- Filter(function(column) isFALSE(column$visible), falls_table$x$options$columnDefs)
   expect_equal(hidden[[1]]$targets, 10)
 })
 

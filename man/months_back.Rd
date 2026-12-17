@@ -2,23 +2,25 @@
 % Please edit documentation in R/fct_calc.R
 \name{months_back}
 \alias{months_back}
-\title{The same day some months before}
+\title{Move dates back by months}
 \usage{
 months_back(date, n)
 }
 \arguments{
-\item{date}{Dates.}
+\item{date}{dates}
 
-\item{n}{Number of months back, 12 for a year.}
+\item{n}{number of months back, 12 for a year}
 }
 \value{
-Dates, as many as \code{date}.
+dates, as many as \code{date}
 }
 \description{
-The day \code{n} months before \code{date}, on the same day of the
-month, or on the last day of the month when that month is shorter: a month
-before 31 March is 28 February (29 in a leap year), where \code{\link[=seq]{seq()}} would
-overflow to 3 March, and a year before 29 February is 28 February.
+Moves each date back \code{n} months, to the same day of the month or the last day of a shorter month.
+}
+\details{
+A month before 31 March is 28 February (29 in a leap year), where
+\code{\link[=seq]{seq()}} would overflow to 3 March, and a year before 29 February is 28
+February.
 }
 \examples{
 golemstockindices:::months_back(date = as.Date(c("2025-03-31", "2025-05-15")), n = 1)

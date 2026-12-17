@@ -7,35 +7,32 @@
 get_history(labels, start_date = Sys.Date() - 365, indices = get_indices())
 }
 \arguments{
-\item{labels}{Character vector of index labels, such as "S&P 500", from
-the \code{label} column of \code{\link[=get_indices]{get_indices()}}.}
+\item{labels}{character vector of index labels, such as "S&P 500", from the \code{label} column of \code{\link[=get_indices]{get_indices()}}}
 
-\item{start_date}{Date. The first day to get, a year ago by default.}
+\item{start_date}{first day to get, a Date, a year ago by default}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}, to look the
-labels up.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}, to look the labels up}
 }
 \value{
-A data frame with one row per index and day, sorted by index and
-date, with the \code{open}, \code{high}, \code{low}, \code{close} and \code{volume} columns,
-\code{timestamp} as a Date and the \code{label}. Labels that match no index are
-left out with a message, and \code{NULL} is returned when no label matches or
-nothing could be downloaded.
+data frame with one row per index and day, sorted by index and date, with the \code{open}, \code{high}, \code{low}, \code{close} and \code{volume} columns, \code{timestamp} as a Date and the \code{label}; labels that match no index are left out with a message, and \code{NULL} is returned when no label matches or nothing could be downloaded
 }
 \description{
-Returns the daily prices of one or more stock market indices
-from Yahoo Finance, in index points. Each index's history is kept on disk
-between R sessions, and once it is more than an hour old only its last two
-weeks are downloaded again, so calls are fast. The downloads of several
-indices run at the same time. An index is priced on the days its exchange
-trades, so weekends and holidays have no prices.
+Gets the daily prices of one or more stock market indices from Yahoo Finance, in index points.
+}
+\details{
+Each index's history is kept on disk between R sessions, and once
+it is more than an hour old only its last two weeks are downloaded again,
+so calls are fast. The downloads of several indices run at the same time. An
+index is priced on the days its exchange trades, so weekends and holidays
+have no prices.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("2020-01-01"))
-plot_timeseries(history = spx)
-
-history <- get_history(labels = c("S&P 500", "DAX", "Nikkei 225"))
-plot_compare(prices = normalize_prices(history = history))
-\dontshow{\}) # examplesIf}
+# the history is kept in a temporary folder; offline the result is NULL
+old <- options(stockindices.cache_dir = tempfile())
+history <- get_history(labels = "S&P 500", start_date = Sys.Date() - 30)
+if (!is.null(history)) {
+  print(head(history))
+  plot_timeseries(history = history)
+}
+options(old)
 }

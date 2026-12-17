@@ -7,14 +7,17 @@
 check_one_index(history)
 }
 \arguments{
-\item{history}{Price history from \code{\link[=get_history]{get_history()}}.}
+\item{history}{price history from \code{\link[=get_history]{get_history()}}}
 }
 \value{
-\code{history}, invisibly, when it holds at most one index.
+\code{history}, invisibly, when it holds at most one index
 }
 \description{
-For the functions that work on one index at a time, so that a
-history of several indices gives a clear error instead of a wrong result.
+Stops with a clear error when a history of several indices reaches a function
+that works on one index at a time.
+}
+\details{
+Without the check, such a history would give a wrong result.
 }
 \examples{
 history <- data.frame(label = c("Alpha (A)", "Beta (B)"))

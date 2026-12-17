@@ -2,26 +2,34 @@
 % Please edit documentation in R/fct_plots.R
 \name{seasonality_table}
 \alias{seasonality_table}
-\title{Table of the seasonality of an index}
+\title{Tabulate the seasonality of an index}
 \usage{
 seasonality_table(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 }
 \value{
-A DT datatable.
+DT datatable
 }
 \description{
-A table with a row per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, in
-their natural order, with the numbers of the chart of
-\code{\link[=plot_seasonality]{plot_seasonality()}}. The mean and the median are shaded red below 0 and
-green above it, and the share up red below 50\% and green above it, more
-strongly the further they are from the middle.
+Tabulates a row per group of \code{\link[=seasonality_analysis]{seasonality_analysis()}}, in their natural order.
+}
+\details{
+The table has the numbers of the chart of \code{\link[=plot_seasonality]{plot_seasonality()}}. The
+mean and the median are shaded red below 0 and green above it, and the share
+up red below 50\% and green above it, more strongly the further they are from
+the middle.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-seasonality_table(analysis = seasonality_analysis(history = spx, period = "month"))
-\dontshow{\}) # examplesIf}
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+seasonality_table(analysis = seasonality_analysis(history = history, period = "month"))
 }

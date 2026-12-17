@@ -2,41 +2,46 @@
 % Please edit documentation in R/mod_overview.R
 \name{mod_overview_server}
 \alias{mod_overview_server}
-\title{Overview module - server}
+\title{Run the Overview tab server}
 \usage{
 mod_overview_server(id, indices, dark_mode)
 }
 \arguments{
-\item{id}{Character. Module namespace id, must match the id used in
+\item{id}{module namespace id, must match the id used in
 \code{\link[=mod_overview_ui]{mod_overview_ui()}}.}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 
-\item{dark_mode}{Reactive returning \code{"light"} or \code{"dark"}, the mode of the
+\item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
 app.}
 }
 \value{
-A list of two reactives, for \code{\link[=mod_performance_server]{mod_performance_server()}}: \code{summary},
+list of two reactives, for \code{\link[=mod_performance_server]{mod_performance_server()}}: \code{summary},
 the \code{\link[=index_summary]{index_summary()}} of every index, and \code{history}, their whole price
 histories.
 }
 \description{
 Gets the whole history of every index, sums it up with
 \code{\link[=index_summary]{index_summary()}} and shows it as a table, with a small line of each
-index's last year. The histories are brought up to date when they are more
-than an hour old, and the table follows while the page stays open; the strip and
-the table of the exchanges follow the clock every minute. The CSV file, named
-like \verb{overview-2026-11-07.csv}, holds the summary unrounded.
+index's last year.
+}
+\details{
+The histories are brought up to date when they are more than an
+hour old, and the table follows while the page stays open. The strip and
+the table of the exchanges follow the clock every minute. The CSV file is
+named like \verb{overview-2026-11-07.csv} and holds the summary unrounded.
 }
 \examples{
-\dontrun{
-# inside app_server():
-function(input, output, session) {
-  overview <- mod_overview_server(
-    id = "overview", indices = get_indices(),
-    dark_mode = reactive(input$dark_mode)
-  )
-}
-}
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+indices <- get_indices()
+shiny::runApp(shiny::shinyApp(
+  ui = bslib::page_fluid(golemstockindices:::mod_overview_ui(id = "overview")),
+  server = function(input, output, session) {
+    golemstockindices:::mod_overview_server(
+      id = "overview", indices = indices, dark_mode = shiny::reactive("light")
+    )
+  }
+))
+\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

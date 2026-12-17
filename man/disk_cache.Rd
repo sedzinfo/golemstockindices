@@ -2,22 +2,24 @@
 % Please edit documentation in R/fct_data.R
 \name{disk_cache}
 \alias{disk_cache}
-\title{The downloads kept between R sessions}
+\title{Open the disk cache of the downloads}
 \usage{
 disk_cache()
 }
 \value{
-A \code{\link[cachem:cache_disk]{cachem::cache_disk()}} object.
+\code{\link[cachem:cache_disk]{cachem::cache_disk()}} object
 }
 \description{
-The price histories are kept on disk, so they survive R
-restarts: by default in the cache folder of the package from
-\code{\link[tools:R_user_dir]{tools::R_user_dir()}}, or in the folder set with
+Opens the cache in which the price histories are kept between R sessions.
+}
+\details{
+The histories survive R restarts: by default in the cache folder of
+the package from \code{\link[tools:R_user_dir]{tools::R_user_dir()}}, or in the folder set with
 \code{options(stockindices.cache_dir = )}. Delete the folder to start over.
 }
 \examples{
-\dontrun{
+old <- options(stockindices.cache_dir = tempfile())
 golemstockindices:::disk_cache()$keys()
-}
+options(old)
 }
 \keyword{internal}

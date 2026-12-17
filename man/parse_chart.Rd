@@ -7,27 +7,30 @@
 parse_chart(json, index, now = Sys.time())
 }
 \arguments{
-\item{json}{The JSON text of the answer.}
+\item{json}{JSON text of the answer}
 
-\item{index}{One row of \code{\link[=get_indices]{get_indices()}}.}
+\item{index}{one row of \code{\link[=get_indices]{get_indices()}}}
 
-\item{now}{The time to judge whether the market is open, now by default.}
+\item{now}{time to judge whether the market is open, now by default}
 }
 \value{
-A data frame with a row per day, sorted by date: \code{label},
-\code{timestamp} (a Date), \code{open}, \code{high}, \code{low}, \code{close} and \code{volume}, or
-\code{NULL} when the answer has no days.
+data frame with a row per day, sorted by date: \code{label}, \code{timestamp} (a Date), \code{open}, \code{high}, \code{low}, \code{close} and \code{volume}, or \code{NULL} when the answer has no days
 }
 \description{
-Days without a close, which Yahoo Finance has for some
-holidays, are left out, and so is the last day while its market is still
-open, as its close is not final yet. The dates are those of the exchange.
-Yahoo Finance keeps the levels with the rounding errors of single
-precision, such as 4554.97998046875 for 4554.98, so they are rounded to
-the 7 significant digits single precision holds, and to at least the 2
-decimals indices are published with: 4554.98 for an index, and 0.90496
-for the euros a dollar buys (see \code{\link[=currency_rates]{currency_rates()}}), which 2 decimals
-would turn into 0.9.
+Reads the daily prices of the JSON text that Yahoo Finance answers with.
+}
+\details{
+Days without a close, which Yahoo Finance has for some holidays,
+are left out, and so is the last day while its market is still open, as its
+close is not final yet. The dates are those of the exchange. Yahoo Finance
+keeps the levels with the rounding errors of single precision, such as
+4554.97998046875 for 4554.98, so they are rounded to the 7 significant
+digits single precision holds, and to at least the 2 decimals indices are
+published with: 4554.98 for an index, and 0.90496 for the euros a dollar
+buys (see \code{\link[=currency_rates]{currency_rates()}}), which 2 decimals would turn into 0.9. With
+\eqn{v} a level, it is rounded to
+\eqn{\min(\max(2, 6 - \lfloor \log_{10} |v| \rfloor), 15)} decimals;
+the volume is rounded to whole numbers.
 }
 \examples{
 json <- paste0(

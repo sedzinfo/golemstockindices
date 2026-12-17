@@ -2,24 +2,30 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{seasonality_chance_text}
 \alias{seasonality_chance_text}
-\title{Whether the differences could be chance, in words}
+\title{Write whether the differences could be chance}
 \usage{
 seasonality_chance_text(analysis)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}.}
+\item{analysis}{result of \code{\link[=seasonality_analysis]{seasonality_analysis()}}}
 }
 \value{
-A list with a \code{headline} and \code{points}.
+list with a \code{headline} and \code{points}
 }
 \description{
-Whether the differences could be chance, in words
+Writes the p-value of the Kruskal-Wallis test of an analysis and what it says about chance.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-analysis <- seasonality_analysis(history = spx, period = "month")
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- as.Date("2018-01-01") + 0:2500
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "Alpha", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+analysis <- seasonality_analysis(history = history, period = "month")
 golemstockindices:::seasonality_chance_text(analysis = analysis)
-\dontshow{\}) # examplesIf}
 }
 \keyword{internal}

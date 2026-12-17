@@ -2,30 +2,32 @@
 % Please edit documentation in R/mod_timeseries.R
 \name{mod_timeseries_ui}
 \alias{mod_timeseries_ui}
-\title{Timeseries module - UI}
+\title{Build the Timeseries tab}
 \usage{
 mod_timeseries_ui(id, indices)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}, whose labels
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}, whose labels
 fill the picker.}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-An index picker, boxes that add the Bollinger bands and the
-RSI, a button that downloads the index's daily prices as CSV, and a
-candlestick chart of those prices, with the trading volume underneath.
+Builds an index picker, boxes that add the Bollinger bands and
+the RSI, a download button and a candlestick chart of the daily prices of
+the index.
+}
+\details{
+The download button saves the daily prices of the index as CSV.
+The trading volume is under the candlesticks.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemstockindices:::mod_timeseries_ui(
   id = "timeseries",
   indices = get_indices()
 ))
-}
 }
 \keyword{internal}

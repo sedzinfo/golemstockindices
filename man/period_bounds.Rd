@@ -2,20 +2,22 @@
 % Please edit documentation in R/fct_seasonality.R
 \name{period_bounds}
 \alias{period_bounds}
-\title{First and last day of the period of each date}
+\title{Compute the first and last day of periods}
 \usage{
 period_bounds(date, period)
 }
 \arguments{
-\item{date}{Dates.}
+\item{date}{dates}
 
-\item{period}{\code{"day"}, \code{"week"}, \code{"month"}, \code{"year"} or \code{"half"}, the
-halves of the year from May to October and from November to April.}
+\item{period}{\code{"day"}, \code{"week"}, \code{"month"}, \code{"year"} or \code{"half"}, the halves of the year from May to October and from November to April}
 }
 \value{
-A list with the \code{start} and the \code{end} of the period of each date.
+list with the \code{start} and the \code{end} of the period of each date
 }
 \description{
+Computes the first and the last day of the period of each date.
+}
+\details{
 Weeks run from Monday to Sunday, as in ISO 8601. Weekdays are
 worked out from the date itself, not from the names of the locale.
 }

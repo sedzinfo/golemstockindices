@@ -2,37 +2,46 @@
 % Please edit documentation in R/fct_plots.R
 \name{plot_forecast}
 \alias{plot_forecast}
-\title{Forecast chart of an index}
+\title{Plot the forecast of an index}
 \usage{
 plot_forecast(analysis, mode = "light", context_days = 30)
 }
 \arguments{
-\item{analysis}{The result of \code{\link[=volatility_analysis]{volatility_analysis()}}, with a forecast:
-there is none when the GARCH model could not be fitted.}
+\item{analysis}{result of \code{\link[=volatility_analysis]{volatility_analysis()}}, with a forecast: there is
+none when the GARCH model could not be fitted}
 
 \item{mode}{\code{"light"} (the default) or \code{"dark"}, to suit a light or dark
-page.}
+page}
 
-\item{context_days}{Closes before the forecast.}
+\item{context_days}{closes before the forecast, 30 by default}
 }
 \value{
-A plotly object.
+plotly object
 }
 \description{
-The last closes of an index and the forecast of its next days
-from the GARCH model of \code{\link[=volatility_analysis]{volatility_analysis()}}: the median close, and the
-ranges of the middle half and of probability \code{level}, which start from the
-last close. Hover over the median line for the ranges of a day. It is the
-lower panel of \code{\link[=plot_volatility]{plot_volatility()}}, on its own.
+Plots the last closes of an index and the forecast of its next days from the
+GARCH model of \code{\link[=volatility_analysis]{volatility_analysis()}}.
+}
+\details{
+The forecast is the median close, and the ranges of the middle half
+and of probability \code{level}, which start from the last close. Hover over the
+median line for the ranges of a day. The chart is like the lower panel of
+\code{\link[=plot_volatility]{plot_volatility()}}, but it shows the last 30 closes by default, not 21.
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
-plot_forecast(analysis = volatility_analysis(history = spx))
+# a made-up history of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+history <- data.frame(
+  label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
+  low = close * 0.99, close = close, volume = 1e6
+)
+plot_forecast(analysis = volatility_analysis(history = history))
 # the next 14 days after the last 60 closes
 plot_forecast(
-  analysis = volatility_analysis(history = spx, forecast_days = 14),
+  analysis = volatility_analysis(history = history, forecast_days = 14),
   context_days = 60
 )
-\dontshow{\}) # examplesIf}
 }

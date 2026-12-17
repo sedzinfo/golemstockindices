@@ -2,38 +2,53 @@
 % Please edit documentation in R/fct_plots.R
 \name{overview_table}
 \alias{overview_table}
-\title{Table of where the indices stand}
+\title{Tabulate where the indices stand}
 \usage{
 overview_table(summary, indices = get_indices(), history = NULL)
 }
 \arguments{
-\item{summary}{The result of \code{\link[=index_summary]{index_summary()}}.}
+\item{summary}{result of \code{\link[=index_summary]{index_summary()}}}
 
-\item{indices}{Data frame of indices from \code{\link[=get_indices]{get_indices()}}, for the regions
-and currencies.}
+\item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}, for the regions
+and currencies}
 
-\item{history}{The price history the summary was made from, for the
-lines of the last year, or \code{NULL} for none.}
+\item{history}{the price history the summary was made from, for the lines
+of the last year, or \code{NULL} for none}
 }
 \value{
-A DT datatable.
+DT datatable
 }
 \description{
-A table with a row per index of \code{\link[=index_summary]{index_summary()}}, in the
-order of \code{\link[=get_indices]{get_indices()}}: its region, last close and its date, the change
-on the day, this year and over a year, its current run of rises or falls,
-how far it is from its 200-day average and from its 52-week low and high,
-how far it is below its all-time high, that high and its date, the
-currency of its shares and the first day of its history. The changes are shaded red for falls and green for rises,
-each column on its own scale, as a day's moves are much smaller than a
-year's, and the distance from the high red, more strongly the further it
-is. Given the history, a column after the close draws the last year of
-each index as a small line (see \code{\link[=sparkline_svg]{sparkline_svg()}}).
+Tabulates a row per index of \code{\link[=index_summary]{index_summary()}}, in the order of \code{\link[=get_indices]{get_indices()}}.
+}
+\details{
+A row has the region of the index, its last close and its date, the
+change on the day, this year and over a year, its current run of rises or
+falls, how far it is from its 200-day average and from its 52-week low and
+high, how far it is below its all-time high, that high and its date, the
+currency of its shares and the first day of its history. The changes are
+shaded red for falls and green for rises, each column on its own scale, as
+a day's moves are much smaller than a year's, and the distance from the
+high red, more strongly the further it is. Given the history, a column
+after the close draws the last year of each index as a small line (see
+\code{\link[=sparkline_svg]{sparkline_svg()}}).
 }
 \examples{
-\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
-indices <- get_indices()
-history <- get_history(labels = indices$label[1:3], start_date = as.Date("1900-01-01"))
-overview_table(summary = index_summary(history = history), indices = indices, history = history)
-\dontshow{\}) # examplesIf}
+# made-up histories of weekdays, so that the example needs no download
+set.seed(1)
+days <- Sys.Date() - 1500:0
+days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
+history <- do.call(rbind, lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
+  close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+  data.frame(
+    label = label, timestamp = days, open = close, high = close * 1.01,
+    low = close * 0.99, close = close, volume = 1e6
+  )
+}))
+# a made-up exchange rate for each currency
+rates <- data.frame(
+  currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
+  per_usd = rep(c(0.92, 145), each = length(days))
+)
+overview_table(summary = index_summary(history = history), history = history)
 }

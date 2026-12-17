@@ -7,16 +7,25 @@
 normalize_prices(history)
 }
 \arguments{
-\item{history}{Price history from \code{\link[=get_history]{get_history()}}, with \code{label},
-\code{timestamp} and \code{close} columns, sorted by index and date.}
+\item{history}{price history from \code{\link[=get_history]{get_history()}}, with \code{label}, \code{timestamp} and \code{close} columns, sorted by index and date}
 }
 \value{
-\code{history} from the first common date on, with an \code{index} column.
+\code{history} from the first common date on, with an \code{index} column
 }
 \description{
-Every index starts at 100 on the first date on which all of them
-have data, so their lines can be compared directly: 150 means the price rose
-by half since that date.
+Divides the close of each index by its first close on or after the date by which all of them have started, times 100.
+}
+\details{
+Every index starts at 100 on its first close in that period, so their lines can be
+compared directly: 150 means the price rose by half since then. With
+\eqn{C_{i,t}} the close of index \eqn{i} on day \eqn{t}, the \code{index}
+column is
+
+\deqn{I_{i,t} = 100 \, \frac{C_{i,t}}{C_{i,t_i}}, \quad t \ge t_i = \min \{ t \ge t_0 : C_{i,t} \text{ exists} \}, \quad t_0 = \max_i \min \{ t : C_{i,t} \text{ exists} \}}
+
+where \eqn{t_0} is the date by which all indices have started, and
+\eqn{t_i} the first day of index \eqn{i} from then on: later than \eqn{t_0}
+when index \eqn{i} has no close on \eqn{t_0}, such as on a holiday of its market.
 }
 \examples{
 history <- data.frame(

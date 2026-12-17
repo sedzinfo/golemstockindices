@@ -2,26 +2,28 @@
 % Please edit documentation in R/mod_overview.R
 \name{mod_overview_ui}
 \alias{mod_overview_ui}
-\title{Overview module - UI}
+\title{Build the Overview tab}
 \usage{
 mod_overview_ui(id)
 }
 \arguments{
-\item{id}{Character. Module namespace id.}
+\item{id}{module namespace id}
 }
 \value{
-A \code{tagList} of Shiny UI elements.
+\code{tagList} of Shiny UI elements
 }
 \description{
-The strip of the exchanges that are open, a line with the
-date of the last closes, a button that downloads the table as CSV, the
-table of all the indices from \code{\link[=overview_table]{overview_table()}}, and at the bottom the
-table of the exchanges and their trading hours from \code{\link[=market_table]{market_table()}}. The
-chart of their performance is in the Performance tab.
+Builds the strip of the exchanges that are open, the table of
+all the indices from \code{\link[=overview_table]{overview_table()}} and the table of the exchanges from
+\code{\link[=market_table]{market_table()}}.
+}
+\details{
+Above the table are a line with the date of the last closes and a
+button that downloads the table as CSV. The table of the exchanges and
+their trading hours is at the bottom. The chart of the performance of the
+indices is in the Performance tab.
 }
 \examples{
-\dontrun{
 shiny::fluidPage(golemstockindices:::mod_overview_ui(id = "overview"))
-}
 }
 \keyword{internal}

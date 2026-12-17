@@ -93,7 +93,9 @@ Choose other moving averages with `averages`, or none with `averages = NULL`. Le
 plot_timeseries(history = spx, averages = c(20, 100), show_drawdown = FALSE)
 ```
 
-`bollinger = TRUE` adds the Bollinger bands around the prices: the 20-day average and two standard deviations of the last 20 closes above and below it. `show_rsi = TRUE` adds a panel under the prices with the 14-day relative strength index, from 0 to 100, with dashed lines at 30 and 70:
+`bollinger = TRUE` adds the Bollinger bands around the prices: the 20-day average and two standard deviations of the last 20 closes above and below it. `show_rsi = TRUE` adds a panel under the prices with the 14-day relative strength index, from 0 to 100, with dashed lines at 30 and 70. With $\bar{c}_{20,t}$ and $\mathrm{sd}_{20,t}$ the average and the standard deviation of the last 20 closes (the standard deviation divides by 20, as Bollinger defined it), and $\bar{u}_t$ and $\bar{d}_t$ the average rise and the average fall of the last 14 days, smoothed as Wilder did:
+
+$$\mathrm{upper}_t = \bar{c}_{20,t} + 2\,\mathrm{sd}_{20,t}, \quad \mathrm{lower}_t = \bar{c}_{20,t} - 2\,\mathrm{sd}_{20,t}, \quad \mathrm{RSI}_t = 100 - \frac{100}{1 + \bar{u}_t / \bar{d}_t}$$
 
 ```{r timeseries-indicators, eval = FALSE}
 plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
@@ -112,6 +114,10 @@ tail(indicators, 3)
 ## Compare indices
 
 To compare several indices, download them together and pass them through `normalize_prices()`. It starts every index at 100 on the first date on which all of them have data, so 150 means the price rose by half since that date:
+
+$$\mathrm{index}_t = 100 \times \frac{\mathrm{close}_t}{\mathrm{close}_{t_0}}$$
+
+where $t_0$ is that first date.
 
 ```{r compare, fig.height = 7}
 history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
@@ -153,7 +159,11 @@ tail(returns, 3)
 plot_returns_calendar(calendar = returns, label = "S&P 500")
 ```
 
-Each month's return is its last close relative to the last close of the month before. The first month and the months still to come are empty.
+Each month's return is its last close relative to the last close of the month before:
+
+$$\mathrm{return}_{\mathrm{month}} = \left(\frac{\mathrm{last\ close\ of\ the\ month}}{\mathrm{last\ close\ of\ the\ month\ before}} - 1\right) \times 100$$
+
+The first month and the months still to come are empty.
 
 ## Dark mode
 

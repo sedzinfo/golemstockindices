@@ -2,20 +2,24 @@
 % Please edit documentation in R/fct_volatility.R
 \name{volatility_level}
 \alias{volatility_level}
-\title{Volatility level from its percentile}
+\title{Describe the level of a volatility}
 \usage{
 volatility_level(percentile)
 }
 \arguments{
-\item{percentile}{Where the volatility falls among all the index's past
-periods of the same length, from 0 to 100.}
+\item{percentile}{where the volatility falls among all the index's past
+periods of the same length, from 0 to 100}
 }
 \value{
-"normal" below the 60th percentile, "elevated" to the 85th, "high"
-to the 95th and "extreme" above it.
+character vector of "normal", "elevated", "high" or "extreme"
 }
 \description{
-Volatility level from its percentile
+Describes a volatility in words, from its percentile.
+}
+\details{
+The cut points of the percentile are 60, 85 and 95, with each upper
+end included: "normal" up to the 60th percentile, "elevated" above it up to
+the 85th, "high" up to the 95th, and "extreme" above it.
 }
 \examples{
 golemstockindices:::volatility_level(percentile = c(40, 70, 90, 99))
