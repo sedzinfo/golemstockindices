@@ -22,7 +22,6 @@ history there is, because the highest close is that of the history you
 pass:
 
 ``` r
-
 library(golemstockindices)
 indices <- get_indices()
 history <- get_history(labels = indices$label, start_date = as.Date("1900-01-01"))
@@ -41,7 +40,6 @@ since the close before, a week, 1, 3, 6 and 9 months, the start of the
 year and a year before, and how far it is below its highest close:
 
 ``` r
-
 overview_summary <- compute_index_summary(history = history)
 columns <- c(
   "label", "date", "close", "day_pct", "ytd_pct", "year_pct",
@@ -49,12 +47,12 @@ columns <- c(
 )
 print(head(overview_summary[, columns]), digits = 3)
 #>            label       date close day_pct ytd_pct year_pct from_high_pct
-#> 1            AEX 2026-12-16  1084 -0.2924  13.974   15.942         -5.32
-#> 2 All Ordinaries 2026-12-17  8862  0.0858  -1.739   -0.137         -6.24
-#> 3        ASX 200 2026-12-17  8724  0.0298   0.116    1.621         -5.90
-#> 4 Athens General 2026-12-16  2401  1.0072  13.213   15.070        -62.22
-#> 5            ATX 2026-12-16  6042 -0.6683  13.434   16.790        -13.84
-#> 6         BEL 20 2026-12-16  6023 -0.3657  18.608   20.206         -4.26
+#> 1            AEX 2026-12-18  1117   1.333  17.387   18.790         -2.48
+#> 2 All Ordinaries 2026-12-18  8931   0.776  -0.976    0.621         -5.51
+#> 3        ASX 200 2026-12-18  8788   0.732   0.849    2.330         -5.21
+#> 4 Athens General 2026-12-18  2475   0.320  16.702   17.828        -61.06
+#> 5            ATX 2026-12-18  6196   0.431  16.323   19.374        -11.64
+#> 6         BEL 20 2026-12-18  6074   0.677  19.608   20.164         -3.45
 ```
 
 With C_T the last close, on day T, and t_k the last day at or before the
@@ -83,16 +81,15 @@ close after the day a year before T:
 (C_T / H - 1) \times 100:
 
 ``` r
-
 trend <- c("label", "streak", "from_average200_pct", "from_low52_pct", "from_high52_pct")
 print(head(overview_summary[, trend]), digits = 3)
 #>            label streak from_average200_pct from_low52_pct from_high52_pct
-#> 1            AEX     -2               0.874          16.63           -5.32
-#> 2 All Ordinaries      1              -1.639           3.62           -6.24
-#> 3        ASX 200      1              -1.169           4.29           -5.90
-#> 4 Athens General      1              -2.541          19.63          -12.32
-#> 5            ATX     -5              -3.777          16.69          -13.84
-#> 6         BEL 20     -5               6.625          22.51           -4.26
+#> 1            AEX      2               3.783          18.62           -2.48
+#> 2 All Ordinaries      2              -0.876           4.42           -5.51
+#> 3        ASX 200      2              -0.451           5.05           -5.21
+#> 4 Athens General      3               0.327          23.32           -9.62
+#> 5            ATX      2              -1.456          19.27          -11.64
+#> 6         BEL 20      2               7.362          23.54           -3.45
 ```
 
 ## Table
@@ -107,7 +104,6 @@ falls and green for rises, each column on its own scale, and the
 distance from the high is red, more strongly the further it is:
 
 ``` r
-
 overview_table(summary = overview_summary, indices = indices, history = history)
 ```
 
@@ -121,14 +117,12 @@ year to date) and `"year"`. The VIX is left out, as its swings of tens
 of percent would squeeze the others. Hover over a bar for the numbers:
 
 ``` r
-
 plot_performance(summary = overview_summary, indices = indices, period = "ytd")
 ```
 
 The other periods work the same way:
 
 ``` r
-
 plot_performance(summary = overview_summary, indices = indices, period = "year")
 plot_performance(summary = overview_summary, indices = indices, period = "month3")
 ```
@@ -142,7 +136,6 @@ the currency, for the title. This chart is not drawn here, to keep the
 page light:
 
 ``` r
-
 dollars <- convert_prices(history = history, to = "USD")
 plot_performance(
   summary = compute_index_summary(history = dollars), indices = indices,
@@ -158,7 +151,6 @@ whether it is open, at lunch or closed, and when that changes. Without
 an argument it judges the present. Here it judges a Monday at 15:00 UTC:
 
 ``` r
-
 status <- compute_market_status(now = as.POSIXct("2026-11-09 15:00", tz = "UTC"))
 cities <- c("New York", "London", "Frankfurt", "Tokyo")
 columns <- c("exchange", "local_time", "state", "text", "hours")
@@ -183,7 +175,6 @@ the table a DT table, so
 saves either as a web page:
 
 ``` r
-
 chart <- plot_performance(summary = overview_summary, indices = indices, period = "ytd", mode = "dark")
 htmlwidgets::saveWidget(chart, "performance.html")
 htmlwidgets::saveWidget(

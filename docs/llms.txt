@@ -86,7 +86,6 @@ installs the packages golemstockindices needs.
 #### From R-universe (recommended)
 
 ``` r
-
 install.packages(
   "golemstockindices",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
@@ -101,7 +100,6 @@ needs.
 #### From GitHub
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("sedzinfo/golemstockindices")
 ```
@@ -114,7 +112,6 @@ has the source tarball and the PDF manual, rebuilt from `main` on every
 change:
 
 ``` r
-
 install.packages("pak")   # once
 pak::pak("url::https://github.com/sedzinfo/golemstockindices/releases/download/latest/golemstockindices_0.1.0.tar.gz")
 ```
@@ -129,7 +126,6 @@ git clone https://github.com/sedzinfo/golemstockindices.git
 ```
 
 ``` r
-
 install.packages("pak")   # once
 pak::local_install("path/to/golemstockindices")
 ```
@@ -141,7 +137,6 @@ pak::local_install("path/to/golemstockindices")
 Launch the Shiny app with just two lines of code:
 
 ``` r
-
 library(golemstockindices)
 run_app()
 ```
@@ -158,7 +153,6 @@ The data, calculations and charts of the app are also available as
 functions, for scripts and R Markdown reports:
 
 ``` r
-
 library(golemstockindices)
 
 # the indices, and where each stands
@@ -448,26 +442,26 @@ golem, and shares its analysis code with
 [golemcrypto](https://github.com/sedzinfo/golemcrypto), adapted to
 trading days:
 
-| File | Contents |
-|----|----|
-| `R/run_app.R` | [`run_app()`](https://sedzinfo.github.io/golemstockindices/reference/run_app.md), which starts the app |
-| `R/app_ui.R`, `R/app_server.R` | The page layout and the server, which connect the modules |
-| `R/mod_*.R` | One Shiny module per tab |
-| `R/fct_data.R` | The indices, and the downloads from Yahoo Finance with their cache |
-| `R/fct_calc.R` | Calculations: normalized prices, monthly returns, and where each index stands |
-| `R/fct_seasonality.R` | The returns by day, week, month and year of the presidential cycle, and their text |
-| `R/fct_volatility.R` | The volatility analysis, with its GARCH model, forecast and value at risk, and its text |
-| `R/fct_drawdown.R` | The falls from the all-time high and their text |
-| `R/fct_currency.R` | The exchange rates and the conversion of prices |
-| `R/fct_markets.R` | Which exchanges are open, and the strip and table of them |
-| `R/fct_plots.R` | The plotly charts and the tables |
-| `R/utils_helpers.R` | Colors, light/dark mode helpers and the summary cards |
-| `R/utils_analytics.R` | `shared_css()` for the shared stylesheet, and the cookie banner and Google Analytics |
-| `R/utils_download.R` | The CSV download buttons |
-| `R/app_config.R` | Paths inside the installed package |
-| `inst/app/www/` | Favicon, styles and the keep-alive script |
-| `inst/app/about.md` | The text of the About tab |
-| `tests/testthat/` | Tests, which run offline on small sample data |
+| File                           | Contents                                                                                               |
+|--------------------------------|--------------------------------------------------------------------------------------------------------|
+| `R/run_app.R`                  | [`run_app()`](https://sedzinfo.github.io/golemstockindices/reference/run_app.md), which starts the app |
+| `R/app_ui.R`, `R/app_server.R` | The page layout and the server, which connect the modules                                              |
+| `R/mod_*.R`                    | One Shiny module per tab                                                                               |
+| `R/fct_data.R`                 | The indices, and the downloads from Yahoo Finance with their cache                                     |
+| `R/fct_calc.R`                 | Calculations: normalized prices, monthly returns, and where each index stands                          |
+| `R/fct_seasonality.R`          | The returns by day, week, month and year of the presidential cycle, and their text                     |
+| `R/fct_volatility.R`           | The volatility analysis, with its GARCH model, forecast and value at risk, and its text                |
+| `R/fct_drawdown.R`             | The falls from the all-time high and their text                                                        |
+| `R/fct_currency.R`             | The exchange rates and the conversion of prices                                                        |
+| `R/fct_markets.R`              | Which exchanges are open, and the strip and table of them                                              |
+| `R/fct_plots.R`                | The plotly charts and the tables                                                                       |
+| `R/utils_helpers.R`            | Colors, light/dark mode helpers and the summary cards                                                  |
+| `R/utils_analytics.R`          | `shared_css()` for the shared stylesheet, and the cookie banner and Google Analytics                   |
+| `R/utils_download.R`           | The CSV download buttons                                                                               |
+| `R/app_config.R`               | Paths inside the installed package                                                                     |
+| `inst/app/www/`                | Favicon, styles and the keep-alive script                                                              |
+| `inst/app/about.md`            | The text of the About tab                                                                              |
+| `tests/testthat/`              | Tests, which run offline on small sample data                                                          |
 
 Run the tests with
 [`devtools::test()`](https://devtools.r-lib.org/reference/test.html),

@@ -17,14 +17,12 @@ shows the table and the chart that put all the indices side by side.
 ## Install and load the package
 
 ``` r
-
 install.packages("golemstockindices",
   repos = c("https://sedzinfo.r-universe.dev", "https://cloud.r-project.org")
 )
 ```
 
 ``` r
-
 library(golemstockindices)
 ```
 
@@ -38,7 +36,6 @@ lists them, with the `label` of each, its `region`, the `currency` of
 the shares in it and its `type`:
 
 ``` r
-
 indices <- get_indices()
 table(indices$region)
 #> 
@@ -68,16 +65,15 @@ a year ago by default. They are in index points, and there is a row per
 day on which the exchange traded:
 
 ``` r
-
 spx <- get_history(labels = "S&P 500", start_date = as.Date("1990-01-01"))
 tail(spx[, c("label", "timestamp", "open", "high", "low", "close", "volume")])
 #>        label  timestamp    open    high     low   close     volume
-#> 9303 S&P 500 2026-12-09 7239.39 7287.51 7157.31 7258.07 5412050000
-#> 9304 S&P 500 2026-12-10 7206.08 7266.13 7038.67 7046.57 5421020000
 #> 9305 S&P 500 2026-12-11 7035.73 7124.74 7029.13 7066.17 6409710000
 #> 9306 S&P 500 2026-12-14 7081.46 7126.60 6983.69 6984.58 5560250000
 #> 9307 S&P 500 2026-12-15 7019.08 7025.14 6893.32 6893.46 5800150000
 #> 9308 S&P 500 2026-12-16 6929.51 6993.77 6885.91 6974.08 6076920000
+#> 9309 S&P 500 2026-12-17 7055.47 7198.50 7055.47 7196.60 5906370000
+#> 9310 S&P 500 2026-12-18 7199.26 7317.13 7181.06 7301.33 8882850000
 ```
 
 Each index’s prices are kept on disk between R sessions. Once they are
@@ -94,7 +90,6 @@ averages. The smaller charts underneath show the trading volume and the
 drawdown: how far the price is below its all-time high so far.
 
 ``` r
-
 plot_timeseries(history = spx)
 ```
 
@@ -114,7 +109,6 @@ Choose other moving averages with `averages`, or none with
 is not drawn here, to keep the page light:
 
 ``` r
-
 plot_timeseries(history = spx, averages = c(20, 100), show_drawdown = FALSE)
 ```
 
@@ -133,7 +127,6 @@ Wilder did:
 \mathrm{RSI}\_t = 100 - \frac{100}{1 + \bar{u}\_t / \bar{d}\_t}
 
 ``` r
-
 plot_timeseries(history = spx, bollinger = TRUE, show_rsi = TRUE)
 ```
 
@@ -143,16 +136,15 @@ and
 calculate them, for your own charts or tables:
 
 ``` r
-
 indicators <- data.frame(
   date = spx$timestamp, close = spx$close,
   compute_bollinger_bands(close = spx$close), rsi = compute_rsi(close = spx$close)
 )
 tail(indicators, 3)
 #>            date   close   middle    upper    lower      rsi
-#> 9306 2026-12-14 6984.58 7238.688 7520.697 6956.678 33.95499
-#> 9307 2026-12-15 6893.46 7212.531 7519.613 6905.449 31.13452
 #> 9308 2026-12-16 6974.08 7194.209 7512.095 6876.322 36.18523
+#> 9309 2026-12-17 7196.60 7187.857 7500.173 6875.541 47.60702
+#> 9310 2026-12-18 7301.33 7194.132 7510.249 6878.015 51.96474
 ```
 
 ## Compare indices
@@ -168,17 +160,16 @@ data, so 150 means the price rose by half since that date:
 where t_0 is that first date.
 
 ``` r
-
 history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
 prices <- compute_normalized_prices(history = history)
 tail(prices[, c("label", "timestamp", "close", "index")])
 #>       label  timestamp   close    index
-#> 739 S&P 500 2026-12-09 7258.07 107.9840
-#> 740 S&P 500 2026-12-10 7046.57 104.8374
-#> 741 S&P 500 2026-12-11 7066.17 105.1290
-#> 742 S&P 500 2026-12-14 6984.58 103.9151
-#> 743 S&P 500 2026-12-15 6893.46 102.5594
-#> 744 S&P 500 2026-12-16 6974.08 103.7589
+#> 735 S&P 500 2026-12-11 7066.17 102.7285
+#> 736 S&P 500 2026-12-14 6984.58 101.5423
+#> 737 S&P 500 2026-12-15 6893.46 100.2176
+#> 738 S&P 500 2026-12-16 6974.08 101.3897
+#> 739 S&P 500 2026-12-17 7196.60 104.6247
+#> 740 S&P 500 2026-12-18 7301.33 106.1473
 plot_compare(prices = prices)
 ```
 
@@ -198,7 +189,6 @@ than the base since then, below it worse. Tell
 the base, for the title and a dashed line at 100:
 
 ``` r
-
 plot_compare(prices = compute_relative_prices(prices = prices, base = "S&P 500"), base = "S&P 500")
 ```
 
@@ -219,7 +209,6 @@ and tell
 the currency, for the title:
 
 ``` r
-
 euros <- convert_prices(history = history, to = "EUR")
 plot_compare(prices = compute_normalized_prices(history = euros), currency = "EUR")
 ```
@@ -237,13 +226,12 @@ per year and a column per month.
 draws it as a heatmap, from red for falls to green for rises:
 
 ``` r
-
 returns <- compute_monthly_returns(history = spx)
 tail(returns, 3)
 #>       Jan   Feb   Mar   Apr  May   Jun   Jul  Aug   Sep   Oct   Nov   Dec
 #> 2024 1.59  5.17  3.10 -4.16 4.80  3.47  1.13 2.28  2.02 -0.99  5.73 -2.50
 #> 2025 2.70 -1.42 -5.75 -0.76 6.15  4.96  2.17 1.91  3.53  2.27  0.13 -0.05
-#> 2026 1.37 -0.87 -5.09 10.42 5.15 -1.06 -0.13 2.62 -0.45 -0.93 -3.10 -5.05
+#> 2026 1.37 -0.87 -5.09 10.42 5.15 -1.06 -0.13 2.62 -0.45 -0.93 -3.10 -0.59
 plot_returns_calendar(calendar = returns, label = "S&P 500")
 ```
 
@@ -264,7 +252,6 @@ background. On this page, which is light, its text would not show, so
 the code is not run here:
 
 ``` r
-
 plot_timeseries(history = spx, mode = "dark")
 ```
 
@@ -275,7 +262,6 @@ htmlwidgets packages work on them. To save a chart as a web page that
 opens in any browser:
 
 ``` r
-
 chart <- plot_compare(prices = prices)
 htmlwidgets::saveWidget(chart, "compare.html")
 ```
@@ -283,7 +269,6 @@ htmlwidgets::saveWidget(chart, "compare.html")
 To change the layout, for example to add a title:
 
 ``` r
-
 plotly::layout(chart,
   title = "The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year"
 )

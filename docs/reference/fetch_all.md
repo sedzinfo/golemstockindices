@@ -31,5 +31,5 @@ take about as long as the slowest few instead of the sum of all of them.
 # offline, each element holds the error message
 answers <- golemstockindices:::fetch_all(urls = c("https://example.com", "https://example.org"))
 vapply(answers, function(answer) names(answer)[1], "")
-#> [1] "error"       "status_code"
+#> [1] "status_code" "status_code"
 ```

@@ -38,12 +38,12 @@ history <- data.frame(
 )
 golemstockindices:::forecast_text(analysis = compute_volatility_analysis(history = history), p_text = format)
 #> $headline
-#> [1] "Expected move on 18 Dec (95% range): −2.1% to +2.1%"
+#> [1] "Expected move on 21 Dec (95% range): −2.0% to +2.1%"
 #> 
 #> $points
-#> [1] "Over the next 5 trading days, to 24 Dec (95% range): −4.5% to +4.8%, a close between 112.96 and 123.98."                                             
-#> [2] "The model expects the volatility on 18 Dec to be close to its long-run level of the last 4 years."                                                   
-#> [3] "Value at risk: on 1 day in 20, the loss on 18 Dec would exceed 1.7%, and average 2.2% on those days (the 95% VaR and expected shortfall)."           
+#> [1] "Over the next 5 trading days, to 25 Dec (95% range): −4.5% to +4.8%, a close between 114.01 and 125.06."                                             
+#> [2] "The model expects the volatility on 21 Dec to be close to its long-run level of the last 4 years."                                                   
+#> [3] "Value at risk: on 1 day in 20, the loss on 21 Dec would exceed 1.7%, and average 2.2% on those days (the 95% VaR and expected shortfall)."           
 #> [4] "In the last year, the worst 5% of trading days lost at least 1.7%, and 2.2% on average."                                                             
 #> [5] "Check: losses beyond the model's daily VaR came on 13 of the last 252 trading days (5.2%), in line with the 5% expected (Kupiec test p = 0.9084112)."
 #> 

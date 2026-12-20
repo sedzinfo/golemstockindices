@@ -17,7 +17,6 @@ shows how to find indices and download their prices. This page uses the
 S&P 500 since 1950.
 
 ``` r
-
 library(golemstockindices)
 spx <- get_history(labels = "S&P 500", start_date = as.Date("1950-01-01"))
 ```
@@ -41,21 +40,20 @@ on the variance before it:
 \quad e_t = r_t - \mu
 
 ``` r
-
 analysis <- compute_volatility_analysis(history = spx)
 text <- volatility_text(analysis = analysis)
 text$month$headline
 #> [1] "Volatility of the last 21 trading days: extreme"
 writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
-#> - 27.4% a year, against 13.8% in the year before and a median of
-#>   11.5% for all 21-day periods since 1950: the 95th percentile.
-#> - Its variance is 4.0 times that of the year before, significant in
+#> - 30.2% a year, against 13.8% in the year before and a median of
+#>   11.5% for all 21-day periods since 1950: the 97th percentile.
+#> - Its variance is 4.8 times that of the year before, significant in
 #>   both tests: the whole month was rougher.
 #> - The largest day, 23 Nov (+4.73%), was 5.3 standard deviations of
 #>   the year before: rare, as days that large come about once every 2.3
 #>   years.
-#> - The return of the 21 trading days, −6.0%, is in the 6th percentile
-#>   of all 21-day periods: a weak month.
+#> - The return of the 21 trading days, −0.3%, is in the 35th percentile
+#>   of all 21-day periods: an ordinary month.
 ```
 
 [`volatility_text()`](https://sedzinfo.github.io/golemstockindices/reference/volatility_text.md)
@@ -65,14 +63,13 @@ sentences. The numbers behind the sentences are in the analysis, such as
 the forecast ranges of the next closes:
 
 ``` r
-
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-12-17 1.262710 6807.184 6929.874 6981.053 7032.611 7159.364
-#> 2 2026-12-18 1.245280 6745.576 6913.962 6987.635 7062.066 7238.829
-#> 3 2026-12-21 1.228664 6702.166 6903.242 6994.130 7085.314 7299.167
-#> 4 2026-12-22 1.212829 6665.753 6897.948 7001.968 7107.143 7351.367
-#> 5 2026-12-23 1.197748 6636.314 6893.100 7009.508 7125.092 7399.239
+#> 1 2026-12-21 1.476844 7096.131 7245.802 7308.603 7371.948 7527.436
+#> 2 2026-12-22 1.450048 7023.431 7225.138 7315.375 7406.649 7622.859
+#> 3 2026-12-23 1.424377 6970.882 7211.767 7322.189 7433.486 7696.593
+#> 4 2026-12-24 1.399793 6927.605 7204.410 7330.273 7457.941 7761.767
+#> 5 2026-12-25 1.376261 6886.572 7197.270 7338.411 7479.660 7814.934
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)
@@ -85,7 +82,6 @@ draws three panels:
 - the last 21 closes, followed by the forecast.
 
 ``` r
-
 plot_volatility(analysis = analysis)
 ```
 
@@ -97,7 +93,6 @@ The ranges start from the last close. Hover over the median line for the
 ranges of a day:
 
 ``` r
-
 plot_forecast(analysis = analysis)
 ```
 
@@ -114,12 +109,11 @@ change the periods. For example, `month_days = 5` and `recent_days = 1`
 ask about the last week and the last day:
 
 ``` r
-
 week <- compute_volatility_analysis(history = spx, month_days = 5, recent_days = 1)
 volatility_text(analysis = week)$month$headline
-#> [1] "Volatility of the last 5 trading days: high"
+#> [1] "Volatility of the last 5 trading days: extreme"
 volatility_text(analysis = week)$recent$headline
-#> [1] "Last day, 16 Dec: +1.2%, a normal rise"
+#> [1] "Last day, 18 Dec: +1.5%, a normal rise"
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)
@@ -132,7 +126,6 @@ with `forecast_days` and `level`. For example, the next 10 trading days
 with 90% ranges, after the last 60 closes:
 
 ``` r
-
 ten_days <- compute_volatility_analysis(history = spx, forecast_days = 10, level = 0.9)
 plot_forecast(analysis = ten_days, context_days = 60)
 ```
@@ -148,19 +141,18 @@ fall of a day is its distance below the highest close so far:
 \mathrm{close}\_s} - 1\right) \times 100
 
 ``` r
-
 falls <- compute_drawdown_analysis(history = spx)
 now <- drawdown_text(analysis = falls)$now
 now$headline
-#> [1] "Now: −10.8% from the all-time high, in its 22nd deepest fall"
+#> [1] "Now: −6.6% from the all-time high, in its 22nd deepest fall"
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
-#> - The all-time high: 7,818.93 on 6 Oct 2026, 71 days ago. The lowest
+#> - The all-time high: 7,818.93 on 6 Oct 2026, 73 days ago. The lowest
 #>   close since: 6,893.46 on 15 Dec 2026, −11.8%.
-#> - Back to the high takes a rise of +12.1% from the last close of
-#>   6,974.08.
+#> - Back to the high takes a rise of +7.1% from the last close of
+#>   7,301.33.
 #> - Earlier falls as deep as −11.8% or deeper: 21. They got back to
 #>   their high 102 to 2,744 days (median 469) after the peak, and 32 to
-#>   2,114 days (median 178) after the trough. This fall has lasted 71
+#>   2,114 days (median 178) after the trough. This fall has lasted 73
 #>   days so far.
 ```
 
@@ -168,7 +160,6 @@ The falls are in `falls$episodes`, the deepest first. A fall that has
 not gotten back to its high yet is marked `ongoing`:
 
 ``` r
-
 columns <- c(
   "peak_date", "trough_date", "depth_pct",
   "recovery_date", "days_total", "ongoing"
@@ -189,7 +180,6 @@ it the drawdown. The falls are shaded from their peak to their recovery,
 the current one in amber, and their troughs are numbered by depth:
 
 ``` r
-
 plot_drawdowns(analysis = falls)
 ```
 
@@ -197,7 +187,6 @@ plot_drawdowns(analysis = falls)
 shows the same falls as a sortable table:
 
 ``` r
-
 drawdown_table(analysis = falls)
 ```
 
@@ -239,7 +228,6 @@ correction for tied ranks, which the test also makes):
 H = \frac{12}{N(N+1)} \sum\_{i=1}^{k} \frac{R_i^2}{n_i} - 3(N+1)
 
 ``` r
-
 months <- compute_seasonality_analysis(history = spx, period = "month")
 text <- seasonality_text(analysis = months)
 text$groups$headline
@@ -257,7 +245,6 @@ under it the share of returns above 0. Hover over a bar for all the
 numbers of its group:
 
 ``` r
-
 plot_seasonality(analysis = months)
 ```
 
@@ -265,14 +252,12 @@ plot_seasonality(analysis = months)
 shows the numbers as a table:
 
 ``` r
-
 seasonality_table(analysis = months)
 ```
 
 The other periods work the same way, for example the days of the week:
 
 ``` r
-
 plot_seasonality(analysis = compute_seasonality_analysis(history = spx, period = "day"))
 ```
 
@@ -280,7 +265,6 @@ and the calendar effects, for example the turn of the month, whose two
 groups are the days of the turn and the rest of the month:
 
 ``` r
-
 turn <- compute_seasonality_analysis(history = spx, period = "turn")
 seasonality_text(analysis = turn)$groups$headline
 #> [1] "Turn of the month: mean +0.11% a day; rest of the month: +0.02%"
@@ -297,7 +281,6 @@ tables, so
 saves any of them as a web page:
 
 ``` r
-
 htmlwidgets::saveWidget(plot_drawdowns(analysis = falls), "drawdowns.html")
 htmlwidgets::saveWidget(drawdown_table(analysis = falls), "drawdowns_table.html")
 ```
