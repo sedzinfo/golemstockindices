@@ -58,7 +58,10 @@ compute_normalized_prices <- function(history) {
 #'   timestamp = rep(as.Date("2024-01-01") + 0:2, 2),
 #'   close = c(10, 11, 12, 200, 180, 220)
 #' )
-#' compute_relative_prices(prices = compute_normalized_prices(history = history), base = "Beta (B)")
+#' compute_relative_prices(
+#'   prices = compute_normalized_prices(history = history),
+#'   base = "Beta (B)"
+#' )
 compute_relative_prices <- function(prices, base) {
   if (!base %in% prices$label) stop("base must be one of the indices of prices", call. = FALSE)
   base_prices <- prices[prices$label == base, ]
@@ -247,8 +250,14 @@ compute_drawdown <- function(close) {
 #' @return dates, as many as `date`
 #' @keywords internal
 #' @examples
-#' golemstockindices:::compute_months_back(date = as.Date(c("2025-03-31", "2025-05-15")), n = 1)
-#' golemstockindices:::compute_months_back(date = as.Date("2024-02-29"), n = 12)
+#' golemstockindices:::compute_months_back(
+#'   date = as.Date(c("2025-03-31", "2025-05-15")),
+#'   n = 1
+#' )
+#' golemstockindices:::compute_months_back(
+#'   date = as.Date("2024-02-29"),
+#'   n = 12
+#' )
 compute_months_back <- function(date, n) {
   day <- as.POSIXlt(date)
   # months since January 1900, the origin of the years of POSIXlt
@@ -322,7 +331,9 @@ compute_streak <- function(close) {
 #' @examples
 #' history <- data.frame(
 #'   label = "Alpha",
-#'   timestamp = as.Date(c("2024-12-31", "2025-06-30", "2025-12-31", "2026-01-02", "2026-01-05")),
+#'   timestamp = as.Date(
+#'     c("2024-12-31", "2025-06-30", "2025-12-31", "2026-01-02", "2026-01-05")
+#'   ),
 #'   close = c(100, 150, 120, 126, 132)
 #' )
 #' compute_index_summary(history = history)
@@ -394,11 +405,23 @@ performance_periods <- c("day", "week", "month", "month3", "month6", "month9", "
 #' @keywords internal
 #' @examples
 #' index_changes <- data.frame(
-#'   label = c("S&P 500", "DAX", "VIX"), date = as.Date("2026-11-06"), close = c(6700, 23500, 19),
-#'   day_pct = c(0.4, -0.8, 5), week_pct = 1, month_pct = 2, month3_pct = 4, month6_pct = 8,
-#'   month9_pct = 12, ytd_pct = c(14, 18, -10), year_pct = 15
+#'   label = c("S&P 500", "DAX", "VIX"),
+#'   date = as.Date("2026-11-06"),
+#'   close = c(6700, 23500, 19),
+#'   day_pct = c(0.4, -0.8, 5),
+#'   week_pct = 1,
+#'   month_pct = 2,
+#'   month3_pct = 4,
+#'   month6_pct = 8,
+#'   month9_pct = 12,
+#'   ytd_pct = c(14, 18, -10),
+#'   year_pct = 15
 #' )
-#' golemstockindices:::compute_performance(summary = index_changes, indices = get_indices(), period = "day")
+#' golemstockindices:::compute_performance(
+#'   summary = index_changes,
+#'   indices = get_indices(),
+#'   period = "day"
+#' )
 compute_performance <- function(summary, indices, period = performance_periods, currency = "local") {
   period <- match.arg(period)
   shares <- indices[!is.na(indices$currency), c("label", "region", "currency", "type")]

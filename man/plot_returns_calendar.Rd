@@ -39,5 +39,8 @@ history <- data.frame(
   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-plot_returns_calendar(calendar = compute_monthly_returns(history = history), label = "S&P 500")
+plot_returns_calendar(
+  calendar = compute_monthly_returns(history = history),
+  label = "S&P 500"
+)
 }

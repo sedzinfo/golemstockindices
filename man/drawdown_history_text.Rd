@@ -21,6 +21,8 @@ history <- data.frame(
   timestamp = as.Date("2026-01-01") + 0:10,
   close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
 )
-golemstockindices:::drawdown_history_text(analysis = compute_drawdown_analysis(history = history))
+golemstockindices:::drawdown_history_text(
+  analysis = compute_drawdown_analysis(history = history)
+)
 }
 \keyword{internal}

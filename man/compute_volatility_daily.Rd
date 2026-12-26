@@ -31,6 +31,9 @@ history <- data.frame(
   low = close * 0.99, close = close, volume = 1e6
 )
 analysis <- compute_volatility_analysis(history = history)
-utils::tail(golemstockindices:::compute_volatility_daily(analysis = analysis), 10)
+utils::tail(
+  golemstockindices:::compute_volatility_daily(analysis = analysis),
+  10
+)
 }
 \keyword{internal}

@@ -29,6 +29,9 @@ history <- data.frame(
   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-golemstockindices:::forecast_text(analysis = compute_volatility_analysis(history = history), p_text = format)
+golemstockindices:::forecast_text(
+  analysis = compute_volatility_analysis(history = history),
+  p_text = format
+)
 }
 \keyword{internal}

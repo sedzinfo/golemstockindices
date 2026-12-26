@@ -49,12 +49,19 @@ over weeks and months this matters little.
 }
 \examples{
 history <- data.frame(
-  label = "Nikkei 225", timestamp = as.Date(c("2024-01-04", "2024-01-05")),
-  open = 33000, high = 33500, low = 32800, close = c(33288, 33377), volume = 0
+  label = "Nikkei 225",
+  timestamp = as.Date(c("2024-01-04", "2024-01-05")),
+  open = 33000,
+  high = 33500,
+  low = 32800,
+  close = c(33288, 33377),
+  volume = 0
 )
 rates <- data.frame(
   currency = c("JPY", "JPY", "EUR", "EUR"),
-  timestamp = as.Date(c("2024-01-04", "2024-01-05", "2024-01-04", "2024-01-05")),
+  timestamp = as.Date(
+    c("2024-01-04", "2024-01-05", "2024-01-04", "2024-01-05")
+  ),
   per_usd = c(144.6, 144.6, 0.913, 0.915)
 )
 convert_prices(history = history, to = "USD", rates = rates)
@@ -62,11 +69,17 @@ convert_prices(history = history, to = "EUR", rates = rates)
 # downloads from Yahoo Finance, kept in a temporary folder
 # the S&P 500 and the DAX in euros, each starting at 100
 options(stockindices.cache_dir = tempfile())
-history <- get_history(labels = c("S&P 500", "DAX"), start_date = as.Date("2020-01-01"))
+history <- get_history(
+  labels = c("S&P 500", "DAX"),
+  start_date = as.Date("2020-01-01")
+)
 if (!is.null(history)) {
   euros <- convert_prices(history = history, to = "EUR")
   if (nrow(euros) > 0) {
-    plot_compare(prices = compute_normalized_prices(history = euros), currency = "EUR")
+    plot_compare(
+      prices = compute_normalized_prices(history = euros),
+      currency = "EUR"
+    )
   }
 }
 }

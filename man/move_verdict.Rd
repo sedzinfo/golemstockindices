@@ -31,6 +31,9 @@ a year;
 }
 }
 \examples{
-golemstockindices:::move_verdict(one_in_days = c(12, 400, 5000), up = c(TRUE, FALSE, FALSE))
+golemstockindices:::move_verdict(
+  one_in_days = c(12, 400, 5000),
+  up = c(TRUE, FALSE, FALSE)
+)
 }
 \keyword{internal}

@@ -34,10 +34,22 @@ the indices without the change, such as those younger than the period.
 }
 \examples{
 index_changes <- data.frame(
-  label = c("S&P 500", "DAX", "VIX"), date = as.Date("2026-11-06"), close = c(6700, 23500, 19),
-  day_pct = c(0.4, -0.8, 5), week_pct = 1, month_pct = 2, month3_pct = 4, month6_pct = 8,
-  month9_pct = 12, ytd_pct = c(14, 18, -10), year_pct = 15
+  label = c("S&P 500", "DAX", "VIX"),
+  date = as.Date("2026-11-06"),
+  close = c(6700, 23500, 19),
+  day_pct = c(0.4, -0.8, 5),
+  week_pct = 1,
+  month_pct = 2,
+  month3_pct = 4,
+  month6_pct = 8,
+  month9_pct = 12,
+  ytd_pct = c(14, 18, -10),
+  year_pct = 15
 )
-golemstockindices:::compute_performance(summary = index_changes, indices = get_indices(), period = "day")
+golemstockindices:::compute_performance(
+  summary = index_changes,
+  indices = get_indices(),
+  period = "day"
+)
 }
 \keyword{internal}

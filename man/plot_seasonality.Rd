@@ -34,6 +34,12 @@ history <- data.frame(
   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-plot_seasonality(analysis = compute_seasonality_analysis(history = history, period = "month"))
-plot_seasonality(analysis = compute_seasonality_analysis(history = history, period = "day"), mode = "dark")
+plot_seasonality(analysis = compute_seasonality_analysis(
+  history = history,
+  period = "month"
+))
+plot_seasonality(
+  analysis = compute_seasonality_analysis(history = history, period = "day"),
+  mode = "dark"
+)
 }

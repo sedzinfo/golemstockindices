@@ -25,6 +25,8 @@ week is
 \deqn{w = \left\lfloor \frac{d_T}{7} \right\rfloor + 1}
 }
 \examples{
-golemstockindices:::compute_iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+golemstockindices:::compute_iso_week(
+  date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30"))
+)
 }
 \keyword{internal}

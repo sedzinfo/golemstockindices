@@ -78,10 +78,15 @@ mod_timeseries_ui <- function(id, indices) {
 #' @examplesIf interactive()
 #' indices <- get_indices()
 #' shiny::runApp(shiny::shinyApp(
-#'   ui = bslib::page_fluid(golemstockindices:::mod_timeseries_ui(id = "timeseries", indices = indices)),
+#'   ui = bslib::page_fluid(golemstockindices:::mod_timeseries_ui(
+#'     id = "timeseries",
+#'     indices = indices
+#'   )),
 #'   server = function(input, output, session) {
 #'     history <- golemstockindices:::mod_timeseries_server(
-#'       id = "timeseries", indices = indices, dark_mode = shiny::reactive("light")
+#'       id = "timeseries",
+#'       indices = indices,
+#'       dark_mode = shiny::reactive("light")
 #'     )
 #'   }
 #' ))

@@ -37,7 +37,9 @@ history <- data.frame(
   low = close * 0.99, close = close, volume = 1e6
 )
 shiny::runApp(shiny::shinyApp(
-  ui = bslib::page_fluid(golemstockindices:::mod_returns_calendar_ui(id = "returns_calendar")),
+  ui = bslib::page_fluid(
+    golemstockindices:::mod_returns_calendar_ui(id = "returns_calendar")
+  ),
   server = function(input, output, session) {
     golemstockindices:::mod_returns_calendar_server(
       id = "returns_calendar", history = shiny::reactive(history),

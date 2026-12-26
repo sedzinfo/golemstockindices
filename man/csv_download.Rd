@@ -24,8 +24,12 @@ and written with \code{\link[utils:write.csv]{utils::write.csv()}} without row n
 \code{\link[shiny:req]{shiny::req()}} or \code{\link[shiny:validate]{shiny::validate()}}, the download fails and the app keeps running.
 }
 \examples{
-# in a module server, assign it to an output, with downloadButton(ns("csv"), "CSV") in its UI
-handler <- golemstockindices:::csv_download(data = function() head(mtcars), stem = "cars")
+# in a module server, assign it to an output, with
+# downloadButton(ns("csv"), "CSV") in its UI
+handler <- golemstockindices:::csv_download(
+  data = function() head(mtcars),
+  stem = "cars"
+)
 class(handler)
 }
 \keyword{internal}

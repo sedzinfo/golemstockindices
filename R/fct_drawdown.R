@@ -275,7 +275,9 @@ drawdown_text <- function(analysis) {
 #'   timestamp = as.Date("2026-01-01") + 0:10,
 #'   close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
 #' )
-#' golemstockindices:::drawdown_now_text(analysis = compute_drawdown_analysis(history = history))
+#' golemstockindices:::drawdown_now_text(
+#'   analysis = compute_drawdown_analysis(history = history)
+#' )
 drawdown_now_text <- function(analysis) {
   now <- analysis$now
   depth <- analysis$min_depth
@@ -342,7 +344,9 @@ drawdown_now_text <- function(analysis) {
 #'   timestamp = as.Date("2026-01-01") + 0:10,
 #'   close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
 #' )
-#' golemstockindices:::drawdown_history_text(analysis = compute_drawdown_analysis(history = history))
+#' golemstockindices:::drawdown_history_text(
+#'   analysis = compute_drawdown_analysis(history = history)
+#' )
 drawdown_history_text <- function(analysis) {
   episodes <- analysis$episodes
   depth <- analysis$min_depth
@@ -401,7 +405,9 @@ drawdown_history_text <- function(analysis) {
 #'   timestamp = as.Date("2026-01-01") + 0:10,
 #'   close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
 #' )
-#' golemstockindices:::compute_drawdown_falls(analysis = compute_drawdown_analysis(history = history))
+#' golemstockindices:::compute_drawdown_falls(
+#'   analysis = compute_drawdown_analysis(history = history)
+#' )
 compute_drawdown_falls <- function(analysis) {
   episodes <- analysis$episodes
   names(episodes)[names(episodes) == "depth_pct"] <- "fall_pct"

@@ -19,7 +19,9 @@
 #' @importFrom shinycssloaders withSpinner
 #' @keywords internal
 #' @examples
-#' shiny::fluidPage(golemstockindices:::mod_compare_ui(id = "compare", indices = get_indices()))
+#' shiny::fluidPage(
+#'   golemstockindices:::mod_compare_ui(id = "compare", indices = get_indices())
+#' )
 mod_compare_ui <- function(id, indices, selected = c("S&P 500", "Euro Stoxx 50", "Nikkei 225")) {
   ns <- NS(id)
   page <- tagList(
@@ -77,7 +79,9 @@ mod_compare_ui <- function(id, indices, selected = c("S&P 500", "Euro Stoxx 50",
 #' @examplesIf interactive()
 #' indices <- get_indices()
 #' shiny::runApp(shiny::shinyApp(
-#'   ui = bslib::page_fluid(golemstockindices:::mod_compare_ui(id = "compare", indices = indices)),
+#'   ui = bslib::page_fluid(
+#'     golemstockindices:::mod_compare_ui(id = "compare", indices = indices)
+#'   ),
 #'   server = function(input, output, session) {
 #'     golemstockindices:::mod_compare_server(
 #'       id = "compare", indices = indices, dark_mode = shiny::reactive("light")

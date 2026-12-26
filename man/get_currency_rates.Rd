@@ -27,7 +27,8 @@ markets are closed and Yahoo Finance has a few stray ones, are left out, and so 
 from the rates around them (see \code{\link[=compute_bad_rates]{compute_bad_rates()}}).
 }
 \examples{
-# downloads from Yahoo Finance, kept in a temporary folder; no rows when offline
+# downloads from Yahoo Finance, kept in a temporary folder;
+# no rows when offline
 options(stockindices.cache_dir = tempfile())
 head(golemstockindices:::get_currency_rates(currencies = "EUR"))
 }

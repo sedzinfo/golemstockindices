@@ -29,6 +29,9 @@ so that the 11 intervals are 5 reds, the interval around the middle with no colo
 greens.
 }
 \examples{
-golemstockindices:::generate_shade_interval(values = c(-3, 1, 2.5), middle = 0)
+golemstockindices:::generate_shade_interval(
+  values = c(-3, 1, 2.5),
+  middle = 0
+)
 }
 \keyword{internal}

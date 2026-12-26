@@ -67,7 +67,11 @@ history <- data.frame(
 )
 plot_timeseries(history = history)
 # shorter averages, and no drawdown chart
-plot_timeseries(history = history, averages = c(20, 100), show_drawdown = FALSE)
+plot_timeseries(
+  history = history,
+  averages = c(20, 100),
+  show_drawdown = FALSE
+)
 # with the Bollinger bands and the RSI
 plot_timeseries(history = history, bollinger = TRUE, show_rsi = TRUE)
 }

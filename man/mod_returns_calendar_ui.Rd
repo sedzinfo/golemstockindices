@@ -20,6 +20,8 @@ of the index selected in the Timeseries tab.
 The download button saves the monthly returns as CSV.
 }
 \examples{
-shiny::fluidPage(golemstockindices:::mod_returns_calendar_ui(id = "returns_calendar"))
+shiny::fluidPage(
+  golemstockindices:::mod_returns_calendar_ui(id = "returns_calendar")
+)
 }
 \keyword{internal}

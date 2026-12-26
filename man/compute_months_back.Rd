@@ -23,7 +23,13 @@ A month before 31 March is 28 February (29 in a leap year), where
 February.
 }
 \examples{
-golemstockindices:::compute_months_back(date = as.Date(c("2025-03-31", "2025-05-15")), n = 1)
-golemstockindices:::compute_months_back(date = as.Date("2024-02-29"), n = 12)
+golemstockindices:::compute_months_back(
+  date = as.Date(c("2025-03-31", "2025-05-15")),
+  n = 1
+)
+golemstockindices:::compute_months_back(
+  date = as.Date("2024-02-29"),
+  n = 12
+)
 }
 \keyword{internal}

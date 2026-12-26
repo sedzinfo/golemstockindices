@@ -34,10 +34,15 @@ has the columns \code{date}, \code{label}, \code{open}, \code{high}, \code{low},
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 indices <- get_indices()
 shiny::runApp(shiny::shinyApp(
-  ui = bslib::page_fluid(golemstockindices:::mod_timeseries_ui(id = "timeseries", indices = indices)),
+  ui = bslib::page_fluid(golemstockindices:::mod_timeseries_ui(
+    id = "timeseries",
+    indices = indices
+  )),
   server = function(input, output, session) {
     history <- golemstockindices:::mod_timeseries_server(
-      id = "timeseries", indices = indices, dark_mode = shiny::reactive("light")
+      id = "timeseries",
+      indices = indices,
+      dark_mode = shiny::reactive("light")
     )
   }
 ))

@@ -34,6 +34,8 @@ optimizer changes: \eqn{\mu = p_1}, \eqn{\omega = e^{p_2}},
 }
 \examples{
 set.seed(1)
-golemstockindices:::compute_garch_fit(r = rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
+golemstockindices:::compute_garch_fit(
+  r = rnorm(1000, sd = 3)
+)[c("alpha", "beta", "nu")]
 }
 \keyword{internal}

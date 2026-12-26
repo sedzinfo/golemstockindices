@@ -24,6 +24,9 @@ at most 75\% opaque, so the text on top stays readable in both modes. With \eqn{
 \code{strength}, the opacity is \eqn{\alpha = 0.75 \, s}.
 }
 \examples{
-golemstockindices:::generate_change_colors(strength = c(0, 0.5, 1), gain = TRUE)
+golemstockindices:::generate_change_colors(
+  strength = c(0, 0.5, 1),
+  gain = TRUE
+)
 }
 \keyword{internal}

@@ -50,8 +50,11 @@ shiny::runApp(shiny::shinyApp(
       id = "overview", indices = indices, dark_mode = dark_mode
     )
     golemstockindices:::mod_performance_server(
-      id = "performance", summary = overview$summary, history = overview$history,
-      indices = indices, dark_mode = dark_mode
+      id = "performance",
+      summary = overview$summary,
+      history = overview$history,
+      indices = indices,
+      dark_mode = dark_mode
     )
   }
 ))

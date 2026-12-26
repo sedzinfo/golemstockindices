@@ -62,10 +62,14 @@ mod_overview_ui <- function(id) {
 #' @examplesIf interactive()
 #' indices <- get_indices()
 #' shiny::runApp(shiny::shinyApp(
-#'   ui = bslib::page_fluid(golemstockindices:::mod_overview_ui(id = "overview")),
+#'   ui = bslib::page_fluid(
+#'     golemstockindices:::mod_overview_ui(id = "overview")
+#'   ),
 #'   server = function(input, output, session) {
 #'     golemstockindices:::mod_overview_server(
-#'       id = "overview", indices = indices, dark_mode = shiny::reactive("light")
+#'       id = "overview",
+#'       indices = indices,
+#'       dark_mode = shiny::reactive("light")
 #'     )
 #'   }
 #' ))

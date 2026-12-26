@@ -29,8 +29,12 @@ generate_file_stem <- function(label) {
 #' @importFrom utils write.csv
 #' @keywords internal
 #' @examples
-#' # in a module server, assign it to an output, with downloadButton(ns("csv"), "CSV") in its UI
-#' handler <- golemstockindices:::csv_download(data = function() head(mtcars), stem = "cars")
+#' # in a module server, assign it to an output, with
+#' # downloadButton(ns("csv"), "CSV") in its UI
+#' handler <- golemstockindices:::csv_download(
+#'   data = function() head(mtcars),
+#'   stem = "cars"
+#' )
 #' class(handler)
 csv_download <- function(data, stem) {
   result <- downloadHandler(

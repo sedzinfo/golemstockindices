@@ -33,6 +33,8 @@ above the chart says what the conversion to another currency changed, when
 it changed something.
 }
 \examples{
-shiny::fluidPage(golemstockindices:::mod_compare_ui(id = "compare", indices = get_indices()))
+shiny::fluidPage(
+  golemstockindices:::mod_compare_ui(id = "compare", indices = get_indices())
+)
 }
 \keyword{internal}

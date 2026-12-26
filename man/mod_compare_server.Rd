@@ -40,7 +40,9 @@ later than the prices would.
 \dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 indices <- get_indices()
 shiny::runApp(shiny::shinyApp(
-  ui = bslib::page_fluid(golemstockindices:::mod_compare_ui(id = "compare", indices = indices)),
+  ui = bslib::page_fluid(
+    golemstockindices:::mod_compare_ui(id = "compare", indices = indices)
+  ),
   server = function(input, output, session) {
     golemstockindices:::mod_compare_server(
       id = "compare", indices = indices, dark_mode = shiny::reactive("light")

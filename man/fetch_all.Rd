@@ -22,7 +22,9 @@ them.
 }
 \examples{
 # offline, each element holds the error message
-answers <- golemstockindices:::fetch_all(urls = c("https://example.com", "https://example.org"))
+answers <- golemstockindices:::fetch_all(
+  urls = c("https://example.com", "https://example.org")
+)
 vapply(answers, function(answer) names(answer)[1], "")
 }
 \keyword{internal}

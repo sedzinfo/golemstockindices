@@ -77,7 +77,11 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 #' )
 #' plot_timeseries(history = history)
 #' # shorter averages, and no drawdown chart
-#' plot_timeseries(history = history, averages = c(20, 100), show_drawdown = FALSE)
+#' plot_timeseries(
+#'   history = history,
+#'   averages = c(20, 100),
+#'   show_drawdown = FALSE
+#' )
 #' # with the Bollinger bands and the RSI
 #' plot_timeseries(history = history, bollinger = TRUE, show_rsi = TRUE)
 plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show_drawdown = TRUE,
@@ -252,26 +256,40 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
 #' set.seed(1)
 #' days <- Sys.Date() - 1500:0
 #' days <- days[as.POSIXlt(days)$wday %in% 1:5]
-#' history <- do.call(rbind, lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
-#'   close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
-#'   data.frame(
-#'     label = label, timestamp = days, open = close, high = close * 1.01,
-#'     low = close * 0.99, close = close, volume = 1e6
-#'   )
-#' }))
+#' history <- do.call(
+#'   rbind,
+#'   lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
+#'     close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+#'     data.frame(
+#'       label = label,
+#'       timestamp = days,
+#'       open = close,
+#'       high = close * 1.01,
+#'       low = close * 0.99,
+#'       close = close,
+#'       volume = 1e6
+#'     )
+#'   })
+#' )
 #' # a made-up exchange rate for each currency
 #' rates <- data.frame(
-#'   currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
+#'   currency = rep(c("EUR", "JPY"), each = length(days)),
+#'   timestamp = rep(days, 2),
 #'   per_usd = rep(c(0.92, 145), each = length(days))
 #' )
 #' plot_compare(prices = compute_normalized_prices(history = history))
 #' # in US dollars
 #' plot_compare(
-#'   prices = compute_normalized_prices(history = convert_prices(history = history, to = "USD", rates = rates)),
+#'   prices = compute_normalized_prices(
+#'     history = convert_prices(history = history, to = "USD", rates = rates)
+#'   ),
 #'   currency = "USD"
 #' )
 #' # against the S&P 500
-#' relative <- compute_relative_prices(prices = compute_normalized_prices(history = history), base = "S&P 500")
+#' relative <- compute_relative_prices(
+#'   prices = compute_normalized_prices(history = history),
+#'   base = "S&P 500"
+#' )
 #' plot_compare(prices = relative, base = "S&P 500")
 plot_compare <- function(prices, mode = "light", indices = get_indices(), currency = "local", base = NULL) {
   is_total_return <- indices$type[match(prices$label, indices$label)] %in% "total return"
@@ -411,7 +429,10 @@ plot_scales <- function(mode = "light") {
 #'   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
-#' plot_returns_calendar(calendar = compute_monthly_returns(history = history), label = "S&P 500")
+#' plot_returns_calendar(
+#'   calendar = compute_monthly_returns(history = history),
+#'   label = "S&P 500"
+#' )
 plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
   limit <- unname(stats::quantile(abs(calendar), 0.95, na.rm = TRUE))
   calendar_chart <- plotly::plot_ly(
@@ -562,7 +583,10 @@ plot_volatility <- function(analysis, mode = "light", days = 63, context_days = 
 #' plot_forecast(analysis = compute_volatility_analysis(history = history))
 #' # the next 14 days after the last 60 closes
 #' plot_forecast(
-#'   analysis = compute_volatility_analysis(history = history, forecast_days = 14),
+#'   analysis = compute_volatility_analysis(
+#'     history = history,
+#'     forecast_days = 14
+#'   ),
 #'   context_days = 60
 #' )
 plot_forecast <- function(analysis, mode = "light", context_days = 30) {
@@ -816,8 +840,14 @@ drawdown_table <- function(analysis) {
 #'   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
-#' plot_seasonality(analysis = compute_seasonality_analysis(history = history, period = "month"))
-#' plot_seasonality(analysis = compute_seasonality_analysis(history = history, period = "day"), mode = "dark")
+#' plot_seasonality(analysis = compute_seasonality_analysis(
+#'   history = history,
+#'   period = "month"
+#' ))
+#' plot_seasonality(
+#'   analysis = compute_seasonality_analysis(history = history, period = "day"),
+#'   mode = "dark"
+#' )
 plot_seasonality <- function(analysis, mode = "light") {
   groups <- analysis$groups
   words <- seasonality_periods[[analysis$period]]
@@ -902,7 +932,10 @@ plot_seasonality <- function(analysis, mode = "light") {
 #'   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
-#' seasonality_table(analysis = compute_seasonality_analysis(history = history, period = "month"))
+#' seasonality_table(analysis = compute_seasonality_analysis(
+#'   history = history,
+#'   period = "month"
+#' ))
 seasonality_table <- function(analysis) {
   groups <- analysis$groups
   digits <- compute_return_digits(period = analysis$period)
@@ -955,19 +988,31 @@ seasonality_table <- function(analysis) {
 #' set.seed(1)
 #' days <- Sys.Date() - 1500:0
 #' days <- days[as.POSIXlt(days)$wday %in% 1:5]
-#' history <- do.call(rbind, lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
-#'   close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
-#'   data.frame(
-#'     label = label, timestamp = days, open = close, high = close * 1.01,
-#'     low = close * 0.99, close = close, volume = 1e6
-#'   )
-#' }))
+#' history <- do.call(
+#'   rbind,
+#'   lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
+#'     close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+#'     data.frame(
+#'       label = label,
+#'       timestamp = days,
+#'       open = close,
+#'       high = close * 1.01,
+#'       low = close * 0.99,
+#'       close = close,
+#'       volume = 1e6
+#'     )
+#'   })
+#' )
 #' # a made-up exchange rate for each currency
 #' rates <- data.frame(
-#'   currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
+#'   currency = rep(c("EUR", "JPY"), each = length(days)),
+#'   timestamp = rep(days, 2),
 #'   per_usd = rep(c(0.92, 145), each = length(days))
 #' )
-#' overview_table(summary = compute_index_summary(history = history), history = history)
+#' overview_table(
+#'   summary = compute_index_summary(history = history),
+#'   history = history
+#' )
 overview_table <- function(summary, indices = get_indices(), history = NULL) {
   index_info <- indices[match(summary$label, indices$label), ]
   overview <- data.frame(
@@ -1048,19 +1093,31 @@ overview_table <- function(summary, indices = get_indices(), history = NULL) {
 #' set.seed(1)
 #' days <- Sys.Date() - 1500:0
 #' days <- days[as.POSIXlt(days)$wday %in% 1:5]
-#' history <- do.call(rbind, lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
-#'   close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
-#'   data.frame(
-#'     label = label, timestamp = days, open = close, high = close * 1.01,
-#'     low = close * 0.99, close = close, volume = 1e6
-#'   )
-#' }))
+#' history <- do.call(
+#'   rbind,
+#'   lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
+#'     close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+#'     data.frame(
+#'       label = label,
+#'       timestamp = days,
+#'       open = close,
+#'       high = close * 1.01,
+#'       low = close * 0.99,
+#'       close = close,
+#'       volume = 1e6
+#'     )
+#'   })
+#' )
 #' # a made-up exchange rate for each currency
 #' rates <- data.frame(
-#'   currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
+#'   currency = rep(c("EUR", "JPY"), each = length(days)),
+#'   timestamp = rep(days, 2),
 #'   per_usd = rep(c(0.92, 145), each = length(days))
 #' )
-#' plot_performance(summary = compute_index_summary(history = history), period = "ytd")
+#' plot_performance(
+#'   summary = compute_index_summary(history = history),
+#'   period = "ytd"
+#' )
 #' # in US dollars
 #' dollars <- convert_prices(history = history, to = "USD", rates = rates)
 #' plot_performance(

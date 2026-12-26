@@ -29,6 +29,9 @@ days of most indices, and for the VIX) are left out, and a day needs volume
 on at least \eqn{2n/3} of the \eqn{n} days before it.
 }
 \examples{
-golemstockindices:::compute_volume_ratio(volume = c(rep(100, 30), 300, 50), days = 30)
+golemstockindices:::compute_volume_ratio(
+  volume = c(rep(100, 30), 300, 50),
+  days = 30
+)
 }
 \keyword{internal}

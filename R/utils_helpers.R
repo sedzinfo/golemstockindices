@@ -12,7 +12,10 @@
 #' @return character vector of CSS `rgba()` colors, one per `strength`
 #' @keywords internal
 #' @examples
-#' golemstockindices:::generate_change_colors(strength = c(0, 0.5, 1), gain = TRUE)
+#' golemstockindices:::generate_change_colors(
+#'   strength = c(0, 0.5, 1),
+#'   gain = TRUE
+#' )
 generate_change_colors <- function(strength, gain) {
   rgb_values <- if (gain) "25,135,84" else "220,53,69"
   result <- sprintf("rgba(%s,%.3f)", rgb_values, 0.75 * strength)
@@ -38,7 +41,10 @@ generate_change_colors <- function(strength, gain) {
 #' @importFrom DT styleInterval
 #' @keywords internal
 #' @examples
-#' golemstockindices:::generate_shade_interval(values = c(-3, 1, 2.5), middle = 0)
+#' golemstockindices:::generate_shade_interval(
+#'   values = c(-3, 1, 2.5),
+#'   middle = 0
+#' )
 generate_shade_interval <- function(values, middle) {
   limit <- max(abs(values - middle), 1e-9, na.rm = TRUE)
   steps <- c(1, 0.8, 0.6, 0.4, 0.2)
@@ -68,7 +74,13 @@ generate_shade_interval <- function(values, middle) {
 #' @importFrom plotly plotly_build
 #' @keywords internal
 #' @examples
-#' chart <- plotly::plot_ly(x = 1:3, y = 1:3, type = "scatter", mode = "lines", hovertemplate = "%{y}")
+#' chart <- plotly::plot_ly(
+#'   x = 1:3,
+#'   y = 1:3,
+#'   type = "scatter",
+#'   mode = "lines",
+#'   hovertemplate = "%{y}"
+#' )
 #' golemstockindices:::compact_traces(p = chart)$x$data[[1]]$hovertemplate
 compact_traces <- function(p) {
   built <- plotly::plotly_build(p)
@@ -121,7 +133,12 @@ generate_text_color <- function(mode) {
 #' @importFrom stats setNames
 #' @keywords internal
 #' @examples
-#' chart <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
+#' chart <- plotly::plot_ly(
+#'   x = 1:3,
+#'   y = c(2, 1, 3),
+#'   type = "scatter",
+#'   mode = "lines"
+#' )
 #' golemstockindices:::plot_theme(p = chart, mode = "dark")
 plot_theme <- function(p, mode) {
   grid_style <- list(gridcolor = if (identical(mode, "dark")) "rgba(255,255,255,0.1)" else "rgba(0,0,0,0.1)")

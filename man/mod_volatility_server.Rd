@@ -40,7 +40,9 @@ history <- data.frame(
   low = close * 0.99, close = close, volume = 1e6
 )
 shiny::runApp(shiny::shinyApp(
-  ui = bslib::page_fluid(golemstockindices:::mod_volatility_ui(id = "volatility")),
+  ui = bslib::page_fluid(
+    golemstockindices:::mod_volatility_ui(id = "volatility")
+  ),
   server = function(input, output, session) {
     golemstockindices:::mod_volatility_server(
       id = "volatility", history = shiny::reactive(history),

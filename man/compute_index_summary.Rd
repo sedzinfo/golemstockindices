@@ -50,7 +50,9 @@ year before \eqn{T}, \code{from_low52_pct} is \eqn{(C_T / L - 1) \times 100} and
 \examples{
 history <- data.frame(
   label = "Alpha",
-  timestamp = as.Date(c("2024-12-31", "2025-06-30", "2025-12-31", "2026-01-02", "2026-01-05")),
+  timestamp = as.Date(
+    c("2024-12-31", "2025-06-30", "2025-12-31", "2026-01-02", "2026-01-05")
+  ),
   close = c(100, 150, 120, 126, 132)
 )
 compute_index_summary(history = history)

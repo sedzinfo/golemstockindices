@@ -19,6 +19,9 @@ Downloads the daily prices of one index, as \code{\link[=download_histories]{dow
 }
 \examples{
 # a failed download gives a message and NULL
-golemstockindices:::download_history(index = get_indices()[1, ], start_date = Sys.Date() - 7)
+golemstockindices:::download_history(
+  index = get_indices()[1, ],
+  start_date = Sys.Date() - 7
+)
 }
 \keyword{internal}

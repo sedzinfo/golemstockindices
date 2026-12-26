@@ -23,7 +23,12 @@ plotly ignores the Bootstrap theme. The colors are set on every axis of a chart
 with several panels.
 }
 \examples{
-chart <- plotly::plot_ly(x = 1:3, y = c(2, 1, 3), type = "scatter", mode = "lines")
+chart <- plotly::plot_ly(
+  x = 1:3,
+  y = c(2, 1, 3),
+  type = "scatter",
+  mode = "lines"
+)
 golemstockindices:::plot_theme(p = chart, mode = "dark")
 }
 \keyword{internal}

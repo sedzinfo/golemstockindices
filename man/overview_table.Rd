@@ -38,17 +38,29 @@ after the close draws the last year of each index as a small line (see
 set.seed(1)
 days <- Sys.Date() - 1500:0
 days <- days[as.POSIXlt(days)$wday \%in\% 1:5]
-history <- do.call(rbind, lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
-  close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
-  data.frame(
-    label = label, timestamp = days, open = close, high = close * 1.01,
-    low = close * 0.99, close = close, volume = 1e6
-  )
-}))
+history <- do.call(
+  rbind,
+  lapply(c("S&P 500", "Euro Stoxx 50", "Nikkei 225"), function(label) {
+    close <- 100 * exp(cumsum(rnorm(length(days), 0.0003, 0.01)))
+    data.frame(
+      label = label,
+      timestamp = days,
+      open = close,
+      high = close * 1.01,
+      low = close * 0.99,
+      close = close,
+      volume = 1e6
+    )
+  })
+)
 # a made-up exchange rate for each currency
 rates <- data.frame(
-  currency = rep(c("EUR", "JPY"), each = length(days)), timestamp = rep(days, 2),
+  currency = rep(c("EUR", "JPY"), each = length(days)),
+  timestamp = rep(days, 2),
   per_usd = rep(c(0.92, 145), each = length(days))
 )
-overview_table(summary = compute_index_summary(history = history), history = history)
+overview_table(
+  summary = compute_index_summary(history = history),
+  history = history
+)
 }

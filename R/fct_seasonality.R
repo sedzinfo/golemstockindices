@@ -71,7 +71,10 @@ cycle_years <- c("Election year", "Post-election", "Midterm", "Pre-election")
 #' @return list with the `start` and the `end` of the period of each date
 #' @keywords internal
 #' @examples
-#' golemstockindices:::compute_period_bounds(date = as.Date(c("2024-02-14", "2024-12-31")), period = "week")
+#' golemstockindices:::compute_period_bounds(
+#'   date = as.Date(c("2024-02-14", "2024-12-31")),
+#'   period = "week"
+#' )
 compute_period_bounds <- function(date, period) {
   date <- as.Date(date)
   year <- as.POSIXlt(date)$year + 1900
@@ -109,7 +112,9 @@ compute_period_bounds <- function(date, period) {
 #' @return integers from 1 to 53
 #' @keywords internal
 #' @examples
-#' golemstockindices:::compute_iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+#' golemstockindices:::compute_iso_week(
+#'   date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30"))
+#' )
 compute_iso_week <- function(date) {
   date <- as.Date(date)
   thursday <- date - (as.POSIXlt(date)$wday + 6) %% 7 + 3
@@ -163,7 +168,13 @@ compute_weekday_count <- function(date) {
 #' @examples
 #' days <- as.Date("2024-03-25") + 0:14
 #' days <- days[as.POSIXlt(days)$wday %in% 1:5 & days != as.Date("2024-03-29")]
-#' data.frame(days, group = golemstockindices:::compute_effect_days(date = days, period = "holiday"))
+#' data.frame(
+#'   days,
+#'   group = golemstockindices:::compute_effect_days(
+#'     date = days,
+#'     period = "holiday"
+#'   )
+#' )
 compute_effect_days <- function(date, period = c("turn", "holiday", "santa")) {
   period <- match.arg(period)
   date <- as.Date(date)
@@ -451,7 +462,9 @@ group_line <- function(row, period) {
 #'   label = "Alpha", timestamp = days, open = close, high = close * 1.01,
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
-#' seasonality_text(analysis = compute_seasonality_analysis(history = history, period = "day"))
+#' seasonality_text(
+#'   analysis = compute_seasonality_analysis(history = history, period = "day")
+#' )
 seasonality_text <- function(analysis) {
   return(list(groups = seasonality_groups_text(analysis = analysis), chance = seasonality_chance_text(analysis = analysis)))
 }

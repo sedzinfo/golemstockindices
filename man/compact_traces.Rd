@@ -24,7 +24,13 @@ chart is built, each such hover attribute keeps its one value once, and the seco
 dropped.
 }
 \examples{
-chart <- plotly::plot_ly(x = 1:3, y = 1:3, type = "scatter", mode = "lines", hovertemplate = "\%{y}")
+chart <- plotly::plot_ly(
+  x = 1:3,
+  y = 1:3,
+  type = "scatter",
+  mode = "lines",
+  hovertemplate = "\%{y}"
+)
 golemstockindices:::compact_traces(p = chart)$x$data[[1]]$hovertemplate
 }
 \keyword{internal}

@@ -182,12 +182,17 @@ get_indices <- function() {
 #' @examples
 #' json <- paste0(
 #'   '{"chart":{"result":[{"meta":{"gmtoffset":-18000,',
-#'   '"currentTradingPeriod":{"regular":{"start":1704205800,"end":1704229200}}},',
-#'   '"timestamp":[1704205800,1704292200],"indicators":{"quote":[{"open":[4745.2,4725.1],',
+#'   '"currentTradingPeriod":{"regular":',
+#'   '{"start":1704205800,"end":1704229200}}},',
+#'   '"timestamp":[1704205800,1704292200],',
+#'   '"indicators":{"quote":[{"open":[4745.2,4725.1],',
 #'   '"high":[4754.3,4729.3],"low":[4722.7,4699.7],"close":[4742.8,4704.8],',
 #'   '"volume":[3743050000,3950760000]}]}}],"error":null}}'
 #' )
-#' golemstockindices:::parse_chart(json = json, index = golemstockindices::get_indices()[1, ])
+#' golemstockindices:::parse_chart(
+#'   json = json,
+#'   index = golemstockindices::get_indices()[1, ]
+#' )
 parse_chart <- function(json, index, now = Sys.time()) {
   chart <- jsonlite::fromJSON(json)$chart
   if (!is.null(chart$error)) {
@@ -255,7 +260,9 @@ parallel_downloads <- 8
 #' @keywords internal
 #' @examples
 #' # offline, each element holds the error message
-#' answers <- golemstockindices:::fetch_all(urls = c("https://example.com", "https://example.org"))
+#' answers <- golemstockindices:::fetch_all(
+#'   urls = c("https://example.com", "https://example.org")
+#' )
 #' vapply(answers, function(answer) names(answer)[1], "")
 fetch_all <- function(urls) {
   answers <- vector("list", length(urls))
@@ -329,7 +336,10 @@ download_histories <- function(indices, starts) {
 #' @keywords internal
 #' @examples
 #' # a failed download gives a message and NULL
-#' golemstockindices:::download_history(index = get_indices()[1, ], start_date = Sys.Date() - 7)
+#' golemstockindices:::download_history(
+#'   index = get_indices()[1, ],
+#'   start_date = Sys.Date() - 7
+#' )
 download_history <- function(index, start_date) {
   return(download_histories(indices = index, starts = start_date)[[1]])
 }
@@ -350,10 +360,13 @@ download_history <- function(index, start_date) {
 #' @importFrom cachem is.key_missing
 #' @keywords internal
 #' @examples
-#' # the Bovespa starts in 1995, so its history is short; offline the result is NULL
+#' # the Bovespa starts in 1995, so its history is short;
+#' # offline the result is NULL
 #' old <- options(stockindices.cache_dir = tempfile())
 #' indices <- get_indices()
-#' histories <- golemstockindices:::get_index_histories(indices = indices[indices$label == "Bovespa", ])
+#' histories <- golemstockindices:::get_index_histories(
+#'   indices = indices[indices$label == "Bovespa", ]
+#' )
 #' options(old)
 get_index_histories <- function(indices) {
   if (nrow(indices) == 0) {

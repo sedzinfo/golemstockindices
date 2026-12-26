@@ -31,7 +31,10 @@ month_days_default <- 21
 #' @keywords internal
 #' @examples
 #' # the Friday 6 November 2026, then the next 3 weekdays
-#' golemstockindices:::compute_next_weekdays(date = as.Date("2026-11-06"), n = 3)
+#' golemstockindices:::compute_next_weekdays(
+#'   date = as.Date("2026-11-06"),
+#'   n = 3
+#' )
 compute_next_weekdays <- function(date, n) {
   days <- date + seq_len(n * 2 + 7)
   return(utils::head(days[as.POSIXlt(days)$wday %in% 1:5], n))
@@ -166,7 +169,9 @@ compute_tail_probability <- function(z, nu) {
 #' @keywords internal
 #' @examples
 #' set.seed(1)
-#' golemstockindices:::compute_garch_fit(r = rnorm(1000, sd = 3))[c("alpha", "beta", "nu")]
+#' golemstockindices:::compute_garch_fit(
+#'   r = rnorm(1000, sd = 3)
+#' )[c("alpha", "beta", "nu")]
 compute_garch_fit <- function(r) {
   start <- stats::var(r)
   unpack_parameters <- function(parameters) {
@@ -211,7 +216,10 @@ compute_garch_fit <- function(r) {
 #' @return character string such as "rare fall", or `NA`
 #' @keywords internal
 #' @examples
-#' golemstockindices:::move_verdict(one_in_days = c(12, 400, 5000), up = c(TRUE, FALSE, FALSE))
+#' golemstockindices:::move_verdict(
+#'   one_in_days = c(12, 400, 5000),
+#'   up = c(TRUE, FALSE, FALSE)
+#' )
 move_verdict <- function(one_in_days, up) {
   word <- cut(one_in_days, c(-Inf, month_days_default, year_days, 10 * year_days, Inf), c("normal", "unusual", "rare", "very rare"), right = FALSE)
   return(ifelse(is.na(one_in_days), NA_character_, paste(word, ifelse(up, "rise", "fall"))))
@@ -360,7 +368,12 @@ compute_garch_forecast <- function(garch, e_last, variance_last, days, level, pa
 #' @importFrom stats dt integrate
 #' @keywords internal
 #' @examples
-#' golemstockindices:::compute_garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
+#' golemstockindices:::compute_garch_risk(
+#'   mu = 0,
+#'   sigma = 2.5,
+#'   nu = 4,
+#'   level = 0.95
+#' )
 compute_garch_risk <- function(mu, sigma, nu, level) {
   tail_share <- 1 - level
   scale <- sqrt((nu - 2) / nu)
@@ -387,7 +400,11 @@ compute_garch_risk <- function(mu, sigma, nu, level) {
 #' @importFrom stats pchisq
 #' @keywords internal
 #' @examples
-#' golemstockindices:::compute_kupiec_test(exceedances = c(13, 30), days = 252, p = 0.05)
+#' golemstockindices:::compute_kupiec_test(
+#'   exceedances = c(13, 30),
+#'   days = 252,
+#'   p = 0.05
+#' )
 compute_kupiec_test <- function(exceedances, days, p) {
   p_values <- vapply(exceedances, function(hits) {
     hit_rate <- hits / days
@@ -416,7 +433,10 @@ compute_kupiec_test <- function(exceedances, days, p) {
 #' @importFrom stats embed median
 #' @keywords internal
 #' @examples
-#' golemstockindices:::compute_volume_ratio(volume = c(rep(100, 30), 300, 50), days = 30)
+#' golemstockindices:::compute_volume_ratio(
+#'   volume = c(rep(100, 30), 300, 50),
+#'   days = 30
+#' )
 compute_volume_ratio <- function(volume, days = 30) {
   volume[!is.finite(volume) | volume <= 0] <- NA
   day_count <- length(volume)
@@ -579,7 +599,11 @@ volume_verdict <- function(one_in_days) {
 #' analysis$forecast$days
 #' volatility_text(analysis = analysis)
 #' # the volatility of the last week, and the move of the last day
-#' week <- compute_volatility_analysis(history = history, month_days = 5, recent_days = 1)
+#' week <- compute_volatility_analysis(
+#'   history = history,
+#'   month_days = 5,
+#'   recent_days = 1
+#' )
 #' volatility_text(analysis = week)$month$headline
 compute_volatility_analysis <- function(history, month_days = 21, recent_days = 2, garch_years = 4,
                                 forecast_days = 5, level = 0.95, volume_days = 21) {
@@ -759,7 +783,10 @@ compute_volatility_analysis <- function(history, month_days = 21, recent_days = 
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
 #' analysis <- compute_volatility_analysis(history = history)
-#' utils::tail(golemstockindices:::compute_volatility_daily(analysis = analysis), 10)
+#' utils::tail(
+#'   golemstockindices:::compute_volatility_daily(analysis = analysis),
+#'   10
+#' )
 compute_volatility_daily <- function(analysis) {
   if (is.null(analysis$forecast)) {
     return(analysis$series)
@@ -1055,7 +1082,10 @@ volatility_text <- function(analysis) {
 #'   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
-#' golemstockindices:::forecast_text(analysis = compute_volatility_analysis(history = history), p_text = format)
+#' golemstockindices:::forecast_text(
+#'   analysis = compute_volatility_analysis(history = history),
+#'   p_text = format
+#' )
 forecast_text <- function(analysis, p_text) {
   level <- round(100 * analysis$settings$level)
   worst <- 100 - level
