@@ -39,7 +39,6 @@ The names on the rename sheet of 2026-12-17 were decided, and the renamed ones c
 - [ ] **Yahoo Finance terms**: is showing the data on a public site acceptable? If yes, add a sentence on the terms to the About tab (`inst/app/about.md`, Data and updates) and to README Acknowledgments. The README sentence "for personal use" in `## Data Source` is unchanged until then.
 - [ ] **_pkgdown.yml:15**: the comment on the preview card names LinkedIn; reword it if you want.
 - [ ] **About tab formulas** (`inst/app/about.md`): the formulas are plain text in code blocks, as the app has no math renderer. `$...$` needs MathJax or KaTeX (a new dependency and a change to `manifest.json`).
-- [ ] **manifest.json** is older than the code in `R/` and `inst/app/about.md`: make it again before the next deploy.
 
 ## Code to decide on
 
