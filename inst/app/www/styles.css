@@ -88,7 +88,7 @@
 .market.open .market-dot,
 .market-state.open .market-dot {
   background-color: var(--bs-success);
-  box-shadow: 0 0 0 3px rgba(25, 135, 84, 0.25);
+  box-shadow: 0 0 0 3px rgba(var(--bs-success-rgb), 0.25);
 }
 
 .market.lunch .market-dot,

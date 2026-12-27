@@ -40,7 +40,6 @@ The names on the rename sheet of 2026-12-17 were decided, and the renamed ones c
 - [ ] **Yahoo Finance terms**: is showing the data on a public site acceptable? If yes, add a sentence on the terms to the About tab (`inst/app/about.md`, Data and updates) and to README Acknowledgments. The README sentence "for personal use" in `## Data Source` is unchanged until then.
 - [ ] **_pkgdown.yml:15**: the comment on the preview card names LinkedIn; reword it if you want.
 - [ ] **About tab formulas** (`inst/app/about.md`): the formulas are plain text in code blocks, as the app has no math renderer. `$...$` needs MathJax or KaTeX (a new dependency and a change to `manifest.json`).
-- [ ] **inst/app/www/styles.css:91**: `rgba(25, 135, 84, 0.25)` is Bootstrap's success green and is the only color code in the file. apps.css has no name for it; add one (for example `--sedz-success-rgb`) or use `rgba(var(--bs-success-rgb), 0.25)`.
 
 ## Code to decide on
 
