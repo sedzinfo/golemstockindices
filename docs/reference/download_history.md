@@ -31,11 +31,13 @@ or `NULL` when nothing could be downloaded
 
 ``` r
 # a failed download gives a message and NULL
-golemstockindices:::download_history(index = get_indices()[1, ], start_date = Sys.Date() - 7)
+golemstockindices:::download_history(
+  index = get_indices()[1, ],
+  start_date = Sys.Date() - 7
+)
 #>     label  timestamp    open    high     low   close     volume
-#> 1 S&P 500 2026-12-14 7081.46 7126.60 6983.69 6984.58 5560250000
-#> 2 S&P 500 2026-12-15 7019.08 7025.14 6893.32 6893.46 5800150000
-#> 3 S&P 500 2026-12-16 6929.51 6993.77 6885.91 6974.08 6076920000
-#> 4 S&P 500 2026-12-17 7055.47 7198.50 7055.47 7196.60 5906370000
-#> 5 S&P 500 2026-12-18 7199.26 7317.13 7181.06 7301.33 8882850000
+#> 1 S&P 500 2026-12-21 7345.25 7366.67 7316.62 7349.16 5255780000
+#> 2 S&P 500 2026-12-22 7313.68 7322.54 7277.36 7318.07 5006810000
+#> 3 S&P 500 2026-12-23 7316.93 7380.31 7301.82 7378.44 4013590000
+#> 4 S&P 500 2026-12-24 7396.35 7436.59 7393.87 7430.93 2065920000
 ```

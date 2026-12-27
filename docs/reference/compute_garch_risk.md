@@ -43,7 +43,12 @@ Student-t distribution: \$\$\mathrm{VaR} = 100 \left( 1 - e^{(\mu +
 ## Examples
 
 ``` r
-golemstockindices:::compute_garch_risk(mu = 0, sigma = 2.5, nu = 4, level = 0.95)
+golemstockindices:::compute_garch_risk(
+  mu = 0,
+  sigma = 2.5,
+  nu = 4,
+  level = 0.95
+)
 #> $var
 #> [1] 3.69848
 #> 

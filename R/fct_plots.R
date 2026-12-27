@@ -3,18 +3,19 @@
 ##########################################################################################
 #' @title List the date range buttons of the timeseries chart
 #' @description Lists the buttons of the range selector of [plot_timeseries()].
-#' @details The buttons are 1 year, year to date, 6, 3 and 1 months, 7 days and all.
+#' @details The buttons are 1 year, year to date, 6, 3 and 1 months, 7 days and all. Their labels
+#' are short, so that the row fits the width of a phone.
 #' @return list with a list for each button, as plotly takes them
 #' @noRd
 #' @examples
 #' vapply(golemstockindices:::range_buttons, function(button) button$step, character(1))
 range_buttons <- list(
-  list(count = 1, label = "1 year", step = "year", stepmode = "backward"),
-  list(count = 1, label = "year to date", step = "year", stepmode = "todate"),
-  list(count = 6, label = "6 months", step = "month", stepmode = "backward"),
-  list(count = 3, label = "3 months", step = "month", stepmode = "backward"),
-  list(count = 1, label = "1 month", step = "month", stepmode = "backward"),
-  list(count = 7, label = "7 days", step = "day", stepmode = "backward"),
+  list(count = 1, label = "1y", step = "year", stepmode = "backward"),
+  list(count = 1, label = "YTD", step = "year", stepmode = "todate"),
+  list(count = 6, label = "6m", step = "month", stepmode = "backward"),
+  list(count = 3, label = "3m", step = "month", stepmode = "backward"),
+  list(count = 1, label = "1m", step = "month", stepmode = "backward"),
+  list(count = 7, label = "7d", step = "day", stepmode = "backward"),
   list(step = "all")
 )
 ##########################################################################################
@@ -62,7 +63,7 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 #' @param show_rsi `TRUE` to add a chart of the 14-day relative strength
 #'   index under the prices (see [compute_rsi()]), with dashed lines at 30 and 70
 #' @return plotly object
-#' @importFrom plotly plot_ly add_lines layout subplot
+#' @importFrom plotly plot_ly add_lines layout subplot config
 #' @importFrom htmlwidgets onRender
 #' @export
 #' @examples
@@ -141,14 +142,11 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   }
   price_panel <- price_panel %>%
     plotly::layout(
-      # on the left, as the legend is centered above the chart
-      title = list(text = unique(history$label), x = 0.01, xanchor = "left"),
-      legend = list(orientation = "h", x = 0.5, xanchor = "center"),
       yaxis = list(title = "Points"),
       xaxis = list(
         title = "Date",
         rangeslider = list(type = "date", visible = TRUE),
-        rangeselector = c(generate_button_colors(mode = mode), list(buttons = range_buttons))
+        rangeselector = c(generate_button_colors(mode = mode), list(buttons = range_buttons, y = 1.01, yanchor = "bottom"))
       )
     )
   volume_panel <- plotly::plot_ly(
@@ -209,22 +207,37 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
     })
   }
   timeseries_chart <- stacked_chart %>%
-    plotly::layout(updatemenus = list(list(
-      type = "buttons",
-      direction = "right",
-      # at the right of the row of the range buttons
-      x = 1,
-      xanchor = "right",
-      y = 1,
-      yanchor = "bottom",
-      # the colors of the range buttons; the text takes the mode's from plot_theme(). plotly
-      # paints the active button its own light color, which styles.css darkens in dark mode
-      bgcolor = generate_button_colors(mode = mode)$bgcolor,
-      buttons = list(
-        list(label = "Linear", method = "relayout", args = list("yaxis.type", "linear")),
-        list(label = "Log", method = "relayout", args = list("yaxis.type", "log"))
-      )
-    ))) %>%
+    plotly::layout(
+      # three rows above the chart, at distances in pixels, so that they fit a phone and stay apart
+      # at any height of the chart: plotly's toolbar, which a phone always shows, the title with the
+      # Linear and Log buttons at its right, and the range buttons
+      title = list(
+        text = unique(history$label), x = 0.01, xanchor = "left",
+        y = 1, yanchor = "top", yref = "container", pad = list(t = 45)
+      ),
+      # the legend makes its own room under the slider
+      margin = list(t = 94, b = 0),
+      legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
+      updatemenus = list(list(
+        type = "buttons",
+        direction = "right",
+        # above the range buttons, which take the width of a phone
+        x = 1,
+        xanchor = "right",
+        y = 1,
+        yanchor = "bottom",
+        pad = list(b = 28),
+        # the colors of the range buttons; the text takes the mode's from plot_theme(). plotly
+        # paints the active button its own light color, which styles.css darkens in dark mode
+        bgcolor = generate_button_colors(mode = mode)$bgcolor,
+        buttons = list(
+          list(label = "Linear", method = "relayout", args = list("yaxis.type", "linear")),
+          list(label = "Log", method = "relayout", args = list("yaxis.type", "log"))
+        )
+      ))
+    ) %>%
+    # without the tools that select points, which do nothing here, the toolbar fits the narrowest phones
+    plotly::config(modeBarButtonsToRemove = c("select2d", "lasso2d")) %>%
     plot_theme(mode = mode) %>%
     compact_traces() %>%
     htmlwidgets::onRender(paste(readLines(app_sys("js/fit_y_axes.js"), warn = FALSE), collapse = "\n"))
@@ -295,19 +308,22 @@ plot_compare <- function(prices, mode = "light", indices = get_indices(), curren
   is_total_return <- indices$type[match(prices$label, indices$label)] %in% "total return"
   prices$name <- prices$label
   prices$name[is_total_return] <- paste(prices$label[is_total_return], "(TR)")
-  # the currency and the meaning of (TR) go in a small line under the title: a longer title would
-  # run under the Linear and Log buttons on a narrow screen, and plotly lays a legend with a title
-  # over the axis
+  # the currency and the meaning of (TR) go in a small line under the title, and what a chart
+  # relative to a base shows in another: a longer title would run off a phone, and plotly lays a
+  # legend with a title over the axis
   title_notes <- c(
     if (currency != "local") paste("In", currency_names[[currency]]),
     if (any(is_total_return)) "(TR) with dividends reinvested"
   )
-  if (!is.null(base)) title_notes <- c("Above 100: better than the base since then", title_notes)
-  chart_title <- paste0(
-    if (is.null(base)) "Normalized close" else paste("Relative to", base),
-    " (", min(prices$timestamp), " = 100)",
-    if (length(title_notes) > 0) paste0("<br><sup>", paste(title_notes, collapse = paste0(" ", intToUtf8(183), " ")), "</sup>")
-  )
+  if (length(title_notes) > 0) title_notes <- paste(title_notes, collapse = paste0(" ", intToUtf8(183), " "))
+  start_date <- min(prices$timestamp)
+  if (is.null(base)) {
+    chart_title <- paste0("Normalized close (", start_date, " = 100)")
+  } else {
+    chart_title <- paste("Relative to", base)
+    title_notes <- c(paste("Above 100: better than the base since", start_date), title_notes)
+  }
+  chart_title <- paste(c(chart_title, sprintf("<br><sup>%s</sup>", title_notes)), collapse = "")
   lines_chart <- plotly::plot_ly(prices,
     x = ~timestamp,
     y = ~index,
@@ -317,15 +333,26 @@ plot_compare <- function(prices, mode = "light", indices = get_indices(), curren
     hovertemplate = "%{x}<br>%{y:.2f}"
   ) %>%
     plotly::layout(
-      title = chart_title,
-      legend = list(orientation = "h", x = 0.5, xanchor = "center"),
+      # three rows above the chart, at distances in pixels, so that they fit a phone and stay apart
+      # at any height of the chart: plotly's toolbar, which a phone always shows, the title with its
+      # notes, and the buttons
+      title = list(
+        text = chart_title, x = 0.01, xanchor = "left",
+        # plotly draws a title of several lines 12 pixels higher
+        y = 1, yanchor = "top", yref = "container", pad = list(t = if (length(title_notes) > 0) 44 else 32)
+      ),
+      margin = list(t = 90 + 20 * length(title_notes)),
+      legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       xaxis = list(title = "Date"),
       yaxis = list(title = if (is.null(base)) "Index" else paste("Relative to", base)),
       updatemenus = list(list(
         type = "buttons",
         direction = "right",
         x = 0,
-        y = 1.08,
+        xanchor = "left",
+        y = 1,
+        yanchor = "bottom",
+        pad = list(b = 6),
         # the colors of the range buttons of Timeseries; the text takes the mode's from
         # plot_theme(). plotly paints the active button its own light color, which styles.css
         # darkens in dark mode

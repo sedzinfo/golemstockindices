@@ -31,6 +31,8 @@ week is
 ## Examples
 
 ``` r
-golemstockindices:::compute_iso_week(date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30")))
+golemstockindices:::compute_iso_week(
+  date = as.Date(c("2021-01-03", "2024-01-01", "2024-12-30"))
+)
 #> [1] 53  1  1
 ```

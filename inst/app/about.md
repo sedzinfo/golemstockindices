@@ -161,7 +161,7 @@ average rise(t) = (13 × average rise(t−1) + rise(t)) / 14
 
 A day's rise is its gain from the close before, or 0 on a fall, and its fall the loss, or 0 on a rise. The first averages are the means of the first 14 days; after that each day counts for 1/14, as Wilder smoothed them. The RSI is 100 when the index only rose, 0 when it only fell, and 50 when the rises and falls balance. Traders read above 70, the upper dashed line, as *overbought*, a run up that may pause, and below 30 as *oversold*; in a strong trend it can stay beyond either for long. Its axis always runs from 0 to 100.
 
-**Zoom** with the buttons above the chart (7 days to all) or the slider under it; the averages and the drawdown always use the whole history. The buttons count back from the right edge of the chart as it is, so after dragging the slider, *7 days* shows the week before the new edge, and *all* brings back the whole history. Each vertical axis follows the days in view, from their lowest to their highest value, so the candles of a week fill the chart and their lows and highs can be compared; the volume and the drawdown keep 0 in view, and the RSI its axis from 0 to 100. Click a legend entry to hide or show its line.
+**Zoom** with the buttons above the chart, from *7d* (7 days) to *all*, or the slider under it; the averages and the drawdown always use the whole history. The buttons count back from the right edge of the chart as it is, so after dragging the slider, *7d* shows the week before the new edge, and *all* brings back the whole history. Each vertical axis follows the days in view, from their lowest to their highest value, so the candles of a week fill the chart and their lows and highs can be compared; the volume and the drawdown keep 0 in view, and the RSI its axis from 0 to 100. Click a legend entry to hide or show its line.
 
 **Linear and Log** switch the axis of the prices (see [Linear and log scales](#about-scales)). Over the whole history the log axis is the fairer view: on the linear one the S&P 500 of the 1950s, between 17 and 60 points, lies flat next to today's thousands, while on the log axis a 10% move is equally tall in any decade.
 
@@ -208,7 +208,7 @@ A log axis helps when:
 
 - **the moves are large**: over long periods, or for indices that rose tenfold next to indices that rose by half. On a linear axis the largest line squeezes the others into a flat band at the bottom.
 - **percentages matter more than points**: a 50% fall is equally tall at any level, so crashes that started from different heights can be compared.
-- **you judge the trend**: a steady growth rate is a straight line, and its slope is the rate. A line that curves upwards grows faster and faster; one that bends down is slowing.
+- **you judge the trend**: a steady growth rate is a straight line, and its slope is the rate. A line that curves upward grows faster and faster; one that bends down is slowing.
 - **you compare indices**: the vertical gap between two lines is the ratio of their values, so lines that run parallel performed the same over that stretch, however far apart they are.
 
 A log axis cannot show 0 or negative values, which the lines never reach. A linear axis is the better choice for short periods and small moves, within about ±20% of 100, where the two look almost the same, and when you want the gain in points: on the Compare chart, points are the gain on 100 put in.
@@ -315,14 +315,14 @@ volume ratio(t) = volume(t) / median(volume(t−21), …, volume(t−1))
 
 The history measures say how large a move is; the standard deviations and the model say how large it is given the volatility of the time, as a 2% day is a shock in a calm market and routine in a rough one. The probabilities hold if the model holds: in crashes the tails are often fatter still, so *1 in N days* tends to overstate how rare a move is.
 
-**The next days.** The third card looks ahead with the same model, its variance brought up to the last day. The variance of the next day follows from the last day, and later days fall back towards the model's long-run level at the rate α + β a day:
+**The next days.** The third card looks ahead with the same model, its variance brought up to the last day. The variance of the next day follows from the last day, and later days fall back toward the model's long-run level at the rate α + β a day:
 
 ```
 σ²(T+1) = ω + α × e(T)² + β × σ²(T)
 σ²(T+h) = σ²∞ + (α + β)^(h−1) × (σ²(T+1) − σ²∞)        σ²∞ = ω / (1 − α − β)
 ```
 
-The half-life, log(0.5) / log(α + β), is the number of trading days the volatility takes to get half-way back to that level. The card compares the next day's volatility with it rather than with the volatility of the first card: with fat tails, the model's standard deviation counts the rare extreme days, which a calm month may not have had, so it runs higher than the volatility measured over a month.
+The half-life, log(0.5) / log(α + β), is the number of trading days the volatility takes to get halfway back to that level. The card compares the next day's volatility with it rather than with the volatility of the first card: with fat tails, the model's standard deviation counts the rare extreme days, which a calm month may not have had, so it runs higher than the volatility measured over a month.
 
 The forecast covers the next 5 trading days, the weekdays after the last close; holidays are not known, so one of them can fall on a holiday. The range of the next day comes straight from the model's Student-t distribution. The ranges of the next 5 days come from 50,000 simulated paths of the model, in which a large day raises the volatility of the days after it; the paths start from a fixed seed, so the numbers do not change when the chart is drawn again. A 95% range leaves 2.5% of the outcomes below it and 2.5% above.
 

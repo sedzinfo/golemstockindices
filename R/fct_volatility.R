@@ -565,7 +565,7 @@ volume_verdict <- function(one_in_days) {
 #'     `low`, `low_50`, `median`, `high_50` and `high` of the ranges (see
 #'     [compute_garch_forecast()]); `sigma` and `sigma_long_run`, the daily standard
 #'     deviation expected for the next day and in the long run; `half_life`,
-#'     the days for the volatility to get half-way back to the long run;
+#'     the days for the volatility to get halfway back to the long run;
 #'     `var` and `es`, the value at risk and expected shortfall of the next
 #'     day; and `backtest`, the `days`, `exceedances` and `p_value` of the
 #'     Kupiec test;
@@ -1113,9 +1113,9 @@ forecast_text <- function(analysis, p_text) {
     sprintf("The model expects the volatility on %s to be close to %s.", short_date(date = first_day$date), long_run)
   } else {
     sprintf(
-      "The model expects the volatility on %s to be %s%% %s %s: it should %s, half-way in %s trading days.",
+      "The model expects the volatility on %s to be %s%% %s %s: it should %s, halfway in %s trading days.",
       short_date(date = first_day$date), format_number(x = 100 * abs(ratio - 1), digits = 0), if (ratio > 1) "above" else "below", long_run,
-      if (ratio > 1) "ease" else "rise towards it", format_number(x = forecast$half_life, digits = 0)
+      if (ratio > 1) "ease" else "rise toward it", format_number(x = forecast$half_life, digits = 0)
     )
   }
   backtest <- forecast$backtest

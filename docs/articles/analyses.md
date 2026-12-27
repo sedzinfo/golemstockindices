@@ -43,16 +43,17 @@ on the variance before it:
 analysis <- compute_volatility_analysis(history = spx)
 text <- volatility_text(analysis = analysis)
 text$month$headline
-#> [1] "Volatility of the last 21 trading days: extreme"
+#> [1] "Volatility of the last 21 trading days: high"
 writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
-#> - 30.2% a year, against 13.8% in the year before and a median of
-#>   11.5% for all 21-day periods since 1950: the 97th percentile.
-#> - Its variance is 4.8 times that of the year before, significant in
-#>   both tests: the whole month was rougher.
-#> - The largest day, 23 Nov (+4.73%), was 5.3 standard deviations of
-#>   the year before: rare, as days that large come about once every 2.3
-#>   years.
-#> - The return of the 21 trading days, −0.3%, is in the 35th percentile
+#> - 20.6% a year, against 15.0% in the year before and a median of
+#>   11.5% for all 21-day periods since 1950: the 88th percentile.
+#> - Its variance is 1.9 times that of the year before (F test p =
+#>   0.014), but the robust Fligner test finds no difference (p =
+#>   0.079): a few very large days, not a rougher month overall.
+#> - The largest day, 17 Dec (+3.19%), was 3.3 standard deviations of
+#>   the year before: unusual, as days that large come about 2.4 times a
+#>   year.
+#> - The return of the 21 trading days, +3.2%, is in the 73rd percentile
 #>   of all 21-day periods: an ordinary month.
 ```
 
@@ -65,11 +66,11 @@ the forecast ranges of the next closes:
 ``` r
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-12-21 1.476844 7096.131 7245.802 7308.603 7371.948 7527.436
-#> 2 2026-12-22 1.450048 7023.431 7225.138 7315.375 7406.649 7622.859
-#> 3 2026-12-23 1.424377 6970.882 7211.767 7322.189 7433.486 7696.593
-#> 4 2026-12-24 1.399793 6927.605 7204.410 7330.273 7457.941 7761.767
-#> 5 2026-12-25 1.376261 6886.572 7197.270 7338.411 7479.660 7814.934
+#> 1 2026-12-25 1.174833 7265.933 7387.675 7438.458 7489.590 7615.079
+#> 2 2026-12-28 1.162103 7205.050 7372.889 7445.536 7519.553 7693.758
+#> 3 2026-12-29 1.149973 7161.358 7363.499 7452.325 7543.057 7755.131
+#> 4 2026-12-30 1.138419 7128.494 7356.738 7460.695 7565.098 7809.038
+#> 5 2026-12-31 1.127418 7099.580 7352.821 7467.965 7584.777 7860.014
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)
@@ -111,9 +112,9 @@ ask about the last week and the last day:
 ``` r
 week <- compute_volatility_analysis(history = spx, month_days = 5, recent_days = 1)
 volatility_text(analysis = week)$month$headline
-#> [1] "Volatility of the last 5 trading days: extreme"
+#> [1] "Volatility of the last 5 trading days: normal"
 volatility_text(analysis = week)$recent$headline
-#> [1] "Last day, 18 Dec: +1.5%, a normal rise"
+#> [1] "Last day, 24 Dec: +0.7%, a normal rise"
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)
@@ -144,15 +145,15 @@ fall of a day is its distance below the highest close so far:
 falls <- compute_drawdown_analysis(history = spx)
 now <- drawdown_text(analysis = falls)$now
 now$headline
-#> [1] "Now: −6.6% from the all-time high, in its 22nd deepest fall"
+#> [1] "Now: −5.0% from the all-time high, in its 22nd deepest fall"
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
-#> - The all-time high: 7,818.93 on 6 Oct 2026, 73 days ago. The lowest
+#> - The all-time high: 7,818.93 on 6 Oct 2026, 79 days ago. The lowest
 #>   close since: 6,893.46 on 15 Dec 2026, −11.8%.
-#> - Back to the high takes a rise of +7.1% from the last close of
-#>   7,301.33.
+#> - Back to the high takes a rise of +5.2% from the last close of
+#>   7,430.93.
 #> - Earlier falls as deep as −11.8% or deeper: 21. They got back to
 #>   their high 102 to 2,744 days (median 469) after the peak, and 32 to
-#>   2,114 days (median 178) after the trough. This fall has lasted 73
+#>   2,114 days (median 178) after the trough. This fall has lasted 79
 #>   days so far.
 ```
 

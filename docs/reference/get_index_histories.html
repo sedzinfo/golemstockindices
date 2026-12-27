@@ -73,10 +73,13 @@ downloads of all the indices run at the same time (see
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># the Bovespa starts in 1995, so its history is short; offline the result is NULL</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># the Bovespa starts in 1995, so its history is short;</span></span></span>
+<span class="r-in"><span><span class="co"># offline the result is NULL</span></span></span>
 <span class="r-in"><span><span class="va">old</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>stockindices.cache_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="va">indices</span> <span class="op">&lt;-</span> <span class="fu"><a href="get_indices.html">get_indices</a></span><span class="op">(</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="va">histories</span> <span class="op">&lt;-</span> <span class="fu">golemstockindices</span><span class="fu">:::</span><span class="fu">get_index_histories</span><span class="op">(</span>indices <span class="op">=</span> <span class="va">indices</span><span class="op">[</span><span class="va">indices</span><span class="op">$</span><span class="va">label</span> <span class="op">==</span> <span class="st">"Bovespa"</span>, <span class="op">]</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">histories</span> <span class="op">&lt;-</span> <span class="fu">golemstockindices</span><span class="fu">:::</span><span class="fu">get_index_histories</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  indices <span class="op">=</span> <span class="va">indices</span><span class="op">[</span><span class="va">indices</span><span class="op">$</span><span class="va">label</span> <span class="op">==</span> <span class="st">"Bovespa"</span>, <span class="op">]</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span><span class="va">old</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>

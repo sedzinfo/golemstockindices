@@ -122,8 +122,8 @@ generate_text_color <- function(mode) {
   return(result)
 }
 #' @title Match a plotly chart to the light or dark mode of the app
-#' @description Makes the backgrounds of a plotly chart transparent and switches its text and
-#' grid colors to suit the mode.
+#' @description Makes the backgrounds of a plotly chart transparent and switches the colors of
+#' its text, grid and toolbar to suit the mode.
 #' @details plotly ignores the Bootstrap theme. The colors are set on every axis of a chart
 #' with several panels.
 #' @param p plotly object
@@ -144,10 +144,13 @@ plot_theme <- function(p, mode) {
   grid_style <- list(gridcolor = if (identical(mode, "dark")) "rgba(255,255,255,0.1)" else "rgba(0,0,0,0.1)")
   # a chart made with subplot() has an axis per panel: yaxis2, yaxis3, ...
   axes <- union(c("xaxis", "yaxis"), grep("^[xy]axis[0-9]*$", names(p$x$layout), value = TRUE))
+  # white or dark, and transparent: plotly colors its toolbar, which a phone always shows, after the
+  # background, and a transparent black gives a half-black box
+  background <- if (identical(mode, "dark")) "rgba(30,30,30,0)" else "rgba(255,255,255,0)"
   result <- do.call(plotly::layout, c(
     list(p,
-      paper_bgcolor = "rgba(0,0,0,0)",
-      plot_bgcolor = "rgba(0,0,0,0)",
+      paper_bgcolor = background,
+      plot_bgcolor = background,
       font = list(color = generate_text_color(mode = mode))
     ),
     stats::setNames(rep(list(grid_style), length(axes)), axes)

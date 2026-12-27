@@ -27,7 +27,9 @@ history <- data.frame(
   timestamp = as.Date("2026-01-01") + 0:10,
   close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
 )
-golemstockindices:::compute_drawdown_falls(analysis = compute_drawdown_analysis(history = history))
+golemstockindices:::compute_drawdown_falls(
+  analysis = compute_drawdown_analysis(history = history)
+)
 #>   rank  peak_date peak_price trough_date trough_price  fall_pct days_to_trough recovery_date days_to_recover days_total ongoing
 #> 1    1 2026-01-04        130  2026-01-05           65 -50.00000              1    2026-01-07               2          3   FALSE
 #> 2    2 2026-01-09        150  2026-01-11          105 -30.00000              2          <NA>              NA          2    TRUE

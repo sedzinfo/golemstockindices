@@ -68,12 +68,12 @@ day on which the exchange traded:
 spx <- get_history(labels = "S&P 500", start_date = as.Date("1990-01-01"))
 tail(spx[, c("label", "timestamp", "open", "high", "low", "close", "volume")])
 #>        label  timestamp    open    high     low   close     volume
-#> 9305 S&P 500 2026-12-11 7035.73 7124.74 7029.13 7066.17 6409710000
-#> 9306 S&P 500 2026-12-14 7081.46 7126.60 6983.69 6984.58 5560250000
-#> 9307 S&P 500 2026-12-15 7019.08 7025.14 6893.32 6893.46 5800150000
-#> 9308 S&P 500 2026-12-16 6929.51 6993.77 6885.91 6974.08 6076920000
 #> 9309 S&P 500 2026-12-17 7055.47 7198.50 7055.47 7196.60 5906370000
 #> 9310 S&P 500 2026-12-18 7199.26 7317.13 7181.06 7301.33 8882850000
+#> 9311 S&P 500 2026-12-21 7345.25 7366.67 7316.62 7349.16 5255780000
+#> 9312 S&P 500 2026-12-22 7313.68 7322.54 7277.36 7318.07 5006810000
+#> 9313 S&P 500 2026-12-23 7316.93 7380.31 7301.82 7378.44 4013590000
+#> 9314 S&P 500 2026-12-24 7396.35 7436.59 7393.87 7430.93 2065920000
 ```
 
 Each index’s prices are kept on disk between R sessions. Once they are
@@ -93,9 +93,10 @@ drawdown: how far the price is below its all-time high so far.
 plot_timeseries(history = spx)
 ```
 
-Zoom with the range buttons (1 year, 6 months, 7 days, …) or the slider
-under the chart. The Linear and Log buttons switch the axis of the
-prices, and a click on a legend entry hides or shows that line.
+Zoom with the range buttons (`1y` for a year, `YTD` for the year to
+date, `6m` for 6 months, `7d` for 7 days, …) or the slider under the
+chart. The Linear and Log buttons switch the axis of the prices, and a
+click on a legend entry hides or shows that line.
 
 The averages and the drawdown are calculated over the history you pass.
 Pass all of it and zoom on the chart, rather than downloading a shorter
@@ -142,9 +143,9 @@ indicators <- data.frame(
 )
 tail(indicators, 3)
 #>            date   close   middle    upper    lower      rsi
-#> 9308 2026-12-16 6974.08 7194.209 7512.095 6876.322 36.18523
-#> 9309 2026-12-17 7196.60 7187.857 7500.173 6875.541 47.60702
-#> 9310 2026-12-18 7301.33 7194.132 7510.249 6878.015 51.96474
+#> 9312 2026-12-22 7318.07 7220.116 7517.834 6922.397 52.41068
+#> 9313 2026-12-23 7378.44 7228.983 7534.372 6923.594 54.93383
+#> 9314 2026-12-24 7430.93 7241.391 7558.213 6924.568 57.06532
 ```
 
 ## Compare indices
@@ -164,12 +165,12 @@ history <- get_history(labels = c("S&P 500", "Euro Stoxx 50", "Nikkei 225"))
 prices <- compute_normalized_prices(history = history)
 tail(prices[, c("label", "timestamp", "close", "index")])
 #>       label  timestamp   close    index
-#> 735 S&P 500 2026-12-11 7066.17 102.7285
-#> 736 S&P 500 2026-12-14 6984.58 101.5423
-#> 737 S&P 500 2026-12-15 6893.46 100.2176
-#> 738 S&P 500 2026-12-16 6974.08 101.3897
-#> 739 S&P 500 2026-12-17 7196.60 104.6247
-#> 740 S&P 500 2026-12-18 7301.33 106.1473
+#> 737 S&P 500 2026-12-17 7196.60 104.2119
+#> 738 S&P 500 2026-12-18 7301.33 105.7284
+#> 739 S&P 500 2026-12-21 7349.16 106.4210
+#> 740 S&P 500 2026-12-22 7318.07 105.9708
+#> 741 S&P 500 2026-12-23 7378.44 106.8450
+#> 742 S&P 500 2026-12-24 7430.93 107.6051
 plot_compare(prices = prices)
 ```
 
@@ -231,7 +232,7 @@ tail(returns, 3)
 #>       Jan   Feb   Mar   Apr  May   Jun   Jul  Aug   Sep   Oct   Nov   Dec
 #> 2024 1.59  5.17  3.10 -4.16 4.80  3.47  1.13 2.28  2.02 -0.99  5.73 -2.50
 #> 2025 2.70 -1.42 -5.75 -0.76 6.15  4.96  2.17 1.91  3.53  2.27  0.13 -0.05
-#> 2026 1.37 -0.87 -5.09 10.42 5.15 -1.06 -0.13 2.62 -0.45 -0.93 -3.10 -0.59
+#> 2026 1.37 -0.87 -5.09 10.42 5.15 -1.06 -0.13 2.62 -0.45 -0.93 -3.10  1.17
 plot_returns_calendar(calendar = returns, label = "S&P 500")
 ```
 
@@ -266,10 +267,10 @@ chart <- plot_compare(prices = prices)
 htmlwidgets::saveWidget(chart, "compare.html")
 ```
 
-To change the layout, for example to add a title:
+To change the layout, for example the text of the title:
 
 ``` r
 plotly::layout(chart,
-  title = "The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year"
+  title = list(text = "The S&P 500, the Euro Stoxx 50 and the Nikkei 225 over the last year")
 )
 ```

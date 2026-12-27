@@ -40,7 +40,9 @@ history <- data.frame(
   label = "Alpha", timestamp = days, open = close, high = close * 1.01,
   low = close * 0.99, close = close, volume = 1e6
 )
-seasonality_text(analysis = compute_seasonality_analysis(history = history, period = "day"))
+seasonality_text(
+  analysis = compute_seasonality_analysis(history = history, period = "day")
+)
 #> $groups
 #> $groups$headline
 #> [1] "Best day: Friday, mean +0.13%; worst: Thursday, −0.07%"

@@ -47,12 +47,12 @@ columns <- c(
 )
 print(head(overview_summary[, columns]), digits = 3)
 #>            label       date close day_pct ytd_pct year_pct from_high_pct
-#> 1            AEX 2026-12-18  1117   1.333  17.387   18.790         -2.48
-#> 2 All Ordinaries 2026-12-18  8931   0.776  -0.976    0.621         -5.51
-#> 3        ASX 200 2026-12-18  8788   0.732   0.849    2.330         -5.21
-#> 4 Athens General 2026-12-18  2475   0.320  16.702   17.828        -61.06
-#> 5            ATX 2026-12-18  6196   0.431  16.323   19.374        -11.64
-#> 6         BEL 20 2026-12-18  6074   0.677  19.608   20.164         -3.45
+#> 1            AEX 2026-12-24  1138   0.400   19.60    20.86        -0.644
+#> 2 All Ordinaries 2026-12-24  9170   0.652    1.68     1.12        -2.978
+#> 3        ASX 200 2026-12-24  9027   0.651    3.59     3.02        -2.639
+#> 4 Athens General 2026-12-23  2478  -0.505   16.83    16.44       -61.012
+#> 5            ATX 2026-12-23  6341   0.768   19.05    20.84        -9.572
+#> 6         BEL 20 2026-12-24  6236   0.335   22.79    23.71        -0.886
 ```
 
 With C_T the last close, on day T, and t_k the last day at or before the
@@ -74,8 +74,8 @@ highest close of the last 52 weeks. With \mathrm{SMA}\_{200,T} the
 average of the last 200 closes, and L and H the lowest and the highest
 close after the day a year before T:
 
-\mathrm{from\\average200} = \left( \frac{C_T}{\mathrm{SMA}\_{200,T}} - 1
-\right) \times 100
+\mathrm{from\\average200\\pct} = \left(
+\frac{C_T}{\mathrm{SMA}\_{200,T}} - 1 \right) \times 100
 
 `from_low52_pct` is (C_T / L - 1) \times 100 and `from_high52_pct` is
 (C_T / H - 1) \times 100:
@@ -84,12 +84,12 @@ close after the day a year before T:
 trend <- c("label", "streak", "from_average200_pct", "from_low52_pct", "from_high52_pct")
 print(head(overview_summary[, trend]), digits = 3)
 #>            label streak from_average200_pct from_low52_pct from_high52_pct
-#> 1            AEX      2               3.783          18.62           -2.48
-#> 2 All Ordinaries      2              -0.876           4.42           -5.51
-#> 3        ASX 200      2              -0.451           5.05           -5.21
-#> 4 Athens General      3               0.327          23.32           -9.62
-#> 5            ATX      2              -1.456          19.27          -11.64
-#> 6         BEL 20      2               7.362          23.54           -3.45
+#> 1            AEX      6               5.493          20.25          -0.644
+#> 2 All Ordinaries      6               1.735           7.22          -2.978
+#> 3        ASX 200      6               2.183           7.90          -2.639
+#> 4 Athens General     -1               0.236          23.46          -9.519
+#> 5            ATX      5               0.641          22.06          -9.572
+#> 6         BEL 20      6               9.815          26.82          -0.886
 ```
 
 ## Table

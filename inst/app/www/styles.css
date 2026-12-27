@@ -231,6 +231,12 @@
     height: calc(100dvh - 130px) !important;
   }
 
+  /* smaller chart titles, so that the long ones fit the screen, in Timeseries beside the Linear and Log
+     buttons */
+  .js-plotly-plot .gtitle {
+    font-size: 14px !important;
+  }
+
   .fill-page {
     min-height: calc(100vh - 99px);
     min-height: calc(100dvh - 99px);

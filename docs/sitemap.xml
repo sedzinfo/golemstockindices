@@ -1,13 +1,12 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://sedzinfo.github.io/golemstockindices/404.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemstockindices/LICENSE-text.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemstockindices/TODO.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/articles/analyses.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/articles/golemstockindices.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/articles/index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/articles/market.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/authors.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/index.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemstockindices/LICENSE-text.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/news/index.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/about_text.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/analytics_footer.html</loc></url>
@@ -41,12 +40,12 @@
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_relative_prices.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_rolling_sum.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_rsi.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_seasonal_returns.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_seasonality_analysis.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_seasonality_groups.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_seasonal_returns.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_streak.html</loc></url>
-<url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_t_quantile.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_tail_probability.html</loc></url>
+<url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_t_quantile.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_volatility_analysis.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_volatility_daily.html</loc></url>
 <url><loc>https://sedzinfo.github.io/golemstockindices/reference/compute_volume_ratio.html</loc></url>

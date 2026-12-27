@@ -37,6 +37,9 @@ least \\2n/3\\ of the \\n\\ days before it.
 ## Examples
 
 ``` r
-golemstockindices:::compute_volume_ratio(volume = c(rep(100, 30), 300, 50), days = 30)
+golemstockindices:::compute_volume_ratio(
+  volume = c(rep(100, 30), 300, 50),
+  days = 30
+)
 #>  [1]  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA  NA 3.0 0.5
 ```

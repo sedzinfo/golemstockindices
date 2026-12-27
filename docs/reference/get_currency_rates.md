@@ -36,7 +36,8 @@ the rates around them (see
 ## Examples
 
 ``` r
-# downloads from Yahoo Finance, kept in a temporary folder; no rows when offline
+# downloads from Yahoo Finance, kept in a temporary folder;
+# no rows when offline
 options(stockindices.cache_dir = tempfile())
 head(golemstockindices:::get_currency_rates(currencies = "EUR"))
 #>   currency  timestamp per_usd

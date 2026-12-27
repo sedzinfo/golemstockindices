@@ -35,6 +35,19 @@
   - `volatility_analysis()` -\>
     [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_volatility_analysis.md)
 
+### Bug fixes and smaller changes
+
+- On phones, nothing covers the titles and buttons of
+  [`plot_timeseries()`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md)
+  and
+  [`plot_compare()`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md)
+  any more: plotly’s toolbar, which phones always show, the title and
+  the buttons have places of their own above the chart, and the legend
+  is under it. The range buttons have short labels, `1y`, `YTD`, `6m`,
+  `3m`, `1m`, `7d` and `all`, so that they fit the screen.
+- plotly’s toolbar is on the color of the page in every chart, instead
+  of a half-black box.
+
 ## golemstockindices 0.1.0
 
 - First version: a ‘shiny’ app for exploring 44 major stock market

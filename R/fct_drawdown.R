@@ -362,7 +362,7 @@ drawdown_history_text <- function(analysis) {
   }
   deepest <- episodes[1, ]
   recovery_text <- if (deepest$ongoing) {
-    "it has not got back to the high yet"
+    "it has not gotten back to the high yet"
   } else {
     sprintf(
       "the index was back at the high on %s, %s after the peak",

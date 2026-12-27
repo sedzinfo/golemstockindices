@@ -35,9 +35,12 @@ The downloads of all the indices run at the same time (see
 ## Examples
 
 ``` r
-# the Bovespa starts in 1995, so its history is short; offline the result is NULL
+# the Bovespa starts in 1995, so its history is short;
+# offline the result is NULL
 old <- options(stockindices.cache_dir = tempfile())
 indices <- get_indices()
-histories <- golemstockindices:::get_index_histories(indices = indices[indices$label == "Bovespa", ])
+histories <- golemstockindices:::get_index_histories(
+  indices = indices[indices$label == "Bovespa", ]
+)
 options(old)
 ```

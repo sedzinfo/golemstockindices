@@ -26,7 +26,9 @@ The download button saves the monthly returns as CSV.
 ## Examples
 
 ``` r
-shiny::fluidPage(golemstockindices:::mod_returns_calendar_ui(id = "returns_calendar"))
+shiny::fluidPage(
+  golemstockindices:::mod_returns_calendar_ui(id = "returns_calendar")
+)
 #> <div class="container-fluid">
 #>   <div class="d-flex align-items-center gap-3">
 #>     <span class="help-block">Index selected in the Timeseries tab</span>

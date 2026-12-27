@@ -47,10 +47,14 @@ named like `overview-2026-11-07.csv` and holds the summary unrounded.
 if (FALSE) { # interactive()
 indices <- get_indices()
 shiny::runApp(shiny::shinyApp(
-  ui = bslib::page_fluid(golemstockindices:::mod_overview_ui(id = "overview")),
+  ui = bslib::page_fluid(
+    golemstockindices:::mod_overview_ui(id = "overview")
+  ),
   server = function(input, output, session) {
     golemstockindices:::mod_overview_server(
-      id = "overview", indices = indices, dark_mode = shiny::reactive("light")
+      id = "overview",
+      indices = indices,
+      dark_mode = shiny::reactive("light")
     )
   }
 ))

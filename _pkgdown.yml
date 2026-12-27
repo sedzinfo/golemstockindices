@@ -24,6 +24,11 @@ code:
 
 destination: docs
 
+# pkgdown makes a page of every Markdown file at the root, except the README, NEWS and LICENSE: this turns the page
+# of TODO.md into a link to the home page, and keeps it out of the sitemap and the search
+redirects:
+  - ["TODO.html", "index.html"]
+
 reference:
   - title: App
     contents:

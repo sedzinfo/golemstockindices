@@ -62,7 +62,13 @@ before a holiday, as the next trading day is not known.
 ``` r
 days <- as.Date("2024-03-25") + 0:14
 days <- days[as.POSIXlt(days)$wday %in% 1:5 & days != as.Date("2024-03-29")]
-data.frame(days, group = golemstockindices:::compute_effect_days(date = days, period = "holiday"))
+data.frame(
+  days,
+  group = golemstockindices:::compute_effect_days(
+    date = days,
+    period = "holiday"
+  )
+)
 #>          days            group
 #> 1  2024-03-25       Other days
 #> 2  2024-03-26       Other days

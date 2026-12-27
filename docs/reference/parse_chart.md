@@ -49,12 +49,17 @@ the volume is rounded to whole numbers.
 ``` r
 json <- paste0(
   '{"chart":{"result":[{"meta":{"gmtoffset":-18000,',
-  '"currentTradingPeriod":{"regular":{"start":1704205800,"end":1704229200}}},',
-  '"timestamp":[1704205800,1704292200],"indicators":{"quote":[{"open":[4745.2,4725.1],',
+  '"currentTradingPeriod":{"regular":',
+  '{"start":1704205800,"end":1704229200}}},',
+  '"timestamp":[1704205800,1704292200],',
+  '"indicators":{"quote":[{"open":[4745.2,4725.1],',
   '"high":[4754.3,4729.3],"low":[4722.7,4699.7],"close":[4742.8,4704.8],',
   '"volume":[3743050000,3950760000]}]}}],"error":null}}'
 )
-golemstockindices:::parse_chart(json = json, index = golemstockindices::get_indices()[1, ])
+golemstockindices:::parse_chart(
+  json = json,
+  index = golemstockindices::get_indices()[1, ]
+)
 #>     label  timestamp   open   high    low  close     volume
 #> 1 S&P 500 2024-01-02 4745.2 4754.3 4722.7 4742.8 3743050000
 #> 2 S&P 500 2024-01-03 4725.1 4729.3 4699.7 4704.8 3950760000

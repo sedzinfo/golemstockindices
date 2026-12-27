@@ -89,7 +89,9 @@ it changed something.</p>
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span><span class="fu">golemstockindices</span><span class="fu">:::</span><span class="fu">mod_compare_ui</span><span class="op">(</span>id <span class="op">=</span> <span class="st">"compare"</span>, indices <span class="op">=</span> <span class="fu"><a href="get_indices.html">get_indices</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">shiny</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/shiny/man/fluidPage.html" class="external-link">fluidPage</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu">golemstockindices</span><span class="fu">:::</span><span class="fu">mod_compare_ui</span><span class="op">(</span>id <span class="op">=</span> <span class="st">"compare"</span>, indices <span class="op">=</span> <span class="fu"><a href="get_indices.html">get_indices</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> &lt;div class="container-fluid"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   &lt;div class="d-flex flex-wrap align-items-end gap-3"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="form-group shiny-input-container" style="width:28rem;"&gt;</span>
@@ -163,7 +165,7 @@ it changed something.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div id="compare-start" class="shiny-date-input form-group shiny-input-container"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;label class="control-label" id="compare-start-label" for="compare-start"&gt;Start date&lt;/label&gt;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;input type="text" class="form-control" aria-labelledby="compare-start-label" title="Date format: yyyy-mm-dd" data-date-language="en" data-date-week-start="0" data-date-format="yyyy-mm-dd" data-date-start-view="month" data-max-date="2026-12-19" data-initial-date="2025-12-20" data-date-autoclose="true" data-date-days-of-week-disabled="null"/&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;input type="text" class="form-control" aria-labelledby="compare-start-label" title="Date format: yyyy-mm-dd" data-date-language="en" data-date-week-start="0" data-date-format="yyyy-mm-dd" data-date-start-view="month" data-max-date="2026-12-26" data-initial-date="2025-12-27" data-date-autoclose="true" data-date-days-of-week-disabled="null"/&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;/div&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     &lt;div class="form-group shiny-input-container" style="width:11rem;"&gt;</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>       &lt;label class="control-label" id="compare-currency-label" for="compare-currency"&gt;Currency&lt;/label&gt;</span>

@@ -77,7 +77,8 @@ from the rates around them (see <code><a href="compute_bad_rates.html">compute_b
 
     <div class="section level2">
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># downloads from Yahoo Finance, kept in a temporary folder; no rows when offline</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># downloads from Yahoo Finance, kept in a temporary folder;</span></span></span>
+<span class="r-in"><span><span class="co"># no rows when offline</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/options.html" class="external-link">options</a></span><span class="op">(</span>stockindices.cache_dir <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempfile</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu">golemstockindices</span><span class="fu">:::</span><span class="fu">get_currency_rates</span><span class="op">(</span>currencies <span class="op">=</span> <span class="st">"EUR"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   currency  timestamp per_usd</span>

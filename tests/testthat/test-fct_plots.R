@@ -57,9 +57,12 @@ test_that("plot_timeseries() refuses a history of several indices", {
 
 test_that("plot_theme() switches the text color with the mode", {
   point <- plotly::plot_ly(x = 1, y = 1, type = "scatter", mode = "markers")
-  font_color <- function(mode) plotly::plotly_build(plot_theme(point, mode))$x$layout$font$color
-  expect_equal(font_color("light"), "#212529")
-  expect_equal(font_color("dark"), "#dee2e6")
+  layout <- function(mode) plotly::plotly_build(plot_theme(point, mode))$x$layout
+  expect_equal(layout("light")$font$color, "#212529")
+  expect_equal(layout("dark")$font$color, "#dee2e6")
+  # transparent, over white or dark, after which plotly colors its toolbar
+  expect_equal(layout("light")$paper_bgcolor, "rgba(255,255,255,0)")
+  expect_equal(layout("dark")$paper_bgcolor, "rgba(30,30,30,0)")
 })
 
 test_that("plot_timeseries() leaves out the volume panel of an index without volume, such as the VIX", {
@@ -116,6 +119,30 @@ test_that("the timeseries chart switches between a linear and a log axis and fit
   hook <- paste(unlist(chart$jsHooks$render), collapse = "\n")
   expect_match(hook, "plotly_relayout", fixed = TRUE)
   expect_match(hook, "candlestick", fixed = TRUE)
+})
+
+test_that("the title, the buttons and the legend stay apart on a phone, at any height of the chart", {
+  alpha <- history[history$label == "Alpha (A)", ]
+  relative <- compute_relative_prices(compute_normalized_prices(history), "Beta (B)")
+  timeseries <- plotly::plotly_build(plot_timeseries(alpha))$x$layout
+  compare <- plotly::plotly_build(plot_compare(compute_normalized_prices(history), indices = indices))$x$layout
+  with_note <- plotly::plotly_build(plot_compare(relative, indices = indices, base = "Beta (B)"))$x$layout
+  for (layout in list(timeseries, compare, with_note)) {
+    expect_equal(layout$title[c("y", "yanchor", "yref")], list(y = 1, yanchor = "top", yref = "container"))
+    expect_equal(layout$legend[c("y", "yanchor", "yref")], list(y = 0, yanchor = "bottom", yref = "container"))
+    expect_equal(layout$updatemenus[[1]][c("y", "yanchor")], list(y = 1, yanchor = "bottom"))
+    # under plotly's toolbar, 26 pixels high, which a phone always shows
+    expect_gt(layout$title$pad$t, 26)
+  }
+  # the toolbar of Timeseries fits one row of the narrowest phones without the tools that select points
+  tools <- plot_timeseries(alpha)$x$config$modeBarButtonsToRemove
+  expect_equal(unlist(tools), c("select2d", "lasso2d"))
+  # the Linear and Log buttons are above the range buttons, whose labels are short
+  expect_gt(timeseries$updatemenus[[1]]$pad$b, 20)
+  labels <- vapply(range_buttons, function(button) if (is.null(button$label)) button$step else button$label, "")
+  expect_equal(labels, c("1y", "YTD", "6m", "3m", "1m", "7d", "all"))
+  # a line under the title has a height of its own
+  expect_gt(with_note$margin$t, compare$margin$t)
 })
 
 test_that("the performance chart sorts the indices, best at the top, and leaves the VIX out", {
@@ -206,7 +233,11 @@ test_that("plot_compare() shows the indices relative to a base, with a line at 1
   relative <- compute_relative_prices(compute_normalized_prices(history), "Beta (B)")
   built <- plotly::plotly_build(plot_compare(relative, indices = indices, base = "Beta (B)"))$x
   expect_length(built$data, 1)
-  expect_match(unname(unlist(built$layout$title))[1], "Relative to Beta (B)", fixed = TRUE)
+  # the date the comparison starts on, and the currency, are in lines of their own
+  note <- "Relative to Beta (B)<br><sup>Above 100: better than the base since 2024-02-29</sup>"
+  expect_equal(unname(unlist(built$layout$title))[1], note)
+  in_euros <- plotly::plotly_build(plot_compare(relative, indices = indices, currency = "EUR", base = "Beta (B)"))$x
+  expect_equal(unname(unlist(in_euros$layout$title))[1], paste0(note, "<br><sup>In euros</sup>"))
   expect_equal(built$layout$shapes[[1]]$y0, 100)
   expect_null(plotly::plotly_build(plot_compare(compute_normalized_prices(history), indices = indices))$x$layout$shapes)
 })

@@ -30,6 +30,9 @@ Holidays are not known, so a forecast day can fall on one.
 
 ``` r
 # the Friday 6 November 2026, then the next 3 weekdays
-golemstockindices:::compute_next_weekdays(date = as.Date("2026-11-06"), n = 3)
+golemstockindices:::compute_next_weekdays(
+  date = as.Date("2026-11-06"),
+  n = 3
+)
 #> [1] "2026-11-09" "2026-11-10" "2026-11-11"
 ```

@@ -32,6 +32,9 @@ modes. With \\s\\ the `strength`, the opacity is \\\alpha = 0.75 \\ s\\.
 ## Examples
 
 ``` r
-golemstockindices:::generate_change_colors(strength = c(0, 0.5, 1), gain = TRUE)
+golemstockindices:::generate_change_colors(
+  strength = c(0, 0.5, 1),
+  gain = TRUE
+)
 #> [1] "rgba(25,135,84,0.000)" "rgba(25,135,84,0.375)" "rgba(25,135,84,0.750)"
 ```

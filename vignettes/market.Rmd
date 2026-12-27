@@ -65,7 +65,7 @@ and the distance from the highest close of the history is $(C_T / \max C - 1) \t
 
 The summary also gives the trend of the last year: `streak`, the run of rises (positive) or falls (negative) up to the last close, and how far the last close is from its 200-day average and from its lowest and highest close of the last 52 weeks. With $\mathrm{SMA}_{200,T}$ the average of the last 200 closes, and $L$ and $H$ the lowest and the highest close after the day a year before $T$:
 
-$$\mathrm{from\_average200} = \left( \frac{C_T}{\mathrm{SMA}_{200,T}} - 1 \right) \times 100$$
+$$\mathrm{from\_average200\_pct} = \left( \frac{C_T}{\mathrm{SMA}_{200,T}} - 1 \right) \times 100$$
 
 `from_low52_pct` is $(C_T / L - 1) \times 100$ and `from_high52_pct` is $(C_T / H - 1) \times 100$:
 

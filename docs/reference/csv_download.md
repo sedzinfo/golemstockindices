@@ -37,8 +37,12 @@ download fails and the app keeps running.
 ## Examples
 
 ``` r
-# in a module server, assign it to an output, with downloadButton(ns("csv"), "CSV") in its UI
-handler <- golemstockindices:::csv_download(data = function() head(mtcars), stem = "cars")
+# in a module server, assign it to an output, with
+# downloadButton(ns("csv"), "CSV") in its UI
+handler <- golemstockindices:::csv_download(
+  data = function() head(mtcars),
+  stem = "cars"
+)
 class(handler)
 #> [1] "shiny.render.function" "function"             
 ```

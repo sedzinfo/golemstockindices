@@ -31,7 +31,13 @@ is dropped.
 ## Examples
 
 ``` r
-chart <- plotly::plot_ly(x = 1:3, y = 1:3, type = "scatter", mode = "lines", hovertemplate = "%{y}")
+chart <- plotly::plot_ly(
+  x = 1:3,
+  y = 1:3,
+  type = "scatter",
+  mode = "lines",
+  hovertemplate = "%{y}"
+)
 golemstockindices:::compact_traces(p = chart)$x$data[[1]]$hovertemplate
 #> [1] "%{y}"
 ```

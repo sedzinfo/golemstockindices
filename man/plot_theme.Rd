@@ -15,8 +15,8 @@ plot_theme(p, mode)
 the plotly object \code{p}, with its layout changed
 }
 \description{
-Makes the backgrounds of a plotly chart transparent and switches its text and
-grid colors to suit the mode.
+Makes the backgrounds of a plotly chart transparent and switches the colors of
+its text, grid and toolbar to suit the mode.
 }
 \details{
 plotly ignores the Bootstrap theme. The colors are set on every axis of a chart
