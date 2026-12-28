@@ -48,7 +48,7 @@ The names on the rename sheet of 2026-12-17 were decided, and the renamed ones c
 
 ## Charts
 
-- [ ] **Titles under plotly's toolbar**: phones and tablets always show the toolbar, and it covers the titles of `plot_performance()`, `plot_returns_calendar()`, `plot_seasonality()`, `plot_volatility()` and `plot_drawdowns()`; only `plot_timeseries()` and `plot_compare()` keep a row free for it. golemenviro moves it above the chart on touch screens (`pkgdown/extra.css`, and `inst/app/www/custom.css` for its app): the same rules here, or one rule for every app in `sedzinfo.github.io/shiny/apps.css`?
+- [ ] **Titles under plotly's toolbar, in the app**: phones and tablets always show the toolbar, and it covers the titles of `plot_performance()`, `plot_returns_calendar()`, `plot_seasonality()`, `plot_volatility()` and `plot_drawdowns()`; only `plot_timeseries()` and `plot_compare()` keep a row free for it. golemenviro's app moves it above the chart (`inst/app/www/custom.css`), as every pkgdown site does on touch screens (`sedzinfo.github.io/pkgdown/sites.css`): the same rule here, or one rule for every app in `sedzinfo.github.io/shiny/apps.css`?
 - [ ] **market.Rmd on phones**: `plot_performance()` cuts the end of the line under its title and the labels of the longest rises. In the app they fit.
 - [ ] **analyses.Rmd on phones**: the legend at the right of `plot_forecast()` takes almost half of the width. golemcrypto has it under the chart.
 - [ ] **Hover text of plot_timeseries()**: with years in view it gives the month only ("Aug 2026"). golemcrypto sets `hoverformat = "%Y-%m-%d"` on its date axes.
