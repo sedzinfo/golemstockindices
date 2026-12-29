@@ -78,7 +78,7 @@ compute_relative_prices <- function(prices, base) {
   return(others)
 }
 ##########################################################################################
-# MONTHLY RETURNS
+# COMPUTE MONTHLY RETURNS OF AN INDEX
 ##########################################################################################
 #' @title Compute monthly returns of an index
 #' @description Computes the return of each month, in percent, from its last close and the last close of the month before.
@@ -99,7 +99,7 @@ compute_relative_prices <- function(prices, base) {
 #' )
 #' compute_monthly_returns(history = history)
 compute_monthly_returns <- function(history) {
-  check_one_index(history = history)
+  check_one(history = history)
   month_close <- tapply(history$close, format(history$timestamp, "%Y-%m"), function(x) x[length(x)])
   month_return <- round((month_close / c(NA, utils::head(month_close, -1)) - 1) * 100, 2)
   months <- names(month_close)
@@ -434,7 +434,7 @@ compute_performance <- function(summary, indices, period = performance_periods, 
   return(changes)
 }
 ##########################################################################################
-# CLOSES TEXT
+# WRITE THE LINE ABOVE THE OVERVIEW TABLE
 ##########################################################################################
 #' @title Write the line above the overview table
 #' @description Writes the day most indices last closed on and the indices whose last close is of another day.
@@ -454,15 +454,21 @@ compute_performance <- function(summary, indices, period = performance_periods, 
 #'   label = c("S&P 500", "Nikkei 225", "DAX"),
 #'   date = as.Date(c("2026-11-06", "2026-11-06", "2026-11-05"))
 #' )
-#' indices <- data.frame(label = last_days$label, region = c("US", "Asia-Pacific", "Europe"))
+#' indices <- data.frame(
+#'   label = last_days$label,
+#'   region = c("US", "Asia-Pacific", "Europe")
+#' )
 #' # the index a day behind is named
-#' golemstockindices:::closes_text(summary = last_days, indices = indices)
-closes_text <- function(summary, indices) {
+#' golemstockindices:::generate_closes_text(
+#'   summary = last_days,
+#'   indices = indices
+#' )
+generate_closes_text <- function(summary, indices) {
   dates <- summary$date
   counts <- table(format(dates))
   # the day most indices share, the newest of a tie
   main <- max(as.Date(names(counts)[counts == max(counts)]))
-  text <- paste0("Daily closes from Yahoo Finance, up to ", long_date(date = main))
+  text <- paste0("Daily closes from Yahoo Finance, up to ", format_long_date(date = main))
   others <- sort(unique(dates[dates != main]), decreasing = TRUE)
   if (length(others) == 0) {
     return(text)
@@ -485,7 +491,7 @@ closes_text <- function(summary, indices) {
     } else {
       c(regions[whole], rest)
     }
-    parts[i] <- paste(long_date(date = others[i]), "for", str_and_list(x = unname(who)))
+    parts[i] <- paste(format_long_date(date = others[i]), "for", str_and_list(x = unname(who)))
   }
   return(paste0(text, "; ", paste(parts, collapse = "; ")))
 }

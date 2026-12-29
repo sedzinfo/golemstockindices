@@ -175,7 +175,7 @@ generate_button_colors <- function(mode) {
   return(result)
 }
 ##########################################################################################
-# CHECKS
+# STOP WHEN A PRICE HISTORY HOLDS MORE THAN ONE INDEX
 ##########################################################################################
 #' @title Stop when a price history holds more than one index
 #' @description Stops with a clear error when a history of several indices reaches a function
@@ -186,8 +186,8 @@ generate_button_colors <- function(mode) {
 #' @keywords internal
 #' @examples
 #' history <- data.frame(label = c("Alpha (A)", "Beta (B)"))
-#' try(golemstockindices:::check_one_index(history = history))
-check_one_index <- function(history) {
+#' try(golemstockindices:::check_one(history = history))
+check_one <- function(history) {
   indices <- unique(history$label)
   if (length(indices) > 1) {
     stop(
@@ -220,8 +220,8 @@ compute_minutes_since <- function(time) {
 #' @title Build one card of a summary in words
 #' @description Builds a card of the Volatility and Drawdowns tabs: a headline and a list of
 #' sentences.
-#' @param part list with a `headline` and `points`, as in the results of [volatility_text()]
-#'   and [drawdown_text()]
+#' @param part list with a `headline` and `points`, as in the results of [generate_volatility_text()]
+#'   and [generate_drawdown_text()]
 #' @return [bslib::card()]
 #' @importFrom bslib card card_header card_body
 #' @keywords internal

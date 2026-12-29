@@ -228,7 +228,7 @@ convert_prices <- function(history, to = c("local", "USD", "EUR"), indices = get
   return(history)
 }
 ##########################################################################################
-# MISSING RATES TEXT
+# WRITE THE INDICES A CONVERSION LEFT OUT
 ##########################################################################################
 #' @title Write the indices a conversion left out
 #' @description Writes the sentence above the charts that names the indices
@@ -240,10 +240,16 @@ convert_prices <- function(history, to = c("local", "USD", "EUR"), indices = get
 #' @return character string, or `NULL` when no index was left out
 #' @noRd
 #' @examples
-#' golemstockindices:::missing_rates_text(labels = c("DAX", "Bovespa", "DAX"), converted = "DAX")
+#' golemstockindices:::generate_missing_rates_text(
+#'   labels = c("DAX", "Bovespa", "DAX"),
+#'   converted = "DAX"
+#' )
 #' # NULL when nothing was left out
-#' golemstockindices:::missing_rates_text(labels = "DAX", converted = "DAX")
-missing_rates_text <- function(labels, converted) {
+#' golemstockindices:::generate_missing_rates_text(
+#'   labels = "DAX",
+#'   converted = "DAX"
+#' )
+generate_missing_rates_text <- function(labels, converted) {
   left_out <- setdiff(unique(labels), unique(converted))
   if (length(left_out) == 0) {
     return(NULL)

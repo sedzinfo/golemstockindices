@@ -15,7 +15,7 @@ generate_file_stem <- function(label) {
   return(result)
 }
 ##########################################################################################
-# CSV DOWNLOAD
+# BUILD A DOWNLOAD HANDLER THAT SAVES A DATA FRAME AS CSV
 ##########################################################################################
 #' @title Build a download handler that saves a data frame as CSV
 #' @description Builds the `downloadHandler()` behind the CSV buttons of the app.
@@ -31,12 +31,12 @@ generate_file_stem <- function(label) {
 #' @examples
 #' # in a module server, assign it to an output, with
 #' # downloadButton(ns("csv"), "CSV") in its UI
-#' handler <- golemstockindices:::csv_download(
+#' handler <- golemstockindices:::generate_csv_download(
 #'   data = function() head(mtcars),
 #'   stem = "cars"
 #' )
 #' class(handler)
-csv_download <- function(data, stem) {
+generate_csv_download <- function(data, stem) {
   result <- downloadHandler(
     filename = function() {
       return(paste0(if (is.function(stem)) stem() else stem, "-", format(Sys.Date()), ".csv"))

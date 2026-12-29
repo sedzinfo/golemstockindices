@@ -47,7 +47,7 @@ mod_drawdowns_ui <- function(id) {
   return(page)
 }
 ##########################################################################################
-# DRAWDOWNS TAB: SERVER
+# RUN THE DRAWDOWNS TAB SERVER
 ##########################################################################################
 #' @title Run the Drawdowns tab server
 #' @description Analyzes the falls of the index selected in the Timeseries
@@ -56,15 +56,16 @@ mod_drawdowns_ui <- function(id) {
 #' @details The CSV file is named like `s-p-500-drawdowns-2026-11-06.csv` and
 #' holds [compute_drawdown_falls()]: a row per fall of the chosen size.
 #' @param id module namespace id, must match the id used in
-#'   [mod_drawdowns_ui()].
+#'   [mod_drawdowns_ui()]
 #' @param history reactive returning the price history of the selected index,
-#'   from [mod_timeseries_server()].
+#'   from [mod_timeseries_server()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
-#'   app.
+#'   app
 #' @return nothing, called for registering the module server
 #' @import shiny
 #' @importFrom plotly renderPlotly
 #' @importFrom DT renderDT
+#' @importFrom bslib layout_columns breakpoints
 #' @keywords internal
 #' @examplesIf interactive()
 #' days <- seq(Sys.Date() - 800, Sys.Date(), by = "day")
@@ -86,7 +87,7 @@ mod_drawdowns_ui <- function(id) {
 #'   }
 #' ))
 mod_drawdowns_server <- function(id, history, dark_mode) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     min_depth <- reactive(if (is.null(input$min_depth)) 20 else as.numeric(input$min_depth))
 
     analysis <- reactive({
@@ -97,7 +98,7 @@ mod_drawdowns_server <- function(id, history, dark_mode) {
     })
 
     output$summary <- renderUI({
-      analysis_text <- drawdown_text(analysis = analysis())
+      analysis_text <- generate_drawdown_text(analysis = analysis())
       bslib::layout_columns(
         col_widths = bslib::breakpoints(sm = 12, lg = 6),
         class = "mt-2",
@@ -108,11 +109,12 @@ mod_drawdowns_server <- function(id, history, dark_mode) {
 
     output$plot <- plotly::renderPlotly(plot_drawdowns(analysis = analysis(), mode = dark_mode()))
 
-    output$table <- DT::renderDT(drawdown_table(analysis = analysis()))
+    output$table <- DT::renderDT(generate_drawdown_table(analysis = analysis()))
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive(compute_drawdown_falls(analysis = analysis())),
       stem = reactive(paste0(generate_file_stem(label = analysis()$index), "-drawdowns"))
     )
   })
+  return(result)
 }

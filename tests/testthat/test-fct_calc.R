@@ -93,26 +93,26 @@ test_that("compute_index_summary() counts back from the end of a month to the en
   expect_equal(up_to("2024-02-29")$year_pct, (close_on("2024-02-29") / close_on("2023-02-28") - 1) * 100)
 })
 
-test_that("closes_text() gives the day most indices closed on, and the others by day", {
+test_that("generate_closes_text() gives the day most indices closed on, and the others by day", {
   indices <- get_indices()
   friday <- as.Date("2026-11-06")
   last_days <- data.frame(label = indices$label, date = friday)
-  expect_equal(closes_text(last_days, indices), "Daily closes from Yahoo Finance, up to 6 Nov 2026")
+  expect_equal(generate_closes_text(last_days, indices), "Daily closes from Yahoo Finance, up to 6 Nov 2026")
   # the hour of trading of Mumbai on Diwali, a Sunday, puts the Sensex ahead of the rest
   last_days$date[last_days$label == "Sensex"] <- as.Date("2026-11-08")
-  expect_equal(closes_text(last_days, indices), "Daily closes from Yahoo Finance, up to 6 Nov 2026; 8 Nov 2026 for Sensex")
+  expect_equal(generate_closes_text(last_days, indices), "Daily closes from Yahoo Finance, up to 6 Nov 2026; 8 Nov 2026 for Sensex")
   # a weekday morning in Europe: Asia-Pacific has closed today, and a holiday keeps the Bovespa behind
   last_days$date <- as.Date("2026-11-09")
   last_days$date[indices$region == "Asia-Pacific"] <- as.Date("2026-11-10")
   last_days$date[last_days$label == "Bovespa"] <- friday
   expect_equal(
-    closes_text(last_days, indices),
+    generate_closes_text(last_days, indices),
     "Daily closes from Yahoo Finance, up to 9 Nov 2026; 10 Nov 2026 for the Asia-Pacific indices; 6 Nov 2026 for Bovespa"
   )
   # more than four indices that are not a whole region are counted, as the table has their days
   last_days$date <- friday
   last_days$date[last_days$label %in% c("DAX", "CAC 40", "IBEX 35", "FTSE MIB", "SMI")] <- as.Date("2026-11-05")
-  expect_equal(closes_text(last_days, indices), "Daily closes from Yahoo Finance, up to 6 Nov 2026; 5 Nov 2026 for 5 indices")
+  expect_equal(generate_closes_text(last_days, indices), "Daily closes from Yahoo Finance, up to 6 Nov 2026; 5 Nov 2026 for 5 indices")
 })
 
 test_that("compute_streak() counts the closes in a row that rose or fell", {

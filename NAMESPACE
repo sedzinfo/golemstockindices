@@ -24,12 +24,15 @@ export(compute_streak)
 export(compute_volatility_analysis)
 export(compute_volume_ratio)
 export(convert_prices)
-export(drawdown_table)
-export(drawdown_text)
+export(generate_drawdown_table)
+export(generate_drawdown_text)
+export(generate_overview_table)
+export(generate_seasonality_table)
+export(generate_seasonality_text)
+export(generate_volatility_text)
 export(get_currency_rates)
 export(get_history)
 export(get_indices)
-export(overview_table)
 export(plot_compare)
 export(plot_drawdowns)
 export(plot_forecast)
@@ -39,9 +42,6 @@ export(plot_seasonality)
 export(plot_timeseries)
 export(plot_volatility)
 export(run_app)
-export(seasonality_table)
-export(seasonality_text)
-export(volatility_text)
 import(shiny)
 importFrom(DT,
   DTOutput,
@@ -55,11 +55,13 @@ importFrom(DT,
   styleInterval
 )
 importFrom(bslib,
+  breakpoints,
   bs_theme,
   card,
   card_body,
   card_header,
   input_dark_mode,
+  layout_columns,
   nav_item,
   nav_spacer,
   page_navbar

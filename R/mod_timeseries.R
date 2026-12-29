@@ -55,7 +55,7 @@ mod_timeseries_ui <- function(id, indices) {
   return(page)
 }
 ##########################################################################################
-# TIMESERIES TAB: SERVER
+# RUN THE TIMESERIES TAB SERVER
 ##########################################################################################
 #' @title Run the Timeseries tab server
 #' @description Gets the whole price history of the selected index and renders
@@ -65,13 +65,13 @@ mod_timeseries_ui <- function(id, indices) {
 #' has the columns `date`, `label`, `open`, `high`, `low`, `close` and
 #' `volume`.
 #' @param id module namespace id, must match the id used in
-#'   [mod_timeseries_ui()].
+#'   [mod_timeseries_ui()]
 #' @param indices data frame of indices from [get_indices()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
-#'   app.
+#'   app
 #' @return reactive returning the price history of the selected index, from
 #'   [get_history()], which the Returns calendar, Seasonality, Volatility and
-#'   Drawdowns tabs reuse.
+#'   Drawdowns tabs reuse
 #' @import shiny
 #' @importFrom plotly renderPlotly
 #' @keywords internal
@@ -91,7 +91,7 @@ mod_timeseries_ui <- function(id, indices) {
 #'   }
 #' ))
 mod_timeseries_server <- function(id, indices, dark_mode) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     # downloads live in reactives, so toggling dark mode re-draws without re-downloading;
     # the whole history, which starts in 1927 for the S&P 500
     history <- reactive(get_history(labels = input$index, start_date = as.Date("1900-01-01"), indices = indices))
@@ -104,7 +104,7 @@ mod_timeseries_server <- function(id, indices, dark_mode) {
       )
     })
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive({
         req(history())
         data.frame(date = history()$timestamp, history()[c("label", "open", "high", "low", "close", "volume")])
@@ -117,4 +117,5 @@ mod_timeseries_server <- function(id, indices, dark_mode) {
 
     return(history)
   })
+  return(result)
 }

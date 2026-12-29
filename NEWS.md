@@ -7,16 +7,22 @@
   * `drawdown()` -> `compute_drawdown()`
   * `drawdown_analysis()` -> `compute_drawdown_analysis()`
   * `drawdown_episodes()` -> `compute_drawdown_episodes()`
+  * `drawdown_table()` -> `generate_drawdown_table()`
+  * `drawdown_text()` -> `generate_drawdown_text()`
   * `index_summary()` -> `compute_index_summary()`
   * `market_status()` -> `compute_market_status()`
   * `monthly_returns()` -> `compute_monthly_returns()`
   * `moving_average()` -> `compute_moving_average()`
   * `normalize_prices()` -> `compute_normalized_prices()`
+  * `overview_table()` -> `generate_overview_table()`
   * `relative_prices()` -> `compute_relative_prices()`
   * `rsi()` -> `compute_rsi()`
   * `seasonal_returns()` -> `compute_seasonal_returns()`
   * `seasonality_analysis()` -> `compute_seasonality_analysis()`
+  * `seasonality_table()` -> `generate_seasonality_table()`
+  * `seasonality_text()` -> `generate_seasonality_text()`
   * `volatility_analysis()` -> `compute_volatility_analysis()`
+  * `volatility_text()` -> `generate_volatility_text()`
 
 ## New functions
 
@@ -34,6 +40,7 @@
 * plotly's toolbar is on the color of the page in every chart, instead of a half-black box.
 * The hover text of `plot_timeseries()`, `plot_compare()`, `plot_drawdowns()` and `plot_volatility()` shows the day, not only the month, with the whole history in view.
 * `plot_forecast()` has its legend under the chart, where it leaves the chart the whole width of a phone.
+* The charts of the app always fill the page. A chart whose tab was left while it was loading, or right after a switch of the color mode, stayed 700 px wide, on a phone twice as wide as the screen.
 
 # golemstockindices 0.1.0
 

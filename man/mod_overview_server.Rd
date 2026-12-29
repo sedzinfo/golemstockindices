@@ -8,17 +8,17 @@ mod_overview_server(id, indices, dark_mode)
 }
 \arguments{
 \item{id}{module namespace id, must match the id used in
-\code{\link[=mod_overview_ui]{mod_overview_ui()}}.}
+\code{\link[=mod_overview_ui]{mod_overview_ui()}}}
 
 \item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 
 \item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+app}
 }
 \value{
 list of two reactives, for \code{\link[=mod_performance_server]{mod_performance_server()}}: \code{summary},
 the \code{\link[=compute_index_summary]{compute_index_summary()}} of every index, and \code{history}, their whole price
-histories.
+histories
 }
 \description{
 Gets the whole history of every index, sums it up with

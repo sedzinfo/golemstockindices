@@ -111,7 +111,7 @@ test_that("the about tab explains every tab, every column of the overview and ev
   for (tab in c("Overview", "Performance", "Timeseries", "Compare", "Returns calendar", "Seasonality", "Volatility", "Drawdowns")) {
     expect_match(page, paste0(">", tab, "</h3>"), fixed = TRUE, label = tab)
   }
-  for (column in names(overview_table(compute_index_summary(history), indices)$x$data)) {
+  for (column in names(generate_overview_table(compute_index_summary(history), indices)$x$data)) {
     expect_match(page, paste0("<code>", column, "</code>"), fixed = TRUE, label = column)
   }
   for (index in get_indices()$label) {

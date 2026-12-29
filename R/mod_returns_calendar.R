@@ -31,7 +31,7 @@ mod_returns_calendar_ui <- function(id) {
   return(page)
 }
 ##########################################################################################
-# RETURNS CALENDAR TAB: SERVER
+# RUN THE RETURNS CALENDAR TAB SERVER
 ##########################################################################################
 #' @title Run the Returns calendar tab server
 #' @description Renders the monthly returns of the index selected in the
@@ -39,11 +39,11 @@ mod_returns_calendar_ui <- function(id) {
 #' @details The CSV file is named like `s-p-500-monthly-returns-2026-10-24.csv`
 #' and has a `year` column and one column per month.
 #' @param id module namespace id, must match the id used in
-#'   [mod_returns_calendar_ui()].
+#'   [mod_returns_calendar_ui()]
 #' @param history reactive returning the price history of the selected index,
-#'   from [mod_timeseries_server()].
+#'   from [mod_timeseries_server()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
-#'   app.
+#'   app
 #' @return nothing, called for registering the module server
 #' @import shiny
 #' @importFrom plotly renderPlotly
@@ -68,7 +68,7 @@ mod_returns_calendar_ui <- function(id) {
 #'   }
 #' ))
 mod_returns_calendar_server <- function(id, history, dark_mode) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     calendar <- reactive({
       validate(need(history(), "Data not available for this index"))
       compute_monthly_returns(history = history())
@@ -79,9 +79,10 @@ mod_returns_calendar_server <- function(id, history, dark_mode) {
       plot_returns_calendar(calendar = calendar(), label = unique(history()$label), mode = dark_mode())
     })
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive(data.frame(year = as.integer(rownames(calendar())), calendar(), check.names = FALSE, row.names = NULL)),
       stem = reactive(paste0(generate_file_stem(label = unique(history()$label)), "-monthly-returns"))
     )
   })
+  return(result)
 }

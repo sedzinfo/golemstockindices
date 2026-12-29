@@ -3,8 +3,8 @@
 ##########################################################################################
 #' @title Build the Overview tab
 #' @description Builds the strip of the exchanges that are open, the table of
-#' all the indices from [overview_table()] and the table of the exchanges from
-#' [market_table()].
+#' all the indices from [generate_overview_table()] and the table of the exchanges from
+#' [generate_market_table()].
 #' @details Above the table are a line with the date of the last closes and a
 #' button that downloads the table as CSV. The table of the exchanges and
 #' their trading hours is at the bottom. The chart of the performance of the
@@ -38,7 +38,7 @@ mod_overview_ui <- function(id) {
   return(page)
 }
 ##########################################################################################
-# OVERVIEW TAB: SERVER
+# RUN THE OVERVIEW TAB SERVER
 ##########################################################################################
 #' @title Run the Overview tab server
 #' @description Gets the whole history of every index, sums it up with
@@ -49,13 +49,13 @@ mod_overview_ui <- function(id) {
 #' the table of the exchanges follow the clock every minute. The CSV file is
 #' named like `overview-2026-11-07.csv` and holds the summary unrounded.
 #' @param id module namespace id, must match the id used in
-#'   [mod_overview_ui()].
+#'   [mod_overview_ui()]
 #' @param indices data frame of indices from [get_indices()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
-#'   app.
+#'   app
 #' @return list of two reactives, for [mod_performance_server()]: `summary`,
 #'   the [compute_index_summary()] of every index, and `history`, their whole price
-#'   histories.
+#'   histories
 #' @import shiny
 #' @importFrom DT renderDT
 #' @keywords internal
@@ -74,7 +74,7 @@ mod_overview_ui <- function(id) {
 #'   }
 #' ))
 mod_overview_server <- function(id, indices, dark_mode) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     history <- reactive({
       invalidateLater(history_minutes * 60 * 1000)
       index_history <- get_history(labels = indices$label, start_date = as.Date("1900-01-01"), indices = indices)
@@ -88,11 +88,12 @@ mod_overview_server <- function(id, indices, dark_mode) {
       compute_market_status()
     })
 
-    output$markets <- renderUI(market_strip(status = status(), table_id = session$ns("exchanges")))
-    output$exchange_table <- renderUI(market_table(status = status()))
-    output$updated <- renderText(closes_text(summary = overview_summary(), indices = indices))
-    output$table <- DT::renderDT(overview_table(summary = overview_summary(), indices = indices, history = history()))
-    output$csv <- csv_download(data = overview_summary, stem = "overview")
+    output$markets <- renderUI(generate_market_strip(status = status(), table_id = session$ns("exchanges")))
+    output$exchange_table <- renderUI(generate_market_table(status = status()))
+    output$updated <- renderText(generate_closes_text(summary = overview_summary(), indices = indices))
+    output$table <- DT::renderDT(generate_overview_table(summary = overview_summary(), indices = indices, history = history()))
+    output$csv <- generate_csv_download(data = overview_summary, stem = "overview")
     return(list(summary = overview_summary, history = history))
   })
+  return(result)
 }

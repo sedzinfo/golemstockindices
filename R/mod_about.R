@@ -1,5 +1,5 @@
 ##########################################################################################
-# ABOUT TAB
+# READ THE TEXT OF THE ABOUT TAB
 ##########################################################################################
 #' @title Read the text of the About tab
 #' @description Reads `inst/app/about.md` and fills in how often the data are
@@ -8,8 +8,8 @@
 #' @return the Markdown text, as one string
 #' @keywords internal
 #' @examples
-#' cat(substr(golemstockindices:::about_text(), 1, 300))
-about_text <- function() {
+#' cat(substr(golemstockindices:::get_about_text(), 1, 300))
+get_about_text <- function() {
   text <- paste(readLines(app_sys("app/about.md"), encoding = "UTF-8"), collapse = "\n")
   values <- c(history_minutes = history_minutes)
   for (name in names(values)) {
@@ -18,11 +18,11 @@ about_text <- function() {
   return(text)
 }
 ##########################################################################################
-# ABOUT TAB: UI
+# BUILD THE ABOUT TAB
 ##########################################################################################
 #' @title Build the About tab
 #' @description Builds what each tab shows and how its numbers are
-#' calculated, from [about_text()].
+#' calculated, from [get_about_text()].
 #' @details The text holds an example of the linear and log axes of the
 #' Compare tab where it marks its place.
 #' @param id module namespace id
@@ -34,7 +34,7 @@ about_text <- function() {
 #' shiny::fluidPage(golemstockindices:::mod_about_ui(id = "about"))
 mod_about_ui <- function(id) {
   ns <- NS(id)
-  text <- strsplit(about_text(), "<!-- scales example -->", fixed = TRUE)[[1]]
+  text <- strsplit(get_about_text(), "<!-- scales example -->", fixed = TRUE)[[1]]
   page <- div(
     class = "about",
     markdown(text[1]),

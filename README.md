@@ -103,7 +103,7 @@ library(golemstockindices)
 # the indices, and where each stands
 get_indices()
 histories <- get_history(labels = get_indices()$label, start_date = as.Date("1900-01-01"))
-overview_table(summary = compute_index_summary(history = histories))
+generate_overview_table(summary = compute_index_summary(history = histories))
 
 # one index since 2020: candlestick chart and monthly returns
 spx <- get_history(labels = "S&P 500", start_date = as.Date("2020-01-01"))
@@ -117,21 +117,21 @@ spx <- get_history(labels = "S&P 500", start_date = as.Date("1900-01-01"))
 
 # are some days, months or years of the presidential cycle better than others?
 seasons <- compute_seasonality_analysis(history = spx, period = "year")
-seasonality_text(analysis = seasons)
+generate_seasonality_text(analysis = seasons)
 plot_seasonality(analysis = seasons)
 
 # calendar effects: "turn" of the month, days before a "holiday", "santa" rally, Sell in May ("half")
-seasonality_text(analysis = compute_seasonality_analysis(history = spx, period = "turn"))
+generate_seasonality_text(analysis = compute_seasonality_analysis(history = spx, period = "turn"))
 
 # is the recent volatility normal? (needs more than a year of history)
 analysis <- compute_volatility_analysis(history = spx)
-volatility_text(analysis = analysis)
+generate_volatility_text(analysis = analysis)
 analysis$forecast$days   # the 95% range of the next 5 closes
 plot_volatility(analysis = analysis)
 
 # how far below its all-time high, against its earlier falls
 falls <- compute_drawdown_analysis(history = spx)
-drawdown_text(analysis = falls)
+generate_drawdown_text(analysis = falls)
 plot_drawdowns(analysis = falls)
 
 # several indices over the last year, starting at 100

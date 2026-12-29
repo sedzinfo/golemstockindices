@@ -29,7 +29,7 @@ knitr::opts_chunk$set(eval = online)
 
 `r if (!online) "> The prices could not be downloaded when this page was built, so the code is shown without its results."`
 
-The Overview and Performance tabs of the [golemstockindices app](https://sedzinfo-golemstockindices.share.connect.posit.cloud/) show where every index stands. In R, `compute_index_summary()` calculates the numbers, `overview_table()` shows them as a table, `plot_performance()` draws them as a chart, and `compute_market_status()` says which exchanges are open.
+The Overview and Performance tabs of the [golemstockindices app](https://sedzinfo-golemstockindices.share.connect.posit.cloud/) show where every index stands. In R, `compute_index_summary()` calculates the numbers, `generate_overview_table()` shows them as a table, `plot_performance()` draws them as a chart, and `compute_market_status()` says which exchanges are open.
 
 ## Download every index
 
@@ -76,12 +76,12 @@ print(head(overview_summary[, trend]), digits = 3)
 
 ## Table
 
-`overview_table()` shows the summary as a sortable table, in the order of `get_indices()`. It adds the region and the currency of each index from `indices`, and, when you pass the history, a small line of its last year. The streak shows as *3 up*, *2 down* or *flat*. The changes are shaded red for falls and green for rises, each column on its own scale, and the distance from the high is red, more strongly the further it is:
+`generate_overview_table()` shows the summary as a sortable table, in the order of `get_indices()`. It adds the region and the currency of each index from `indices`, and, when you pass the history, a small line of its last year. The streak shows as *3 up*, *2 down* or *flat*. The changes are shaded red for falls and green for rises, each column on its own scale, and the distance from the high is red, more strongly the further it is:
 
 <!-- the table is wider than the page: it scrolls sideways instead of running over the side bar -->
 ::: {style="overflow-x: auto;"}
 ```{r table}
-overview_table(summary = overview_summary, indices = indices, history = history)
+generate_overview_table(summary = overview_summary, indices = indices, history = history)
 ```
 :::
 
@@ -131,7 +131,7 @@ It knows the regular sessions on weekdays, but not the holidays, so on a holiday
 chart <- plot_performance(summary = overview_summary, indices = indices, period = "ytd", mode = "dark")
 htmlwidgets::saveWidget(chart, "performance.html")
 htmlwidgets::saveWidget(
-  overview_table(summary = overview_summary, indices = indices, history = history),
+  generate_overview_table(summary = overview_summary, indices = indices, history = history),
   "overview.html"
 )
 ```

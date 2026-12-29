@@ -44,7 +44,7 @@ mod_performance_ui <- function(id) {
   return(page)
 }
 ##########################################################################################
-# PERFORMANCE TAB: SERVER
+# RUN THE PERFORMANCE TAB SERVER
 ##########################################################################################
 #' @title Run the Performance tab server
 #' @description Shows the change of every index over the period picked, in
@@ -56,17 +56,18 @@ mod_performance_ui <- function(id) {
 #' `performance-ytd-usd-2026-11-07.csv` in US dollars, and holds the changes
 #' of the chart from [compute_performance()], unrounded.
 #' @param id module namespace id, must match the id used in
-#'   [mod_performance_ui()].
+#'   [mod_performance_ui()]
 #' @param summary reactive returning the [compute_index_summary()] of every index,
-#'   as [mod_overview_server()] returns it.
+#'   as [mod_overview_server()] returns it
 #' @param history reactive returning the whole price history of every index,
-#'   as [mod_overview_server()] returns it, to convert.
+#'   as [mod_overview_server()] returns it, to convert
 #' @param indices data frame of indices from [get_indices()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
-#'   app.
+#'   app
 #' @return nothing, called for registering the module server
 #' @import shiny
 #' @importFrom plotly renderPlotly
+#' @importFrom stats ave
 #' @keywords internal
 #' @examplesIf interactive()
 #' indices <- get_indices()
@@ -90,7 +91,7 @@ mod_performance_ui <- function(id) {
 #'   }
 #' ))
 mod_performance_server <- function(id, summary, history, indices, dark_mode) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     period <- reactive(if (is.null(input$period)) "ytd" else input$period)
     currency <- reactive(if (is.null(input$currency)) "local" else input$currency)
 
@@ -112,7 +113,7 @@ mod_performance_server <- function(id, summary, history, indices, dark_mode) {
 
     output$note <- renderUI({
       req(currency() != "local")
-      missing_text <- missing_rates_text(labels = summary()$label, converted = converted()$label)
+      missing_text <- generate_missing_rates_text(labels = summary()$label, converted = converted()$label)
       if (!is.null(missing_text)) helpText(missing_text)
     })
 
@@ -120,9 +121,10 @@ mod_performance_server <- function(id, summary, history, indices, dark_mode) {
       plot_performance(summary = converted(), indices = indices, period = period(), mode = dark_mode(), currency = currency())
     )
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive(compute_performance(summary = converted(), indices = indices, period = period(), currency = currency())),
       stem = function() paste0("performance-", period(), if (currency() != "local") paste0("-", tolower(currency())))
     )
   })
+  return(result)
 }

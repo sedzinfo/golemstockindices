@@ -46,7 +46,7 @@ reference:
       - compute_drawdown
       - compute_drawdown_analysis
       - compute_drawdown_episodes
-      - drawdown_text
+      - generate_drawdown_text
       - compute_garch_fit
       - compute_garch_forecast
       - compute_garch_risk
@@ -62,15 +62,15 @@ reference:
       - compute_rsi
       - compute_seasonal_returns
       - compute_seasonality_analysis
-      - seasonality_text
+      - generate_seasonality_text
       - compute_streak
       - compute_volatility_analysis
-      - volatility_text
+      - generate_volatility_text
       - compute_volume_ratio
   - title: Charts and tables
     contents:
-      - drawdown_table
-      - overview_table
+      - generate_drawdown_table
+      - generate_overview_table
       - plot_compare
       - plot_drawdowns
       - plot_performance
@@ -79,7 +79,7 @@ reference:
       - plot_timeseries
       - plot_forecast
       - plot_volatility
-      - seasonality_table
+      - generate_seasonality_table
 
 articles:
   - title: Charts in R

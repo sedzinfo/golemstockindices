@@ -8,18 +8,18 @@ mod_performance_server(id, summary, history, indices, dark_mode)
 }
 \arguments{
 \item{id}{module namespace id, must match the id used in
-\code{\link[=mod_performance_ui]{mod_performance_ui()}}.}
+\code{\link[=mod_performance_ui]{mod_performance_ui()}}}
 
 \item{summary}{reactive returning the \code{\link[=compute_index_summary]{compute_index_summary()}} of every index,
-as \code{\link[=mod_overview_server]{mod_overview_server()}} returns it.}
+as \code{\link[=mod_overview_server]{mod_overview_server()}} returns it}
 
 \item{history}{reactive returning the whole price history of every index,
-as \code{\link[=mod_overview_server]{mod_overview_server()}} returns it, to convert.}
+as \code{\link[=mod_overview_server]{mod_overview_server()}} returns it, to convert}
 
 \item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 
 \item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+app}
 }
 \value{
 nothing, called for registering the module server

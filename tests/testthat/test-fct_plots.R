@@ -79,14 +79,14 @@ test_that("plot_timeseries() leaves out the volume panel of an index without vol
 
 test_that("price changes are shaded with see-through colors that suit both modes", {
   expect_equal(generate_change_colors(c(0, 1), gain = TRUE), c("rgba(25,135,84,0.000)", "rgba(25,135,84,0.750)"))
-  styles <- as.character(overview_table(compute_index_summary(history), indices)$x$options$rowCallback)
+  styles <- as.character(generate_overview_table(compute_index_summary(history), indices)$x$options$rowCallback)
   expect_match(styles, "rgba(220,53,69,", fixed = TRUE)
   expect_match(styles, "rgba(25,135,84,", fixed = TRUE)
   expect_no_match(styles, "black")
 })
 
-test_that("overview_table() lists the indices in their order, with their region and currency", {
-  overview_data <- overview_table(compute_index_summary(history[order(history$label, decreasing = TRUE), ]), indices)$x$data
+test_that("generate_overview_table() lists the indices in their order, with their region and currency", {
+  overview_data <- generate_overview_table(compute_index_summary(history[order(history$label, decreasing = TRUE), ]), indices)$x$data
   expect_equal(names(overview_data), c(
     "Index", "Region", "Close", "Date", "Day", "Year to date", "1 year", "Streak", "From 200-day average",
     "From 52-week low", "From 52-week high", "From high", "High", "High on", "Currency", "Since"
@@ -105,7 +105,7 @@ test_that("the seasonality chart and table have a bar and a row per group, in th
   expect_equal(built$layout$xaxis$type, "category")
   expect_equal(as.character(built$data[[1]]$x), as.character(analysis$groups$group))
   expect_equal(built$layout$shapes[[1]]$y0, 50)
-  seasonality_data <- seasonality_table(analysis)$x$data
+  seasonality_data <- generate_seasonality_table(analysis)$x$data
   expect_equal(names(seasonality_data), c("Week of the year", "Returns", "Mean", "Median", "Up", "Best", "Worst"))
   expect_equal(seasonality_data[[1]], seq_len(nrow(analysis$groups)))
 })
@@ -215,7 +215,7 @@ test_that("the performance and compare charts mark the total return indices, and
 })
 
 test_that("the overview table draws the last year of each index when it has the history", {
-  overview_data <- overview_table(compute_index_summary(history), indices, history)$x$data
+  overview_data <- generate_overview_table(compute_index_summary(history), indices, history)$x$data
   expect_equal(names(overview_data)[1:5], c("Index", "Region", "Close", "Last year", "Date"))
   expect_match(overview_data[["Last year"]][1], "^<svg")
 })
@@ -254,8 +254,8 @@ test_that("plot_compare() shows the indices relative to a base, with a line at 1
   expect_null(plotly::plotly_build(plot_compare(compute_normalized_prices(history), indices = indices))$x$layout$shapes)
 })
 
-test_that("overview_table() shows the streak in words and keeps it a number", {
-  overview_table_widget <- overview_table(compute_index_summary(history), indices)
+test_that("generate_overview_table() shows the streak in words and keeps it a number", {
+  overview_table_widget <- generate_overview_table(compute_index_summary(history), indices)
   expect_equal(overview_table_widget$x$data$Streak, c(1L, -1L))
   expect_match(paste(unlist(overview_table_widget$x$options$columnDefs), collapse = " "), "' down'", fixed = TRUE)
 })

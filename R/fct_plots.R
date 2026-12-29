@@ -31,7 +31,7 @@ range_buttons <- list(
 #' golemstockindices:::average_colors
 average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 ##########################################################################################
-# TIMESERIES CHART
+# PLOT AN INDEX AS CANDLESTICKS
 ##########################################################################################
 #' @title Plot an index as candlesticks
 #' @description Plots the daily open, high, low and close of an index, in index points, with a
@@ -87,7 +87,7 @@ average_colors <- c("#3b82f6", "#a855f7", "#14b8a6", "#eab308")
 #' plot_timeseries(history = history, bollinger = TRUE, show_rsi = TRUE)
 plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show_drawdown = TRUE,
                             bollinger = FALSE, show_rsi = FALSE) {
-  check_one_index(history = history)
+  check_one(history = history)
   # the candles show their open, high, low and close on hover by themselves
   price_panel <- plotly::plot_ly(history,
     x = history$timestamp,
@@ -679,7 +679,7 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
 #' so far; the lower one is the drawdown, how far each close is below that high
 #' (see [compute_drawdown()]), with a dashed line at `min_depth` percent. The falls of
 #' the analysis are shaded from their peak to their recovery, the current one
-#' in amber, and their troughs carry their rank, as in [drawdown_table()];
+#' in amber, and their troughs carry their rank, as in [generate_drawdown_table()];
 #' hover over a trough for its dates.
 #' @param analysis result of [compute_drawdown_analysis()]
 #' @inheritParams plot_timeseries
@@ -784,7 +784,7 @@ plot_drawdowns <- function(analysis, mode = "light") {
   return(drawdowns_chart)
 }
 ##########################################################################################
-# DRAWDOWN TABLE
+# TABULATE THE FALLS OF AN INDEX
 ##########################################################################################
 #' @title Tabulate the falls of an index
 #' @description Tabulates the falls of [compute_drawdown_analysis()] in a sortable table, the deepest
@@ -806,8 +806,10 @@ plot_drawdowns <- function(analysis, mode = "light") {
 #'   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
-#' drawdown_table(analysis = compute_drawdown_analysis(history = history))
-drawdown_table <- function(analysis) {
+#' generate_drawdown_table(
+#'   analysis = compute_drawdown_analysis(history = history)
+#' )
+generate_drawdown_table <- function(analysis) {
   episodes <- analysis$episodes
   falls <- data.frame(
     episodes$rank, episodes$peak_date, episodes$peak_price, episodes$trough_date, episodes$trough_price,
@@ -948,7 +950,7 @@ plot_seasonality <- function(analysis, mode = "light") {
   return(seasonality_chart)
 }
 ##########################################################################################
-# SEASONALITY TABLE
+# TABULATE THE SEASONALITY OF AN INDEX
 ##########################################################################################
 #' @title Tabulate the seasonality of an index
 #' @description Tabulates a row per group of [compute_seasonality_analysis()], in their natural order.
@@ -970,11 +972,11 @@ plot_seasonality <- function(analysis, mode = "light") {
 #'   label = "S&P 500", timestamp = days, open = close, high = close * 1.01,
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
-#' seasonality_table(analysis = compute_seasonality_analysis(
+#' generate_seasonality_table(analysis = compute_seasonality_analysis(
 #'   history = history,
 #'   period = "month"
 #' ))
-seasonality_table <- function(analysis) {
+generate_seasonality_table <- function(analysis) {
   groups <- analysis$groups
   digits <- compute_return_digits(period = analysis$period)
   # week numbers sort as numbers when a header is clicked
@@ -999,7 +1001,7 @@ seasonality_table <- function(analysis) {
   return(seasonality_datatable)
 }
 ##########################################################################################
-# OVERVIEW TABLE
+# TABULATE WHERE THE INDICES STAND
 ##########################################################################################
 #' @title Tabulate where the indices stand
 #' @description Tabulates a row per index of [compute_index_summary()], in the order of [get_indices()].
@@ -1012,7 +1014,7 @@ seasonality_table <- function(analysis) {
 #' a day's moves are much smaller than a year's, and the distance from the
 #' high red, more strongly the further it is. Given the history, a column
 #' after the close draws the last year of each index as a small line (see
-#' [sparkline_svg()]).
+#' [generate_sparkline_svg()]).
 #' @param summary result of [compute_index_summary()]
 #' @param indices data frame of indices from [get_indices()], for the regions
 #'   and currencies
@@ -1047,11 +1049,11 @@ seasonality_table <- function(analysis) {
 #'   timestamp = rep(days, 2),
 #'   per_usd = rep(c(0.92, 145), each = length(days))
 #' )
-#' overview_table(
+#' generate_overview_table(
 #'   summary = compute_index_summary(history = history),
 #'   history = history
 #' )
-overview_table <- function(summary, indices = get_indices(), history = NULL) {
+generate_overview_table <- function(summary, indices = get_indices(), history = NULL) {
   index_info <- indices[match(summary$label, indices$label), ]
   overview <- data.frame(
     summary$label, index_info$region, summary$close, summary$date, summary$day_pct, summary$ytd_pct, summary$year_pct,
@@ -1065,7 +1067,7 @@ overview_table <- function(summary, indices = get_indices(), history = NULL) {
   if (!is.null(history)) {
     sparklines <- vapply(summary$label, function(label) {
       index_history <- history[history$label == label, ]
-      sparkline_svg(date = index_history$timestamp, close = index_history$close, label = label)
+      generate_sparkline_svg(date = index_history$timestamp, close = index_history$close, label = label)
     }, character(1))
     overview <- data.frame(overview[1:3], "Last year" = sparklines, overview[-(1:3)], check.names = FALSE)
   }

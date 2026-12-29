@@ -14,8 +14,8 @@ mod_overview_ui(id)
 }
 \description{
 Builds the strip of the exchanges that are open, the table of
-all the indices from \code{\link[=overview_table]{overview_table()}} and the table of the exchanges from
-\code{\link[=market_table]{market_table()}}.
+all the indices from \code{\link[=generate_overview_table]{generate_overview_table()}} and the table of the exchanges from
+\code{\link[=generate_market_table]{generate_market_table()}}.
 }
 \details{
 Above the table are a line with the date of the last closes and a

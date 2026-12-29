@@ -62,7 +62,7 @@ mod_seasonality_ui <- function(id) {
   return(page)
 }
 ##########################################################################################
-# SEASONALITY TAB: SERVER
+# RUN THE SEASONALITY TAB SERVER
 ##########################################################################################
 #' @title Run the Seasonality tab server
 #' @description Analyzes the returns of the index selected in the Timeseries
@@ -73,15 +73,16 @@ mod_seasonality_ui <- function(id) {
 #' file is named like `s-p-500-seasonality-month-2026-11-07.csv` and holds
 #' [compute_seasonality_groups()]: a row per group.
 #' @param id module namespace id, must match the id used in
-#'   [mod_seasonality_ui()].
+#'   [mod_seasonality_ui()]
 #' @param history reactive returning the price history of the selected index,
-#'   from [mod_timeseries_server()].
+#'   from [mod_timeseries_server()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
-#'   app.
+#'   app
 #' @return nothing, called for registering the module server
 #' @import shiny
 #' @importFrom plotly renderPlotly
 #' @importFrom DT renderDT
+#' @importFrom bslib layout_columns breakpoints
 #' @keywords internal
 #' @examplesIf interactive()
 #' days <- seq(Sys.Date() - 800, Sys.Date(), by = "day")
@@ -103,7 +104,7 @@ mod_seasonality_ui <- function(id) {
 #'   }
 #' ))
 mod_seasonality_server <- function(id, history, dark_mode) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     period <- reactive(if (is.null(input$period)) "month" else input$period)
 
     analysis <- reactive({
@@ -115,7 +116,7 @@ mod_seasonality_server <- function(id, history, dark_mode) {
     })
 
     output$summary <- renderUI({
-      analysis_text <- seasonality_text(analysis = analysis())
+      analysis_text <- generate_seasonality_text(analysis = analysis())
       bslib::layout_columns(
         col_widths = bslib::breakpoints(sm = 12, lg = 6),
         class = "mt-2",
@@ -126,11 +127,12 @@ mod_seasonality_server <- function(id, history, dark_mode) {
 
     output$plot <- plotly::renderPlotly(plot_seasonality(analysis = analysis(), mode = dark_mode()))
 
-    output$table <- DT::renderDT(seasonality_table(analysis = analysis()))
+    output$table <- DT::renderDT(generate_seasonality_table(analysis = analysis()))
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive(compute_seasonality_groups(analysis = analysis())),
       stem = reactive(paste0(generate_file_stem(label = analysis()$index), "-seasonality-", analysis()$period))
     )
   })
+  return(result)
 }

@@ -50,7 +50,7 @@ mod_compare_ui <- function(id, indices, selected = c("S&P 500", "Euro Stoxx 50",
   return(page)
 }
 ##########################################################################################
-# COMPARE TAB: SERVER
+# RUN THE COMPARE TAB SERVER
 ##########################################################################################
 #' @title Run the Compare tab server
 #' @description Gets the price history of the selected indices from the start
@@ -68,10 +68,10 @@ mod_compare_ui <- function(id, indices, selected = c("S&P 500", "Euro Stoxx 50",
 #' the rates, which start between 1996 and 2006, make the comparison start
 #' later than the prices would.
 #' @param id module namespace id, must match the id used in
-#'   [mod_compare_ui()].
+#'   [mod_compare_ui()]
 #' @param indices data frame of indices from [get_indices()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
-#'   app.
+#'   app
 #' @return nothing, called for registering the module server
 #' @import shiny
 #' @importFrom plotly renderPlotly
@@ -89,7 +89,7 @@ mod_compare_ui <- function(id, indices, selected = c("S&P 500", "Euro Stoxx 50",
 #'   }
 #' ))
 mod_compare_server <- function(id, indices, dark_mode) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     selected <- debounce(reactive(input$indices), 1500)
     currency <- reactive(if (is.null(input$currency)) "local" else input$currency)
     history <- reactive({
@@ -126,9 +126,9 @@ mod_compare_server <- function(id, indices, dark_mode) {
       start_prices <- max(tapply(as.numeric(history()$timestamp), history()$label, min))
       comparison_start <- min(prices()$timestamp)
       note_lines <- c(
-        missing_rates_text(labels = history()$label, converted = converted()$label),
+        generate_missing_rates_text(labels = history()$label, converted = converted()$label),
         if (as.numeric(comparison_start) > start_prices) {
-          sprintf("The exchange rates start later than the prices, so the comparison starts on %s.", long_date(date = comparison_start))
+          sprintf("The exchange rates start later than the prices, so the comparison starts on %s.", format_long_date(date = comparison_start))
         }
       )
       if (length(note_lines) > 0) helpText(paste(note_lines, collapse = " "))
@@ -142,7 +142,7 @@ mod_compare_server <- function(id, indices, dark_mode) {
       }
     })
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive({
         plot_data <- if (is.null(base())) prices() else relative()
         local_currency <- indices$currency[match(plot_data$label, indices$label)]
@@ -169,4 +169,5 @@ mod_compare_server <- function(id, indices, dark_mode) {
       }
     )
   })
+  return(result)
 }

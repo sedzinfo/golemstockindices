@@ -21,13 +21,13 @@ test_that("compute_garch_fit() finds the parameters of a simulated series", {
   expect_lt(fit$alpha + fit$beta, 1)
 })
 
-test_that("move_verdict() and volatility_level() put numbers into words", {
+test_that("generate_move_verdict() and generate_volatility_level() put numbers into words", {
   expect_equal(
-    golemstockindices:::move_verdict(c(10, 100, 1000, 5000, NA), up = c(TRUE, FALSE, FALSE, TRUE, TRUE)),
+    golemstockindices:::generate_move_verdict(c(10, 100, 1000, 5000, NA), up = c(TRUE, FALSE, FALSE, TRUE, TRUE)),
     c("normal rise", "unusual fall", "rare fall", "very rare rise", NA)
   )
-  expect_equal(golemstockindices:::volatility_level(c(40, 70, 90, 99)), c("normal", "elevated", "high", "extreme"))
-  expect_equal(golemstockindices:::how_often(c(0, 0.25, 1, 3, 40)), c(
+  expect_equal(golemstockindices:::generate_volatility_level(c(40, 70, 90, 99)), c("normal", "elevated", "high", "extreme"))
+  expect_equal(golemstockindices:::format_how_often(c(0, 0.25, 1, 3, 40)), c(
     "never before in its history", "about once every 4.0 years", "about once a year",
     "about 3.0 times a year", "about 40 times a year"
   ))
@@ -55,7 +55,7 @@ test_that("a crash in the last days reads as a rare fall", {
   analysis <- compute_volatility_analysis(garch_history(last = c(-25, -20)))
   expect_lt(analysis$recent$garch_z, -4)
   expect_gt(analysis$recent$one_in_days, 252)
-  text <- volatility_text(analysis)
+  text <- generate_volatility_text(analysis)
   expect_match(text$recent$headline, "^Last 2 trading days: −36\\.\\d% together, a (very )?rare fall$")
   expect_match(text$month$headline, "^Volatility of the last 21 trading days: ")
   expect_true(any(grepl("GARCH", text$recent$points)))
@@ -65,7 +65,7 @@ test_that("without enough days for the model, the last days are judged without i
   analysis <- compute_volatility_analysis(garch_history(450))
   expect_null(analysis$garch)
   expect_true(all(is.na(analysis$series$garch_z)))
-  text <- volatility_text(analysis)
+  text <- generate_volatility_text(analysis)
   expect_false(any(grepl("GARCH", text$recent$points)))
   expect_s3_class(plot_volatility(analysis), "plotly")
 })
@@ -140,7 +140,7 @@ test_that("compute_volatility_analysis() forecasts the next days and leaves the 
   expect_equal(f$backtest$days, 252)
   expect_true("garch_var" %in% names(analysis$series))
   expect_identical(compute_volatility_analysis(history)$forecast, f)
-  text <- volatility_text(analysis)$forecast
+  text <- generate_volatility_text(analysis)$forecast
   expect_match(text$headline, "^Expected move on \\d+ \\w+ \\(95% range\\): ")
   expect_true(any(grepl("Kupiec", text$points)))
   csv <- golemstockindices:::compute_volatility_daily(analysis)
@@ -153,7 +153,7 @@ test_that("without a model, the third card gives the last year's value at risk o
   analysis <- compute_volatility_analysis(garch_history(450))
   expect_null(analysis$forecast)
   expect_gt(analysis$history_risk$es, analysis$history_risk$var)
-  text <- volatility_text(analysis)$forecast
+  text <- generate_volatility_text(analysis)$forecast
   expect_match(text$headline, "^Value at risk: the worst 5% of days lost at least ")
   expect_true(any(grepl("No forecast", text$points)))
   expect_identical(golemstockindices:::compute_volatility_daily(analysis), analysis$series)
@@ -171,7 +171,7 @@ test_that("compute_volume_ratio() compares each day with the median of the days 
   # days without volume are left out, and too few of them leave no ratio
   expect_true(is.na(utils::tail(golemstockindices:::compute_volume_ratio(c(rep(0, 15), rep(100, 15), 200), 30), 1)))
   expect_true(is.na(utils::tail(golemstockindices:::compute_volume_ratio(c(rep(100, 30), 0), 30), 1)))
-  expect_equal(golemstockindices:::volume_verdict(c(10, 100, 1000, 5000)), c("normal", "unusual", "rare", "very rare"))
+  expect_equal(golemstockindices:::generate_volume_verdict(c(10, 100, 1000, 5000)), c("normal", "unusual", "rare", "very rare"))
 })
 
 test_that("an unusually busy or quiet last day shows in the volume point", {
@@ -182,18 +182,18 @@ test_that("an unusually busy or quiet last day shows in the volume point", {
   analysis <- compute_volatility_analysis(history)
   expect_equal(analysis$recent$days$volume[2], 6e6)
   expect_gt(analysis$recent$days$volume_ratio[2], 4)
-  volume <- grep("^Volume:", volatility_text(analysis)$recent$points, value = TRUE)
+  volume <- grep("^Volume:", generate_volatility_text(analysis)$recent$points, value = TRUE)
   expect_match(volume, "6.0m shares", fixed = TRUE)
   expect_match(volume, "is (rare|very rare) for the index, as volume that far above its month")
   history$volume[nrow(history)] <- 1e5
-  volume <- grep("^Volume:", volatility_text(compute_volatility_analysis(history))$recent$points, value = TRUE)
+  volume <- grep("^Volume:", generate_volatility_text(compute_volatility_analysis(history))$recent$points, value = TRUE)
   expect_match(volume, "far below its month")
 })
 
 test_that("without volume the last days are judged on the price alone", {
   analysis <- compute_volatility_analysis(garch_history())
   expect_true(all(is.na(analysis$recent$days$volume_ratio)))
-  expect_false(any(grepl("^Volume:", volatility_text(analysis)$recent$points)))
+  expect_false(any(grepl("^Volume:", generate_volatility_text(analysis)$recent$points)))
 })
 
 test_that("the window and the recent move can be other lengths, and the text follows them", {
@@ -208,7 +208,7 @@ test_that("the window and the recent move can be other lengths, and the text fol
   # the volatility of each 7 days up to the day, and the volume still against the 21 days before
   expect_equal(utils::tail(week$series$volatility_month, 1), week$month$volatility)
   expect_equal(week$series$volume_ratio, compute_volatility_analysis(history)$series$volume_ratio)
-  text <- volatility_text(week)
+  text <- generate_volatility_text(week)
   expect_match(text$month$headline, "^Volatility of the last 7 trading days: ")
   expect_no_match(paste(text$month$points, collapse = " "), "month")
   expect_match(text$recent$headline, "^Last 7 trading days: ")
@@ -220,7 +220,7 @@ test_that("the window and the recent move can be other lengths, and the text fol
   volume <- grep("^Volume:", text$recent$points, value = TRUE)
   expect_match(volume, "^Volume: [0-9.]+ to [0-9.]+ times the median of the 21 trading days before each day; the most unusual, ")
   # the last day alone
-  day <- volatility_text(compute_volatility_analysis(history, recent_days = 1))$recent
+  day <- generate_volatility_text(compute_volatility_analysis(history, recent_days = 1))$recent
   expect_match(day$headline, "^Last day, [0-9]+ [A-Z][a-z]{2}: −18[.][0-9]%, an? ")
   expect_false(any(grepl("Day by day|together|single day", day$points)))
   expect_match(day$points, "daily moves this large", fixed = TRUE, all = FALSE)
@@ -245,6 +245,6 @@ test_that("plot_forecast() says why an analysis without a model has no forecast"
   expect_error(plot_forecast(compute_volatility_analysis(garch_history(450))), "no forecast")
 })
 
-test_that("volume_text() writes each number of a vector in its own unit", {
-  expect_equal(volume_text(x = c(2.5e9, 950)), c("2.5bn shares", "950 shares"))
+test_that("format_volume() writes each number of a vector in its own unit", {
+  expect_equal(format_volume(x = c(2.5e9, 950)), c("2.5bn shares", "950 shares"))
 })

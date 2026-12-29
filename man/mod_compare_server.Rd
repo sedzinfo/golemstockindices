@@ -8,12 +8,12 @@ mod_compare_server(id, indices, dark_mode)
 }
 \arguments{
 \item{id}{module namespace id, must match the id used in
-\code{\link[=mod_compare_ui]{mod_compare_ui()}}.}
+\code{\link[=mod_compare_ui]{mod_compare_ui()}}}
 
 \item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 
 \item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+app}
 }
 \value{
 nothing, called for registering the module server

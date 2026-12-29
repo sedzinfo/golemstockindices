@@ -14,7 +14,7 @@ mod_about_ui(id)
 }
 \description{
 Builds what each tab shows and how its numbers are
-calculated, from \code{\link[=about_text]{about_text()}}.
+calculated, from \code{\link[=get_about_text]{get_about_text()}}.
 }
 \details{
 The text holds an example of the linear and log axes of the

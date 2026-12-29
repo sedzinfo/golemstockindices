@@ -59,8 +59,8 @@ test_that("convert_prices() converts through the dollar, with the rate of the da
   expect_identical(convert_prices(history, "local", indices_with_currency, rates), history)
 })
 
-test_that("missing_rates_text() names the indices a conversion left out", {
-  expect_null(missing_rates_text(c("A", "B"), c("B", "A")))
-  expect_equal(missing_rates_text(c("A", "A", "B"), "B"), "No exchange rates for A right now, so it is left out.")
-  expect_equal(missing_rates_text(c("A", "B", "C"), "B"), "No exchange rates for A and C right now, so they are left out.")
+test_that("generate_missing_rates_text() names the indices a conversion left out", {
+  expect_null(generate_missing_rates_text(c("A", "B"), c("B", "A")))
+  expect_equal(generate_missing_rates_text(c("A", "A", "B"), "B"), "No exchange rates for A right now, so it is left out.")
+  expect_equal(generate_missing_rates_text(c("A", "B", "C"), "B"), "No exchange rates for A and C right now, so they are left out.")
 })

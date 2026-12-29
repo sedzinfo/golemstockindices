@@ -8,17 +8,17 @@ mod_timeseries_server(id, indices, dark_mode)
 }
 \arguments{
 \item{id}{module namespace id, must match the id used in
-\code{\link[=mod_timeseries_ui]{mod_timeseries_ui()}}.}
+\code{\link[=mod_timeseries_ui]{mod_timeseries_ui()}}}
 
 \item{indices}{data frame of indices from \code{\link[=get_indices]{get_indices()}}}
 
 \item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+app}
 }
 \value{
 reactive returning the price history of the selected index, from
 \code{\link[=get_history]{get_history()}}, which the Returns calendar, Seasonality, Volatility and
-Drawdowns tabs reuse.
+Drawdowns tabs reuse
 }
 \description{
 Gets the whole price history of the selected index and renders

@@ -24,7 +24,7 @@ The upper panel is the close on a log scale with the all-time high
 so far; the lower one is the drawdown, how far each close is below that high
 (see \code{\link[=compute_drawdown]{compute_drawdown()}}), with a dashed line at \code{min_depth} percent. The falls of
 the analysis are shaded from their peak to their recovery, the current one
-in amber, and their troughs carry their rank, as in \code{\link[=drawdown_table]{drawdown_table()}};
+in amber, and their troughs carry their rank, as in \code{\link[=generate_drawdown_table]{generate_drawdown_table()}};
 hover over a trough for its dates.
 }
 \examples{

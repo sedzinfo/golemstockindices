@@ -67,7 +67,7 @@ compute_drawdown_episodes <- function(close, date, min_depth = 0) {
   return(episodes)
 }
 ##########################################################################################
-# DRAWDOWN ANALYSIS
+# ANALYZE THE DRAWDOWNS OF AN INDEX
 ##########################################################################################
 #' @title Analyze the drawdowns of an index
 #' @description Computes how far the index is below its all-time high and how that compares
@@ -133,9 +133,9 @@ compute_drawdown_episodes <- function(close, date, min_depth = 0) {
 #' analysis <- compute_drawdown_analysis(history = history)
 #' analysis$now$drawdown_pct
 #' analysis$episodes
-#' drawdown_text(analysis = analysis)
+#' generate_drawdown_text(analysis = analysis)
 compute_drawdown_analysis <- function(history, min_depth = 20) {
-  check_one_index(history = history)
+  check_one(history = history)
   history <- history[is.finite(history$close) & history$close > 0, ]
   history <- history[order(history$timestamp), ]
   n <- nrow(history)
@@ -184,7 +184,7 @@ compute_drawdown_analysis <- function(history, min_depth = 20) {
   return(result)
 }
 ##########################################################################################
-# NUMBER AND DATE FORMATS
+# WRITE A DATE WITH ITS YEAR
 ##########################################################################################
 #' @title Write a date with its year
 #' @description Writes a date such as "6 Nov 2026" for the drawdown text.
@@ -192,22 +192,28 @@ compute_drawdown_analysis <- function(history, min_depth = 20) {
 #' @return character vector, a date as day, month and year
 #' @noRd
 #' @examples
-#' golemstockindices:::long_date(date = as.Date("2026-11-06"))
-long_date <- function(date) {
-  result <- paste(short_date(date = date), format(date, "%Y"))
+#' golemstockindices:::format_long_date(date = as.Date("2026-11-06"))
+format_long_date <- function(date) {
+  result <- paste(format_short_date(date = date), format(date, "%Y"))
   return(result)
 }
+##########################################################################################
+# WRITE A NUMBER OF DAYS
+##########################################################################################
 #' @title Write a number of days
 #' @description Writes a number of days with its unit, such as "1 day" or "1,234 days".
 #' @param days numbers of days
 #' @return character vector, each number followed by "day" or "days"
 #' @noRd
 #' @examples
-#' golemstockindices:::days_text(days = c(1, 1234))
-days_text <- function(days) {
+#' golemstockindices:::format_days(days = c(1, 1234))
+format_days <- function(days) {
   result <- paste(format_number(x = days, digits = 0), ifelse(!is.na(days) & days == 1, "day", "days"))
   return(result)
 }
+##########################################################################################
+# WRITE A SPREAD OF DAYS
+##########################################################################################
 #' @title Write a spread of days
 #' @description Writes one number of days, or the range and median of several.
 #' @param days numbers of days
@@ -215,11 +221,11 @@ days_text <- function(days) {
 #' @importFrom stats median
 #' @noRd
 #' @examples
-#' golemstockindices:::spread_text(days = c(10, 20, 30))
-#' golemstockindices:::spread_text(days = 5)
-spread_text <- function(days) {
+#' golemstockindices:::format_spread(days = c(10, 20, 30))
+#' golemstockindices:::format_spread(days = 5)
+format_spread <- function(days) {
   if (length(days) == 1) {
-    result <- days_text(days = days)
+    result <- format_days(days = days)
   } else {
     result <- sprintf(
       "%s to %s days (median %s)",
@@ -228,20 +234,23 @@ spread_text <- function(days) {
   }
   return(result)
 }
+##########################################################################################
+# WRITE A NUMBER OF FALLS
+##########################################################################################
 #' @title Write a number of falls
 #' @description Writes a number of falls with its unit, such as "1 fall" or "1,234 falls".
 #' @param count number of falls
 #' @return character string, the number followed by "fall" or "falls"
 #' @noRd
 #' @examples
-#' golemstockindices:::falls_text(count = 1)
-#' golemstockindices:::falls_text(count = 1234)
-falls_text <- function(count) {
+#' golemstockindices:::format_falls(count = 1)
+#' golemstockindices:::format_falls(count = 1234)
+format_falls <- function(count) {
   result <- if (count == 1) "1 fall" else paste(format_number(x = count, digits = 0), "falls")
   return(result)
 }
 ##########################################################################################
-# DRAWDOWN TEXT
+# WRITE THE DRAWDOWN ANALYSIS IN WORDS
 ##########################################################################################
 #' @title Write the drawdown analysis in words
 #' @description Writes sentences from the numbers of [compute_drawdown_analysis()] for the Drawdowns
@@ -256,13 +265,15 @@ falls_text <- function(count) {
 #'   timestamp = as.Date("2026-01-01") + 0:10,
 #'   close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
 #' )
-#' drawdown_text(analysis = compute_drawdown_analysis(history = history))
-drawdown_text <- function(analysis) {
-  result <- list(now = drawdown_now_text(analysis = analysis), history = drawdown_history_text(analysis = analysis))
+#' generate_drawdown_text(
+#'   analysis = compute_drawdown_analysis(history = history)
+#' )
+generate_drawdown_text <- function(analysis) {
+  result <- list(now = generate_drawdown_now_text(analysis = analysis), history = generate_drawdown_history_text(analysis = analysis))
   return(result)
 }
 ##########################################################################################
-# CURRENT FALL TEXT
+# WRITE THE CURRENT FALL IN WORDS
 ##########################################################################################
 #' @title Write the current fall in words
 #' @description Writes the headline and the sentences of the card on the current fall.
@@ -275,10 +286,10 @@ drawdown_text <- function(analysis) {
 #'   timestamp = as.Date("2026-01-01") + 0:10,
 #'   close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
 #' )
-#' golemstockindices:::drawdown_now_text(
+#' golemstockindices:::generate_drawdown_now_text(
 #'   analysis = compute_drawdown_analysis(history = history)
 #' )
-drawdown_now_text <- function(analysis) {
+generate_drawdown_now_text <- function(analysis) {
   now <- analysis$now
   depth <- analysis$min_depth
   if (now$drawdown_pct == 0) {
@@ -286,16 +297,16 @@ drawdown_now_text <- function(analysis) {
     points <- c(
       sprintf(
         "The last close, %s on %s, is the highest in the index's history.",
-        price_text(x = now$close), long_date(date = now$date)
+        format_price(x = now$close), format_long_date(date = now$date)
       ),
       if (nrow(previous) == 0) {
         sprintf("It has had no fall of %d%% or more from a high.", depth)
       } else {
         sprintf(
           "The last fall of %d%% or more went %s%% from the high of %s, down to %s on %s; the index was back at the high on %s, %s after the peak.",
-          depth, format_signed(x = previous$depth_pct), long_date(date = previous$peak_date),
-          price_text(x = previous$trough_price), long_date(date = previous$trough_date),
-          long_date(date = previous$recovery_date), days_text(days = previous$days_total)
+          depth, format_signed(x = previous$depth_pct), format_long_date(date = previous$peak_date),
+          format_price(x = previous$trough_price), format_long_date(date = previous$trough_date),
+          format_long_date(date = previous$recovery_date), format_days(days = previous$days_total)
         )
       }
     )
@@ -306,20 +317,20 @@ drawdown_now_text <- function(analysis) {
   points <- c(
     sprintf(
       "The all-time high: %s on %s, %s ago. The lowest close since: %s on %s, %s%%.",
-      price_text(x = now$high_price), long_date(date = now$high_date), days_text(days = now$days_since_high),
-      price_text(x = now$low_price), long_date(date = now$low_date), format_signed(x = now$deepest_pct)
+      format_price(x = now$high_price), format_long_date(date = now$high_date), format_days(days = now$days_since_high),
+      format_price(x = now$low_price), format_long_date(date = now$low_date), format_signed(x = now$deepest_pct)
     ),
     sprintf(
       "Back to the high takes a rise of %s%% from the last close of %s.",
-      format_signed(x = now$rise_needed_pct), price_text(x = now$close)
+      format_signed(x = now$rise_needed_pct), format_price(x = now$close)
     ),
     if (nrow(earlier) == 0) {
       sprintf("No earlier fall went as deep as %s%%.", format_signed(x = now$deepest_pct))
     } else {
       sprintf(
         "Earlier falls as deep as %s%% or deeper: %d. They got back to their high %s after the peak, and %s after the trough. This fall has lasted %s so far.",
-        format_signed(x = now$deepest_pct), nrow(earlier), spread_text(days = earlier$days_total),
-        spread_text(days = earlier$days_to_recover), days_text(days = now$days_since_high)
+        format_signed(x = now$deepest_pct), nrow(earlier), format_spread(days = earlier$days_total),
+        format_spread(days = earlier$days_to_recover), format_days(days = now$days_since_high)
       )
     }
   )
@@ -330,7 +341,7 @@ drawdown_now_text <- function(analysis) {
   return(result)
 }
 ##########################################################################################
-# HISTORY TEXT
+# WRITE THE FALLS OF THE HISTORY IN WORDS
 ##########################################################################################
 #' @title Write the falls of the history in words
 #' @description Writes the headline and the sentences of the card on the falls of the history.
@@ -344,13 +355,13 @@ drawdown_now_text <- function(analysis) {
 #'   timestamp = as.Date("2026-01-01") + 0:10,
 #'   close = c(100, 120, 90, 130, 65, 70, 140, 100, 150, 110, 105)
 #' )
-#' golemstockindices:::drawdown_history_text(
+#' golemstockindices:::generate_drawdown_history_text(
 #'   analysis = compute_drawdown_analysis(history = history)
 #' )
-drawdown_history_text <- function(analysis) {
+generate_drawdown_history_text <- function(analysis) {
   episodes <- analysis$episodes
   depth <- analysis$min_depth
-  since <- long_date(date = analysis$first_date)
+  since <- format_long_date(date = analysis$first_date)
   trading_days <- nrow(analysis$series)
   highs <- sprintf(
     "Of its %s trading days, %s%% closed %d%% or more below the high so far, and %s set a new all-time high.",
@@ -366,24 +377,24 @@ drawdown_history_text <- function(analysis) {
   } else {
     sprintf(
       "the index was back at the high on %s, %s after the peak",
-      long_date(date = deepest$recovery_date), days_text(days = deepest$days_total)
+      format_long_date(date = deepest$recovery_date), format_days(days = deepest$days_total)
     )
   }
   ended <- episodes[!episodes$ongoing, ]
   typical <- if (nrow(episodes) >= 3 && nrow(ended) >= 2) {
     sprintf(
       "The median fall: %s%%, with the trough %s after the peak; the falls that ended got back to the high a median of %s after it.",
-      format_signed(x = stats::median(episodes$depth_pct)), days_text(days = stats::median(episodes$days_to_trough)),
-      days_text(days = stats::median(ended$days_total))
+      format_signed(x = stats::median(episodes$depth_pct)), format_days(days = stats::median(episodes$days_to_trough)),
+      format_days(days = stats::median(ended$days_total))
     )
   }
   result <- list(
-    headline = sprintf("Since %s: %s of %d%% or more", since, falls_text(count = nrow(episodes)), depth),
+    headline = sprintf("Since %s: %s of %d%% or more", since, format_falls(count = nrow(episodes)), depth),
     points = c(
       sprintf(
         "The deepest: %s%%, from %s on %s to %s on %s; %s.",
-        format_signed(x = deepest$depth_pct), price_text(x = deepest$peak_price), long_date(date = deepest$peak_date),
-        price_text(x = deepest$trough_price), long_date(date = deepest$trough_date), recovery_text
+        format_signed(x = deepest$depth_pct), format_price(x = deepest$peak_price), format_long_date(date = deepest$peak_date),
+        format_price(x = deepest$trough_price), format_long_date(date = deepest$trough_date), recovery_text
       ),
       typical,
       highs

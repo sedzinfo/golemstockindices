@@ -203,7 +203,7 @@ compute_effect_days <- function(date, period = c("turn", "holiday", "santa")) {
   return(factor(group, levels = group_levels))
 }
 ##########################################################################################
-# SEASONAL RETURNS
+# COMPUTE THE RETURNS OF THE COMPLETE PERIODS OF AN INDEX
 ##########################################################################################
 #' @title Compute the returns of the complete periods of an index
 #' @description Computes the return of each complete period of an index, in percent, from its last close and the last close of the period before.
@@ -246,7 +246,7 @@ compute_effect_days <- function(date, period = c("turn", "holiday", "santa")) {
 #' head(compute_seasonal_returns(history = history, period = "day"))
 compute_seasonal_returns <- function(history, period = c("day", "week", "month", "year", "turn", "holiday", "santa", "half")) {
   period <- match.arg(period)
-  check_one_index(history = history)
+  check_one(history = history)
   history <- history[is.finite(history$close) & history$close > 0, ]
   history <- history[order(history$timestamp), ]
   if (period %in% effect_day_periods) {
@@ -352,7 +352,7 @@ compute_seasonal_returns <- function(history, period = c("day", "week", "month",
 #' analysis <- compute_seasonality_analysis(history = history, period = "month")
 #' analysis$groups
 #' analysis$p_value
-#' seasonality_text(analysis = analysis)
+#' generate_seasonality_text(analysis = analysis)
 compute_seasonality_analysis <- function(history, period = c("day", "week", "month", "year", "turn", "holiday", "santa", "half")) {
   period <- match.arg(period)
   returns <- compute_seasonal_returns(history = history, period = period)
@@ -385,7 +385,7 @@ compute_seasonality_analysis <- function(history, period = c("day", "week", "mon
   ))
 }
 ##########################################################################################
-# SEASONALITY TEXT
+# WRITE A P-VALUE
 ##########################################################################################
 #' @title Write a p-value
 #' @description Writes a p-value as text, such as "p = 0.035", or "p < 0.001" when it is smaller.
@@ -393,11 +393,14 @@ compute_seasonality_analysis <- function(history, period = c("day", "week", "mon
 #' @return string
 #' @noRd
 #' @examples
-#' golemstockindices:::p_text(p = 0.0004)
-#' golemstockindices:::p_text(p = 0.0345)
-p_text <- function(p) {
+#' golemstockindices:::format_p_value(p = 0.0004)
+#' golemstockindices:::format_p_value(p = 0.0345)
+format_p_value <- function(p) {
   return(if (p < 0.001) "p < 0.001" else paste("p =", format(signif(p, 2), scientific = FALSE)))
 }
+##########################################################################################
+# COMPUTE THE DECIMALS OF THE RETURNS OF A PERIOD
+##########################################################################################
 #' @title Compute the decimals of the returns of a period
 #' @description Computes the number of decimals the text shows the returns of a period with.
 #' @param period period of [compute_seasonal_returns()]
@@ -408,6 +411,9 @@ p_text <- function(p) {
 compute_return_digits <- function(period) {
   return(seasonality_periods[[period]]$digits)
 }
+##########################################################################################
+# WRITE THE NAME OF A GROUP
+##########################################################################################
 #' @title Write the name of a group
 #' @description Writes the name of a group as the text shows it, such as "week 7" or "March".
 #' @param group name of the group, such as "Mar", or its number for a week
@@ -415,15 +421,18 @@ compute_return_digits <- function(period) {
 #' @return character vector as long as `group`
 #' @noRd
 #' @examples
-#' golemstockindices:::group_label(group = "Mar", period = "month")
-#' golemstockindices:::group_label(group = 7, period = "week")
-group_label <- function(group, period) {
+#' golemstockindices:::generate_group_label(group = "Mar", period = "month")
+#' golemstockindices:::generate_group_label(group = 7, period = "week")
+generate_group_label <- function(group, period) {
   return(switch(period,
     week = paste("week", group),
     month = month.name[match(as.character(group), month.abb)],
     as.character(group)
   ))
 }
+##########################################################################################
+# WRITE THE LINE OF A GROUP
+##########################################################################################
 #' @title Write the line of a group
 #' @description Writes the mean, the median and how often the returns of a group were up.
 #' @param row one row of the `groups` of [compute_seasonality_analysis()]
@@ -434,16 +443,19 @@ group_label <- function(group, period) {
 #' row <- data.frame(
 #'   group = "Mar", mean_pct = 1.2, median_pct = 1.5, up_pct = 60, returns = 30
 #' )
-#' golemstockindices:::group_line(row = row, period = "month")
-group_line <- function(row, period) {
+#' golemstockindices:::generate_group_line(row = row, period = "month")
+generate_group_line <- function(row, period) {
   digits <- compute_return_digits(period = period)
-  label <- group_label(group = row$group, period = period)
+  label <- generate_group_label(group = row$group, period = period)
   return(sprintf(
     "%s: mean %s%%, median %s%%, up %s of %s times (%s%%).",
     paste0(toupper(substr(label, 1, 1)), substring(label, 2)), format_signed(x = row$mean_pct, digits = digits), format_signed(x = row$median_pct, digits = digits),
     format_number(x = round(row$up_pct * row$returns / 100), digits = 0), format_number(x = row$returns, digits = 0), format_number(x = row$up_pct, digits = 0)
   ))
 }
+##########################################################################################
+# WRITE THE SEASONALITY ANALYSIS IN WORDS
+##########################################################################################
 #' @title Write the seasonality analysis in words
 #' @description Writes sentences from the numbers of [compute_seasonality_analysis()], for the Seasonality tab.
 #' @details The sentences are the best and the worst group, or for a calendar
@@ -462,12 +474,16 @@ group_line <- function(row, period) {
 #'   label = "Alpha", timestamp = days, open = close, high = close * 1.01,
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
-#' seasonality_text(
+#' generate_seasonality_text(
 #'   analysis = compute_seasonality_analysis(history = history, period = "day")
 #' )
-seasonality_text <- function(analysis) {
-  return(list(groups = seasonality_groups_text(analysis = analysis), chance = seasonality_chance_text(analysis = analysis)))
+generate_seasonality_text <- function(analysis) {
+  result <- list(groups = generate_seasonality_groups_text(analysis = analysis), chance = generate_seasonality_chance_text(analysis = analysis))
+  return(result)
 }
+##########################################################################################
+# WRITE THE BEST AND THE WORST GROUP IN WORDS
+##########################################################################################
 #' @title Write the best and the worst group in words
 #' @description Writes the best and the worst group of an analysis by the mean return.
 #' @details The groups compared are those with at least half the returns of the
@@ -490,12 +506,12 @@ seasonality_text <- function(analysis) {
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
 #' analysis <- compute_seasonality_analysis(history = history, period = "month")
-#' golemstockindices:::seasonality_groups_text(analysis = analysis)
-seasonality_groups_text <- function(analysis) {
+#' golemstockindices:::generate_seasonality_groups_text(analysis = analysis)
+generate_seasonality_groups_text <- function(analysis) {
   words <- seasonality_periods[[analysis$period]]
   digits <- compute_return_digits(period = analysis$period)
   groups <- analysis$groups
-  label <- function(group) group_label(group = group, period = analysis$period)
+  label <- function(group) generate_group_label(group = group, period = analysis$period)
   all_returns <- analysis$all
   together <- sprintf(
     "All %s %s together: mean %s%%, median %s%%, up %s%% of the time.",
@@ -506,7 +522,7 @@ seasonality_groups_text <- function(analysis) {
     # "rest of the month" in the middle of a sentence, but "November to April"
     lower <- function(text) if (analysis$period == "half") text else tolower(text)
     # the effect against the rest: both groups, however few the returns of the effect
-    points <- c(vapply(seq_len(nrow(groups)), function(i) group_line(row = groups[i, ], period = analysis$period), ""), together, words$about)
+    points <- c(vapply(seq_len(nrow(groups)), function(i) generate_group_line(row = groups[i, ], period = analysis$period), ""), together, words$about)
     headline <- if (nrow(groups) == 2) {
       sprintf(
         "%s: mean %s%% %s; %s: %s%%",
@@ -524,8 +540,8 @@ seasonality_groups_text <- function(analysis) {
   best <- ranked[which.max(ranked$mean_pct), ]
   worst <- ranked[which.min(ranked$mean_pct), ]
   points <- c(
-    group_line(row = best, period = analysis$period),
-    if (nrow(ranked) > 1) group_line(row = worst, period = analysis$period),
+    generate_group_line(row = best, period = analysis$period),
+    if (nrow(ranked) > 1) generate_group_line(row = worst, period = analysis$period),
     if (any(few)) {
       sprintf(
         "Left out of the best and the worst, with fewer than half the returns of the others: %s.",
@@ -548,6 +564,9 @@ seasonality_groups_text <- function(analysis) {
   }
   return(list(headline = headline, points = points))
 }
+##########################################################################################
+# WRITE WHETHER THE DIFFERENCES COULD BE CHANCE
+##########################################################################################
 #' @title Write whether the differences could be chance
 #' @description Writes the p-value of the Kruskal-Wallis test of an analysis and what it says about chance.
 #' @param analysis result of [compute_seasonality_analysis()]
@@ -564,15 +583,15 @@ seasonality_groups_text <- function(analysis) {
 #'   low = close * 0.99, close = close, volume = 1e6
 #' )
 #' analysis <- compute_seasonality_analysis(history = history, period = "month")
-#' golemstockindices:::seasonality_chance_text(analysis = analysis)
-seasonality_chance_text <- function(analysis) {
+#' golemstockindices:::generate_seasonality_chance_text(analysis = analysis)
+generate_seasonality_chance_text <- function(analysis) {
   words <- seasonality_periods[[analysis$period]]
   groups <- analysis$groups
   returns <- analysis$returns
   p_value <- analysis$p_value
   span <- sprintf(
     "The returns run from %s to %s: %s %s, %s per group.",
-    long_date(date = min(returns$start)), long_date(date = max(returns$end)), format_number(x = nrow(returns), digits = 0), words$units,
+    format_long_date(date = min(returns$start)), format_long_date(date = max(returns$end)), format_number(x = nrow(returns), digits = 0), words$units,
     if (min(groups$returns) == max(groups$returns)) format_number(x = min(groups$returns), digits = 0) else paste(format_number(x = min(groups$returns), digits = 0), "to", format_number(x = max(groups$returns), digits = 0))
   )
   if (is.na(p_value)) {
@@ -591,14 +610,14 @@ seasonality_chance_text <- function(analysis) {
   }
   test <- sprintf(
     "A Kruskal-Wallis test asks whether the returns of the %s could all come from the same distribution: %s, so differences as large as these would turn up %s.",
-    words$groups, p_text(p = p_value),
+    words$groups, format_p_value(p = p_value),
     if (p_value < 0.001) "less than once in 1,000 histories in which they did not matter" else sprintf("in about %s%% of histories in which they did not matter", format_number(x = p_value * 100, digits = if (p_value < 0.01) 1 else 0))
   )
   return(list(
     headline = if (p_value < 0.05) {
-      sprintf("The %s differ by more than chance usually gives (%s)", words$groups, p_text(p = p_value))
+      sprintf("The %s differ by more than chance usually gives (%s)", words$groups, format_p_value(p = p_value))
     } else {
-      sprintf("The differences between the %s could well be chance (%s)", words$groups, p_text(p = p_value))
+      sprintf("The differences between the %s could well be chance (%s)", words$groups, format_p_value(p = p_value))
     },
     points = c(test, span, luck)
   ))

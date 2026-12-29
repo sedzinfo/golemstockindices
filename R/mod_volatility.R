@@ -53,7 +53,7 @@ mod_volatility_ui <- function(id) {
   return(page)
 }
 ##########################################################################################
-# VOLATILITY TAB: SERVER
+# RUN THE VOLATILITY TAB SERVER
 ##########################################################################################
 #' @title Run the Volatility tab server
 #' @description Analyzes the price history of the index selected in the
@@ -64,14 +64,15 @@ mod_volatility_ui <- function(id) {
 #' `s-p-500-volatility-2026-11-06.csv` and holds [compute_volatility_daily()]: a row per
 #' day, the days of the forecast included.
 #' @param id module namespace id, must match the id used in
-#'   [mod_volatility_ui()].
+#'   [mod_volatility_ui()]
 #' @param history reactive returning the price history of the selected index,
-#'   from [mod_timeseries_server()].
+#'   from [mod_timeseries_server()]
 #' @param dark_mode reactive returning `"light"` or `"dark"`, the mode of the
-#'   app.
+#'   app
 #' @return nothing, called for registering the module server
 #' @import shiny
 #' @importFrom plotly renderPlotly
+#' @importFrom bslib layout_columns breakpoints
 #' @keywords internal
 #' @examplesIf interactive()
 #' days <- seq(Sys.Date() - 800, Sys.Date(), by = "day")
@@ -93,7 +94,7 @@ mod_volatility_ui <- function(id) {
 #'   }
 #' ))
 mod_volatility_server <- function(id, history, dark_mode) {
-  moduleServer(id, function(input, output, session) {
+  result <- moduleServer(id, function(input, output, session) {
     month_days <- reactive(if (is.null(input$month_days)) 21 else as.numeric(input$month_days))
     recent_days <- reactive(if (is.null(input$recent_days)) 2 else as.numeric(input$recent_days))
 
@@ -105,7 +106,7 @@ mod_volatility_server <- function(id, history, dark_mode) {
     })
 
     output$summary <- renderUI({
-      analysis_text <- volatility_text(analysis = analysis())
+      analysis_text <- generate_volatility_text(analysis = analysis())
       bslib::layout_columns(
         col_widths = bslib::breakpoints(sm = 12, lg = 6, xl = 4),
         class = "mt-2",
@@ -117,9 +118,10 @@ mod_volatility_server <- function(id, history, dark_mode) {
 
     output$plot <- plotly::renderPlotly(plot_volatility(analysis = analysis(), mode = dark_mode()))
 
-    output$csv <- csv_download(
+    output$csv <- generate_csv_download(
       data = reactive(compute_volatility_daily(analysis = analysis())),
       stem = reactive(paste0(generate_file_stem(label = analysis()$index), "-volatility"))
     )
   })
+  return(result)
 }

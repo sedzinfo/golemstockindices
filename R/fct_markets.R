@@ -133,20 +133,20 @@ compute_market_status <- function(now = Sys.time()) {
   return(result)
 }
 ##########################################################################################
-# MARKET STRIP
+# BUILD THE STRIP OF THE EXCHANGES THAT ARE OPEN
 ##########################################################################################
 #' @title Build the strip of the exchanges that are open
 #' @description Builds a row of small labels, one per exchange, with a green dot when it is
 #' open, an amber one at lunch and a gray one when it is closed.
 #' @details Hovering over a label gives its local time, when that changes and its indices; the
-#' table of [market_table()] has them all.
+#' table of [generate_market_table()] has them all.
 #' @param status result of [compute_market_status()]
 #' @param table_id id of that table on the page, for a link to it, or `NULL` for none
 #' @return `div` of Shiny UI elements
 #' @keywords internal
 #' @examples
-#' golemstockindices:::market_strip(status = compute_market_status())
-market_strip <- function(status, table_id = NULL) {
+#' golemstockindices:::generate_market_strip(status = compute_market_status())
+generate_market_strip <- function(status, table_id = NULL) {
   result <- div(
     class = "market-strip",
     lapply(seq_len(nrow(status)), function(i) {
@@ -163,19 +163,19 @@ market_strip <- function(status, table_id = NULL) {
   return(result)
 }
 ##########################################################################################
-# MARKET TABLE
+# BUILD THE TABLE OF THE EXCHANGES AND THEIR TRADING HOURS
 ##########################################################################################
 #' @title Build the table of the exchanges and their trading hours
 #' @description Builds a row per exchange, from west to east, with its indices, local time,
 #' state, regular sessions and time zone.
 #' @details The state is open, at lunch or closed, with the dot of the strip of
-#' [market_strip()], and when that changes.
+#' [generate_market_strip()], and when that changes.
 #' @param status result of [compute_market_status()]
 #' @return `table` of Shiny UI elements
 #' @keywords internal
 #' @examples
-#' golemstockindices:::market_table(status = compute_market_status())
-market_table <- function(status) {
+#' golemstockindices:::generate_market_table(status = compute_market_status())
+generate_market_table <- function(status) {
   states <- c(open = "Open", lunch = "Lunch break", closed = "Closed")
   result <- tags$table(
     class = "table table-sm align-middle market-table",
@@ -200,7 +200,7 @@ market_table <- function(status) {
   return(result)
 }
 ##########################################################################################
-# SPARKLINE
+# BUILD A SMALL LINE OF THE LAST YEAR OF CLOSES
 ##########################################################################################
 #' @title Build a small line of the last year of closes
 #' @description Builds an inline SVG for a table cell from the closes of the last 365 days.
@@ -222,11 +222,11 @@ market_table <- function(status) {
 #' @importFrom utils tail
 #' @keywords internal
 #' @examples
-#' golemstockindices:::sparkline_svg(
+#' golemstockindices:::generate_sparkline_svg(
 #'   date = Sys.Date() - 300:0, close = cumsum(rnorm(301)) + 100,
 #'   label = "Alpha"
 #' )
-sparkline_svg <- function(date, close, label, width = 110, height = 26) {
+generate_sparkline_svg <- function(date, close, label, width = 110, height = 26) {
   keep <- date >= max(date) - 365
   closes <- close[keep]
   if (length(closes) < 2) {

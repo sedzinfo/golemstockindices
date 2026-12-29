@@ -8,13 +8,13 @@ mod_volatility_server(id, history, dark_mode)
 }
 \arguments{
 \item{id}{module namespace id, must match the id used in
-\code{\link[=mod_volatility_ui]{mod_volatility_ui()}}.}
+\code{\link[=mod_volatility_ui]{mod_volatility_ui()}}}
 
 \item{history}{reactive returning the price history of the selected index,
-from \code{\link[=mod_timeseries_server]{mod_timeseries_server()}}.}
+from \code{\link[=mod_timeseries_server]{mod_timeseries_server()}}}
 
 \item{dark_mode}{reactive returning \code{"light"} or \code{"dark"}, the mode of the
-app.}
+app}
 }
 \value{
 nothing, called for registering the module server
