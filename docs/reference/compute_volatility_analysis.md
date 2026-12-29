@@ -201,7 +201,7 @@ analysis$forecast$days
 #> 3 2027-01-01 1.061444 114.2136 116.9733 118.4265 119.9083 122.7748
 #> 4 2027-01-04 1.061447 113.6014 116.7671 118.4428 120.1194 123.5131
 #> 5 2027-01-05 1.061450 113.0990 116.5978 118.4528 120.3215 124.0914
-volatility_text(analysis = analysis)
+generate_volatility_text(analysis = analysis)
 #> $month
 #> $month$headline
 #> [1] "Volatility of the last 21 trading days: high"
@@ -244,6 +244,6 @@ week <- compute_volatility_analysis(
   month_days = 5,
   recent_days = 1
 )
-volatility_text(analysis = week)$month$headline
+generate_volatility_text(analysis = week)$month$headline
 #> [1] "Volatility of the last 5 trading days: normal"
 ```

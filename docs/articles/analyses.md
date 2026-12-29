@@ -2,13 +2,14 @@
 
 The Volatility, Drawdowns and Seasonality tabs of the [golemstockindices
 app](https://sedzinfo-golemstockindices.share.connect.posit.cloud/) work
-the same way in R. An `_analysis()` function does the calculations, and
-its result goes to three functions:
+the same way in R. A `compute_*_analysis()` function does the
+calculations, and its result goes to three functions:
 
-- `_text()` sums it up in sentences, as the app does above its charts;
-- `plot_` draws its chart;
-- `_table()`, for drawdowns and seasonality, shows its numbers as a
-  sortable table.
+- `generate_*_text()` sums it up in sentences, as the app does below its
+  charts;
+- `plot_*()` draws its chart;
+- `generate_*_table()`, for drawdowns and seasonality, shows its numbers
+  as a sortable table.
 
 All three analyses compare the present with an index’s past, so pass
 them the whole history. [Get
@@ -41,7 +42,7 @@ on the variance before it:
 
 ``` r
 analysis <- compute_volatility_analysis(history = spx)
-text <- volatility_text(analysis = analysis)
+text <- generate_volatility_text(analysis = analysis)
 text$month$headline
 #> [1] "Volatility of the last 21 trading days: high"
 writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
@@ -57,7 +58,7 @@ writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
 #>   of all 21-day periods: an ordinary month.
 ```
 
-[`volatility_text()`](https://sedzinfo.github.io/golemstockindices/reference/volatility_text.md)
+[`generate_volatility_text()`](https://sedzinfo.github.io/golemstockindices/reference/generate_volatility_text.md)
 has two more parts, `$recent` for the last 2 days and `$forecast` for
 the next 5. Each has a `headline` and `points`, a character vector of
 sentences. The numbers behind the sentences are in the analysis, such as
@@ -111,9 +112,9 @@ ask about the last week and the last day:
 
 ``` r
 week <- compute_volatility_analysis(history = spx, month_days = 5, recent_days = 1)
-volatility_text(analysis = week)$month$headline
+generate_volatility_text(analysis = week)$month$headline
 #> [1] "Volatility of the last 5 trading days: normal"
-volatility_text(analysis = week)$recent$headline
+generate_volatility_text(analysis = week)$recent$headline
 #> [1] "Last day, 28 Dec: −0.2%, a normal fall"
 ```
 
@@ -143,7 +144,7 @@ fall of a day is its distance below the highest close so far:
 
 ``` r
 falls <- compute_drawdown_analysis(history = spx)
-now <- drawdown_text(analysis = falls)$now
+now <- generate_drawdown_text(analysis = falls)$now
 now$headline
 #> [1] "Now: −5.1% from the all-time high, in its 22nd deepest fall"
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
@@ -184,11 +185,11 @@ the current one in amber, and their troughs are numbered by depth:
 plot_drawdowns(analysis = falls)
 ```
 
-[`drawdown_table()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_table.md)
+[`generate_drawdown_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_drawdown_table.md)
 shows the same falls as a sortable table:
 
 ``` r
-drawdown_table(analysis = falls)
+generate_drawdown_table(analysis = falls)
 ```
 
 To list smaller falls as well, lower `min_depth`, for example
@@ -230,7 +231,7 @@ H = \frac{12}{N(N+1)} \sum\_{i=1}^{k} \frac{R_i^2}{n_i} - 3(N+1)
 
 ``` r
 months <- compute_seasonality_analysis(history = spx, period = "month")
-text <- seasonality_text(analysis = months)
+text <- generate_seasonality_text(analysis = months)
 text$groups$headline
 #> [1] "Best month: November, mean +1.8%; worst: September, −0.6%"
 text$chance$headline
@@ -249,11 +250,11 @@ numbers of its group:
 plot_seasonality(analysis = months)
 ```
 
-[`seasonality_table()`](https://sedzinfo.github.io/golemstockindices/reference/seasonality_table.md)
+[`generate_seasonality_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_seasonality_table.md)
 shows the numbers as a table:
 
 ``` r
-seasonality_table(analysis = months)
+generate_seasonality_table(analysis = months)
 ```
 
 The other periods work the same way, for example the days of the week:
@@ -267,9 +268,9 @@ groups are the days of the turn and the rest of the month:
 
 ``` r
 turn <- compute_seasonality_analysis(history = spx, period = "turn")
-seasonality_text(analysis = turn)$groups$headline
+generate_seasonality_text(analysis = turn)$groups$headline
 #> [1] "Turn of the month: mean +0.11% a day; rest of the month: +0.02%"
-seasonality_text(analysis = turn)$chance$headline
+generate_seasonality_text(analysis = turn)$chance$headline
 #> [1] "The turn of the month and the rest of the month differ by more than chance usually gives (p < 0.001)"
 ```
 
@@ -283,5 +284,5 @@ saves any of them as a web page:
 
 ``` r
 htmlwidgets::saveWidget(plot_drawdowns(analysis = falls), "drawdowns.html")
-htmlwidgets::saveWidget(drawdown_table(analysis = falls), "drawdowns_table.html")
+htmlwidgets::saveWidget(generate_drawdown_table(analysis = falls), "drawdowns_table.html")
 ```

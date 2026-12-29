@@ -16,7 +16,7 @@ mod_compare_server(id, indices, dark_mode)
 - id:
 
   module namespace id, must match the id used in
-  [`mod_compare_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_compare_ui.md).
+  [`mod_compare_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_compare_ui.md)
 
 - indices:
 
@@ -25,7 +25,7 @@ mod_compare_server(id, indices, dark_mode)
 
 - dark_mode:
 
-  reactive returning `"light"` or `"dark"`, the mode of the app.
+  reactive returning `"light"` or `"dark"`, the mode of the app
 
 ## Value
 

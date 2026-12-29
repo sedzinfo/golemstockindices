@@ -5,7 +5,7 @@ app](https://sedzinfo-golemstockindices.share.connect.posit.cloud/) show
 where every index stands. In R,
 [`compute_index_summary()`](https://sedzinfo.github.io/golemstockindices/reference/compute_index_summary.md)
 calculates the numbers,
-[`overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)
+[`generate_overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_overview_table.md)
 shows them as a table,
 [`plot_performance()`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)
 draws them as a chart, and
@@ -48,9 +48,9 @@ columns <- c(
 print(head(overview_summary[, columns]), digits = 3)
 #>            label       date close day_pct ytd_pct year_pct from_high_pct
 #> 1            AEX 2026-12-28  1144   0.592   20.31    21.58       -0.0559
-#> 2 All Ordinaries 2026-12-24  9170   0.652    1.68     1.12       -2.9782
-#> 3        ASX 200 2026-12-24  9027   0.651    3.59     3.02       -2.6392
-#> 4 Athens General 2026-12-23  2478  -0.505   16.83    16.44      -61.0122
+#> 2 All Ordinaries 2026-12-29  9222   0.556    2.25     2.10       -2.4386
+#> 3        ASX 200 2026-12-29  9078   0.566    4.17     4.04       -2.0881
+#> 4 Athens General 2026-12-29  2519   1.002   18.78    18.62      -60.3639
 #> 5            ATX 2026-12-28  6384   0.674   19.85    21.66       -8.9620
 #> 6         BEL 20 2026-12-28  6242   0.102   22.91    23.84       -0.7850
 ```
@@ -84,17 +84,17 @@ close after the day a year before T:
 trend <- c("label", "streak", "from_average200_pct", "from_low52_pct", "from_high52_pct")
 print(head(overview_summary[, trend]), digits = 3)
 #>            label streak from_average200_pct from_low52_pct from_high52_pct
-#> 1            AEX      7               6.054          20.96         -0.0559
-#> 2 All Ordinaries      6               1.735           7.22         -2.9782
-#> 3        ASX 200      6               2.183           7.90         -2.6392
-#> 4 Athens General     -1               0.236          23.46         -9.5189
-#> 5            ATX      6               1.229          22.89         -8.9620
-#> 6         BEL 20      7               9.823          26.95         -0.7850
+#> 1            AEX      7                6.05          20.96         -0.0559
+#> 2 All Ordinaries      7                2.28           7.82         -2.4386
+#> 3        ASX 200      7                2.73           8.51         -2.0881
+#> 4 Athens General      2                1.75          25.51         -8.0143
+#> 5            ATX      6                1.23          22.89         -8.9620
+#> 6         BEL 20      7                9.82          26.95         -0.7850
 ```
 
 ## Table
 
-[`overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)
+[`generate_overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_overview_table.md)
 shows the summary as a sortable table, in the order of
 [`get_indices()`](https://sedzinfo.github.io/golemstockindices/reference/get_indices.md).
 It adds the region and the currency of each index from `indices`, and,
@@ -104,7 +104,7 @@ falls and green for rises, each column on its own scale, and the
 distance from the high is red, more strongly the further it is:
 
 ``` r
-overview_table(summary = overview_summary, indices = indices, history = history)
+generate_overview_table(summary = overview_summary, indices = indices, history = history)
 ```
 
 ## Performance chart
@@ -178,7 +178,7 @@ saves either as a web page:
 chart <- plot_performance(summary = overview_summary, indices = indices, period = "ytd", mode = "dark")
 htmlwidgets::saveWidget(chart, "performance.html")
 htmlwidgets::saveWidget(
-  overview_table(summary = overview_summary, indices = indices, history = history),
+  generate_overview_table(summary = overview_summary, indices = indices, history = history),
   "overview.html"
 )
 ```

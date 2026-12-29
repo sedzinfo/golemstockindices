@@ -45,7 +45,7 @@ changes: \\\mu = p_1\\, \\\omega = e^{p_2}\\, \\\alpha + \beta = 0.999
 
 ``` r
 set.seed(1)
-golemstockindices:::compute_garch_fit(
+compute_garch_fit(
   r = rnorm(1000, sd = 3)
 )[c("alpha", "beta", "nu")]
 #> $alpha

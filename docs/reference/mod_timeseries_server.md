@@ -15,7 +15,7 @@ mod_timeseries_server(id, indices, dark_mode)
 - id:
 
   module namespace id, must match the id used in
-  [`mod_timeseries_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_timeseries_ui.md).
+  [`mod_timeseries_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_timeseries_ui.md)
 
 - indices:
 
@@ -24,14 +24,14 @@ mod_timeseries_server(id, indices, dark_mode)
 
 - dark_mode:
 
-  reactive returning `"light"` or `"dark"`, the mode of the app.
+  reactive returning `"light"` or `"dark"`, the mode of the app
 
 ## Value
 
 reactive returning the price history of the selected index, from
 [`get_history()`](https://sedzinfo.github.io/golemstockindices/reference/get_history.md),
 which the Returns calendar, Seasonality, Volatility and Drawdowns tabs
-reuse.
+reuse
 
 ## Details
 

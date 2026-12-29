@@ -1,7 +1,7 @@
 # Build the About tab
 
 Builds what each tab shows and how its numbers are calculated, from
-[`about_text()`](https://sedzinfo.github.io/golemstockindices/reference/about_text.md).
+[`get_about_text()`](https://sedzinfo.github.io/golemstockindices/reference/get_about_text.md).
 
 ## Usage
 

@@ -38,7 +38,7 @@ factor, \\x = 0\\ or \\x = N\\, is left out.
 ## Examples
 
 ``` r
-golemstockindices:::compute_kupiec_test(
+compute_kupiec_test(
   exceedances = c(13, 30),
   days = 252,
   p = 0.05

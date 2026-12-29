@@ -14,6 +14,10 @@
     [`compute_drawdown_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_analysis.md)
   - `drawdown_episodes()` -\>
     [`compute_drawdown_episodes()`](https://sedzinfo.github.io/golemstockindices/reference/compute_drawdown_episodes.md)
+  - `drawdown_table()` -\>
+    [`generate_drawdown_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_drawdown_table.md)
+  - `drawdown_text()` -\>
+    [`generate_drawdown_text()`](https://sedzinfo.github.io/golemstockindices/reference/generate_drawdown_text.md)
   - `index_summary()` -\>
     [`compute_index_summary()`](https://sedzinfo.github.io/golemstockindices/reference/compute_index_summary.md)
   - `market_status()` -\>
@@ -24,6 +28,8 @@
     [`compute_moving_average()`](https://sedzinfo.github.io/golemstockindices/reference/compute_moving_average.md)
   - `normalize_prices()` -\>
     [`compute_normalized_prices()`](https://sedzinfo.github.io/golemstockindices/reference/compute_normalized_prices.md)
+  - `overview_table()` -\>
+    [`generate_overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_overview_table.md)
   - `relative_prices()` -\>
     [`compute_relative_prices()`](https://sedzinfo.github.io/golemstockindices/reference/compute_relative_prices.md)
   - `rsi()` -\>
@@ -32,8 +38,37 @@
     [`compute_seasonal_returns()`](https://sedzinfo.github.io/golemstockindices/reference/compute_seasonal_returns.md)
   - `seasonality_analysis()` -\>
     [`compute_seasonality_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_seasonality_analysis.md)
+  - `seasonality_table()` -\>
+    [`generate_seasonality_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_seasonality_table.md)
+  - `seasonality_text()` -\>
+    [`generate_seasonality_text()`](https://sedzinfo.github.io/golemstockindices/reference/generate_seasonality_text.md)
   - `volatility_analysis()` -\>
     [`compute_volatility_analysis()`](https://sedzinfo.github.io/golemstockindices/reference/compute_volatility_analysis.md)
+  - `volatility_text()` -\>
+    [`generate_volatility_text()`](https://sedzinfo.github.io/golemstockindices/reference/generate_volatility_text.md)
+
+### New functions
+
+- Helpers of the app that are useful on their own are now exported:
+  - [`compute_garch_fit()`](https://sedzinfo.github.io/golemstockindices/reference/compute_garch_fit.md),
+    [`compute_garch_variance()`](https://sedzinfo.github.io/golemstockindices/reference/compute_garch_variance.md),
+    [`compute_garch_forecast()`](https://sedzinfo.github.io/golemstockindices/reference/compute_garch_forecast.md)
+    and
+    [`compute_garch_risk()`](https://sedzinfo.github.io/golemstockindices/reference/compute_garch_risk.md)
+    fit a GARCH(1,1) model of the daily returns, and compute its
+    variance, its forecast and its value at risk.
+  - [`compute_kupiec_test()`](https://sedzinfo.github.io/golemstockindices/reference/compute_kupiec_test.md)
+    tests whether a value at risk is exceeded as often as it should be.
+  - [`compute_volume_ratio()`](https://sedzinfo.github.io/golemstockindices/reference/compute_volume_ratio.md)
+    compares the volume of each day with the days before it.
+  - [`compute_streak()`](https://sedzinfo.github.io/golemstockindices/reference/compute_streak.md)
+    counts the rises or falls in a row up to the last close.
+  - [`compute_months_back()`](https://sedzinfo.github.io/golemstockindices/reference/compute_months_back.md)
+    moves dates back by months.
+  - [`get_currency_rates()`](https://sedzinfo.github.io/golemstockindices/reference/get_currency_rates.md)
+    gets daily exchange rates against the US dollar, and
+    [`compute_bad_rates()`](https://sedzinfo.github.io/golemstockindices/reference/compute_bad_rates.md)
+    finds the wrong ones.
 
 ### Bug fixes and smaller changes
 
@@ -57,6 +92,9 @@
 - [`plot_forecast()`](https://sedzinfo.github.io/golemstockindices/reference/plot_forecast.md)
   has its legend under the chart, where it leaves the chart the whole
   width of a phone.
+- The charts of the app always fill the page. A chart whose tab was left
+  while it was loading, or right after a switch of the color mode,
+  stayed 700 px wide, on a phone twice as wide as the screen.
 
 ## golemstockindices 0.1.0
 
@@ -78,8 +116,7 @@
     index stands (its last close with a line of its last year, the
     change on the day, this year and over a year, and how far it is
     below its all-time high). `market_status()`, `index_summary()` and
-    [`overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)
-    do the same from R.
+    `overview_table()` do the same from R.
   - **Performance** charts the indices side by side over a day, a week,
     1, 3, 6 or 9 months, this year or a year, the best at the top.
     [`plot_performance()`](https://sedzinfo.github.io/golemstockindices/reference/plot_performance.md)

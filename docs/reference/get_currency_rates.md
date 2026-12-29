@@ -38,8 +38,8 @@ the rates around them (see
 ``` r
 # downloads from Yahoo Finance, kept in a temporary folder;
 # no rows when offline
-options(stockindices.cache_dir = tempfile())
-head(golemstockindices:::get_currency_rates(currencies = "EUR"))
+old <- options(stockindices.cache_dir = tempfile())
+head(get_currency_rates(currencies = "EUR"))
 #>   currency  timestamp per_usd
 #> 1      EUR 2003-12-01 0.83577
 #> 2      EUR 2003-12-02 0.82720
@@ -47,4 +47,5 @@ head(golemstockindices:::get_currency_rates(currencies = "EUR"))
 #> 4      EUR 2003-12-04 0.82775
 #> 5      EUR 2003-12-05 0.82055
 #> 6      EUR 2003-12-08 0.81833
+options(old)
 ```

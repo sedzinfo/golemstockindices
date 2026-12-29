@@ -2,9 +2,9 @@
 
 Builds the strip of the exchanges that are open, the table of all the
 indices from
-[`overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/overview_table.md)
+[`generate_overview_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_overview_table.md)
 and the table of the exchanges from
-[`market_table()`](https://sedzinfo.github.io/golemstockindices/reference/market_table.md).
+[`generate_market_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_market_table.md).
 
 ## Usage
 

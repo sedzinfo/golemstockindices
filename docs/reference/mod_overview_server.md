@@ -15,7 +15,7 @@ mod_overview_server(id, indices, dark_mode)
 - id:
 
   module namespace id, must match the id used in
-  [`mod_overview_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_overview_ui.md).
+  [`mod_overview_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_overview_ui.md)
 
 - indices:
 
@@ -24,7 +24,7 @@ mod_overview_server(id, indices, dark_mode)
 
 - dark_mode:
 
-  reactive returning `"light"` or `"dark"`, the mode of the app.
+  reactive returning `"light"` or `"dark"`, the mode of the app
 
 ## Value
 
@@ -32,7 +32,7 @@ list of two reactives, for
 [`mod_performance_server()`](https://sedzinfo.github.io/golemstockindices/reference/mod_performance_server.md):
 `summary`, the
 [`compute_index_summary()`](https://sedzinfo.github.io/golemstockindices/reference/compute_index_summary.md)
-of every index, and `history`, their whole price histories.
+of every index, and `history`, their whole price histories
 
 ## Details
 

@@ -14,16 +14,16 @@ mod_returns_calendar_server(id, history, dark_mode)
 - id:
 
   module namespace id, must match the id used in
-  [`mod_returns_calendar_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_returns_calendar_ui.md).
+  [`mod_returns_calendar_ui()`](https://sedzinfo.github.io/golemstockindices/reference/mod_returns_calendar_ui.md)
 
 - history:
 
   reactive returning the price history of the selected index, from
-  [`mod_timeseries_server()`](https://sedzinfo.github.io/golemstockindices/reference/mod_timeseries_server.md).
+  [`mod_timeseries_server()`](https://sedzinfo.github.io/golemstockindices/reference/mod_timeseries_server.md)
 
 - dark_mode:
 
-  reactive returning `"light"` or `"dark"`, the mode of the app.
+  reactive returning `"light"` or `"dark"`, the mode of the app
 
 ## Value
 

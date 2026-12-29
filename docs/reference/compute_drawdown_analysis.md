@@ -116,7 +116,7 @@ analysis$episodes
 #> 2    2 2026-01-09        150  2026-01-11          105 -30.00000              2          <NA>              NA          2    TRUE
 #> 3    3 2026-01-07        140  2026-01-08          100 -28.57143              1    2026-01-09               1          2   FALSE
 #> 4    4 2026-01-02        120  2026-01-03           90 -25.00000              1    2026-01-04               1          2   FALSE
-drawdown_text(analysis = analysis)
+generate_drawdown_text(analysis = analysis)
 #> $now
 #> $now$headline
 #> [1] "Now: −30.0% from the all-time high, in its 2nd deepest fall"

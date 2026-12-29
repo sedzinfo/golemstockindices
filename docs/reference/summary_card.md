@@ -14,9 +14,9 @@ summary_card(part)
 - part:
 
   list with a `headline` and `points`, as in the results of
-  [`volatility_text()`](https://sedzinfo.github.io/golemstockindices/reference/volatility_text.md)
+  [`generate_volatility_text()`](https://sedzinfo.github.io/golemstockindices/reference/generate_volatility_text.md)
   and
-  [`drawdown_text()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_text.md)
+  [`generate_drawdown_text()`](https://sedzinfo.github.io/golemstockindices/reference/generate_drawdown_text.md)
 
 ## Value
 

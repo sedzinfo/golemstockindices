@@ -28,8 +28,8 @@ A close equal to the one before ends a run.
 ## Examples
 
 ``` r
-golemstockindices:::compute_streak(close = c(100, 99, 101, 102, 103))
+compute_streak(close = c(100, 99, 101, 102, 103))
 #> [1] 3
-golemstockindices:::compute_streak(close = c(100, 101, 99, 98))
+compute_streak(close = c(100, 101, 99, 98))
 #> [1] -2
 ```

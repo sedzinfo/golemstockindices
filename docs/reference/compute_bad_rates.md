@@ -46,6 +46,6 @@ pass.
 ``` r
 rate <- c(rep(1.02, 15), rep(0.86, 15))
 rate[22] <- 0.086
-which(golemstockindices:::compute_bad_rates(rate = rate))
+which(compute_bad_rates(rate = rate))
 #> [1] 22
 ```

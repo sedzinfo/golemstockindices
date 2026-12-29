@@ -33,7 +33,7 @@ high (see
 with a dashed line at `min_depth` percent. The falls of the analysis are
 shaded from their peak to their recovery, the current one in amber, and
 their troughs carry their rank, as in
-[`drawdown_table()`](https://sedzinfo.github.io/golemstockindices/reference/drawdown_table.md);
+[`generate_drawdown_table()`](https://sedzinfo.github.io/golemstockindices/reference/generate_drawdown_table.md);
 hover over a trough for its dates.
 
 ## Examples
