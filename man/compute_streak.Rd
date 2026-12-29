@@ -19,7 +19,6 @@ Computes how many closes in a row, up to the last one, rose or fell from the clo
 A close equal to the one before ends a run.
 }
 \examples{
-golemstockindices:::compute_streak(close = c(100, 99, 101, 102, 103))
-golemstockindices:::compute_streak(close = c(100, 101, 99, 98))
+compute_streak(close = c(100, 99, 101, 102, 103))
+compute_streak(close = c(100, 101, 99, 98))
 }
-\keyword{internal}

@@ -248,13 +248,13 @@ compute_drawdown <- function(close) {
 #' @param date dates
 #' @param n number of months back, 12 for a year
 #' @return dates, as many as `date`
-#' @keywords internal
+#' @export
 #' @examples
-#' golemstockindices:::compute_months_back(
+#' compute_months_back(
 #'   date = as.Date(c("2025-03-31", "2025-05-15")),
 #'   n = 1
 #' )
-#' golemstockindices:::compute_months_back(
+#' compute_months_back(
 #'   date = as.Date("2024-02-29"),
 #'   n = 12
 #' )
@@ -274,10 +274,10 @@ compute_months_back <- function(date, n) {
 #' @details A close equal to the one before ends a run.
 #' @param close numeric vector of close prices, sorted by date
 #' @return integer: positive for rises, such as 3 for three rises in a row, negative for falls, and 0 when the last close did not move or there is only one
-#' @keywords internal
+#' @export
 #' @examples
-#' golemstockindices:::compute_streak(close = c(100, 99, 101, 102, 103))
-#' golemstockindices:::compute_streak(close = c(100, 101, 99, 98))
+#' compute_streak(close = c(100, 99, 101, 102, 103))
+#' compute_streak(close = c(100, 101, 99, 98))
 compute_streak <- function(close) {
   moves <- sign(diff(close))
   n <- length(moves)

@@ -29,7 +29,7 @@ from the rates around them (see \code{\link[=compute_bad_rates]{compute_bad_rate
 \examples{
 # downloads from Yahoo Finance, kept in a temporary folder;
 # no rows when offline
-options(stockindices.cache_dir = tempfile())
-head(golemstockindices:::get_currency_rates(currencies = "EUR"))
+old <- options(stockindices.cache_dir = tempfile())
+head(get_currency_rates(currencies = "EUR"))
+options(old)
 }
-\keyword{internal}

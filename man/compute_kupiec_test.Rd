@@ -27,10 +27,9 @@ With \eqn{x} exceedances in \eqn{N} days:
 A term with a zero factor, \eqn{x = 0} or \eqn{x = N}, is left out.
 }
 \examples{
-golemstockindices:::compute_kupiec_test(
+compute_kupiec_test(
   exceedances = c(13, 30),
   days = 252,
   p = 0.05
 )
 }
-\keyword{internal}

@@ -26,9 +26,8 @@ where \eqn{r_t} is the return of day \eqn{t} and \eqn{\mu} its mean, so
 that \code{e} holds \eqn{\varepsilon_t}.
 }
 \examples{
-golemstockindices:::compute_garch_variance(
+compute_garch_variance(
   e = c(1, -2, 0.5, 3),
   omega = 0.1, alpha = 0.1, beta = 0.8, start = 2
 )
 }
-\keyword{internal}

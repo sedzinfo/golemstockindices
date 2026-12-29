@@ -30,11 +30,10 @@ of the Student-t distribution:
 \deqn{\mathrm{VaR} = 100 \left( 1 - e^{(\mu + \sigma q)/100} \right), \qquad \mathrm{ES} = \frac{1}{1-L} \int_{-\infty}^{q} 100 \left( 1 - e^{(\mu + \sigma z)/100} \right) \frac{1}{s} f_\nu \left( \frac{z}{s} \right) dz}
 }
 \examples{
-golemstockindices:::compute_garch_risk(
+compute_garch_risk(
   mu = 0,
   sigma = 2.5,
   nu = 4,
   level = 0.95
 )
 }
-\keyword{internal}

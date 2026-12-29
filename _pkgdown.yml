@@ -35,19 +35,27 @@ reference:
       - run_app
   - title: Data
     contents:
+      - get_currency_rates
       - get_history
       - get_indices
   - title: Calculations
     contents:
+      - compute_bad_rates
       - compute_bollinger_bands
       - convert_prices
       - compute_drawdown
       - compute_drawdown_analysis
       - compute_drawdown_episodes
       - drawdown_text
+      - compute_garch_fit
+      - compute_garch_forecast
+      - compute_garch_risk
+      - compute_garch_variance
       - compute_index_summary
+      - compute_kupiec_test
       - compute_market_status
       - compute_monthly_returns
+      - compute_months_back
       - compute_moving_average
       - compute_normalized_prices
       - compute_relative_prices
@@ -55,8 +63,10 @@ reference:
       - compute_seasonal_returns
       - compute_seasonality_analysis
       - seasonality_text
+      - compute_streak
       - compute_volatility_analysis
       - volatility_text
+      - compute_volume_ratio
   - title: Charts and tables
     contents:
       - drawdown_table

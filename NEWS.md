@@ -18,6 +18,16 @@
   * `seasonality_analysis()` -> `compute_seasonality_analysis()`
   * `volatility_analysis()` -> `compute_volatility_analysis()`
 
+## New functions
+
+* Helpers of the app that are useful on their own are now exported:
+  * `compute_garch_fit()`, `compute_garch_variance()`, `compute_garch_forecast()` and `compute_garch_risk()` fit a GARCH(1,1) model of the daily returns, and compute its variance, its forecast and its value at risk.
+  * `compute_kupiec_test()` tests whether a value at risk is exceeded as often as it should be.
+  * `compute_volume_ratio()` compares the volume of each day with the days before it.
+  * `compute_streak()` counts the rises or falls in a row up to the last close.
+  * `compute_months_back()` moves dates back by months.
+  * `get_currency_rates()` gets daily exchange rates against the US dollar, and `compute_bad_rates()` finds the wrong ones.
+
 ## Bug fixes and smaller changes
 
 * On phones, nothing covers the titles and buttons of `plot_timeseries()` and `plot_compare()` any more: plotly's toolbar, which phones always show, the title and the buttons have places of their own above the chart, and the legend is under it. The range buttons have short labels, `1y`, `YTD`, `6m`, `3m`, `1m`, `7d` and `all`, so that they fit the screen.

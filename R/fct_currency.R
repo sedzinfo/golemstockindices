@@ -49,11 +49,11 @@ rate_days <- 7
 #' @param rate numeric vector of the daily rates of a currency, sorted by date, without `NA`
 #' @return logical vector as long as `rate`, `TRUE` for the rates to leave out
 #' @importFrom stats runmed
-#' @keywords internal
+#' @export
 #' @examples
 #' rate <- c(rep(1.02, 15), rep(0.86, 15))
 #' rate[22] <- 0.086
-#' which(golemstockindices:::compute_bad_rates(rate = rate))
+#' which(compute_bad_rates(rate = rate))
 compute_bad_rates <- function(rate) {
   away <- function(rate, days, limit) {
     if (length(rate) < days) {
@@ -81,12 +81,13 @@ compute_bad_rates <- function(rate) {
 #' @return data frame with a row per currency and day: `currency`, `timestamp` (a Date) and
 #'   `per_usd`, the units of the currency a US dollar buys; a currency whose rates cannot be
 #'   downloaded has no rows
-#' @keywords internal
+#' @export
 #' @examples
 #' # downloads from Yahoo Finance, kept in a temporary folder;
 #' # no rows when offline
-#' options(stockindices.cache_dir = tempfile())
-#' head(golemstockindices:::get_currency_rates(currencies = "EUR"))
+#' old <- options(stockindices.cache_dir = tempfile())
+#' head(get_currency_rates(currencies = "EUR"))
+#' options(old)
 get_currency_rates <- function(currencies) {
   no_rates <- data.frame(currency = character(), timestamp = as.Date(character()), per_usd = numeric())
   currencies <- setdiff(unique(currencies[!is.na(currencies)]), "USD")

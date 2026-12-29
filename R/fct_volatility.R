@@ -110,9 +110,9 @@ compute_lagged_values <- function(x, days) {
 #' @return numeric vector of variances, as long as `e`
 #' @importFrom stats filter
 #' @importFrom utils head
-#' @keywords internal
+#' @export
 #' @examples
-#' golemstockindices:::compute_garch_variance(
+#' compute_garch_variance(
 #'   e = c(1, -2, 0.5, 3),
 #'   omega = 0.1, alpha = 0.1, beta = 0.8, start = 2
 #' )
@@ -166,10 +166,10 @@ compute_tail_probability <- function(z, nu) {
 #' @return list with `mu`, `omega`, `alpha`, `beta`, `nu` and `start`, the
 #'   variance of the first day, or `NULL` when the fit fails
 #' @importFrom stats var plogis qlogis optim
-#' @keywords internal
+#' @export
 #' @examples
 #' set.seed(1)
-#' golemstockindices:::compute_garch_fit(
+#' compute_garch_fit(
 #'   r = rnorm(1000, sd = 3)
 #' )[c("alpha", "beta", "nu")]
 compute_garch_fit <- function(r) {
@@ -316,10 +316,10 @@ with_seed <- function(seed, code) {
 #'   `high` for the range of probability `level`, `low_50` and `high_50` for
 #'   the middle half, and `median`
 #' @importFrom stats rt quantile
-#' @keywords internal
+#' @export
 #' @examples
 #' garch <- list(mu = 0.05, omega = 0.4, alpha = 0.1, beta = 0.85, nu = 4)
-#' golemstockindices:::compute_garch_forecast(
+#' compute_garch_forecast(
 #'   garch = garch, e_last = -5, variance_last = 6, days = 7,
 #'   level = 0.95
 #' )
@@ -366,9 +366,9 @@ compute_garch_forecast <- function(garch, e_last, variance_last, days, level, pa
 #' @param level probability, such as 0.95 for the worst 5% of days
 #' @return list with `var` and `es`, in percent
 #' @importFrom stats dt integrate
-#' @keywords internal
+#' @export
 #' @examples
-#' golemstockindices:::compute_garch_risk(
+#' compute_garch_risk(
 #'   mu = 0,
 #'   sigma = 2.5,
 #'   nu = 4,
@@ -398,9 +398,9 @@ compute_garch_risk <- function(mu, sigma, nu, level) {
 #' @param p the share of days it should be exceeded on, such as 0.05
 #' @return numeric vector of the p-values of the test
 #' @importFrom stats pchisq
-#' @keywords internal
+#' @export
 #' @examples
-#' golemstockindices:::compute_kupiec_test(
+#' compute_kupiec_test(
 #'   exceedances = c(13, 30),
 #'   days = 252,
 #'   p = 0.05
@@ -431,9 +431,9 @@ compute_kupiec_test <- function(exceedances, days, p) {
 #' @param days number of days before each day to compare with
 #' @return numeric vector as long as `volume`, `NA` where there is no ratio
 #' @importFrom stats embed median
-#' @keywords internal
+#' @export
 #' @examples
-#' golemstockindices:::compute_volume_ratio(
+#' compute_volume_ratio(
 #'   volume = c(rep(100, 30), 300, 50),
 #'   days = 30
 #' )
