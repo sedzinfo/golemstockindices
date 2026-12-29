@@ -145,6 +145,8 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
       yaxis = list(title = "Points"),
       xaxis = list(
         title = "Date",
+        # the day in full on hover: with years in view plotly shows only the month
+        hoverformat = "%Y-%m-%d",
         rangeslider = list(type = "date", visible = TRUE),
         rangeselector = c(generate_button_colors(mode = mode), list(buttons = range_buttons, y = 1.01, yanchor = "bottom"))
       )
@@ -228,7 +230,7 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
         yanchor = "bottom",
         pad = list(b = 28),
         # the colors of the range buttons; the text takes the mode's from plot_theme(). plotly
-        # paints the active button its own light color, which styles.css darkens in dark mode
+        # paints the active button its own light color, which apps.css darkens in dark mode
         bgcolor = generate_button_colors(mode = mode)$bgcolor,
         buttons = list(
           list(label = "Linear", method = "relayout", args = list("yaxis.type", "linear")),
@@ -343,7 +345,8 @@ plot_compare <- function(prices, mode = "light", indices = get_indices(), curren
       ),
       margin = list(t = 90 + 20 * length(title_notes)),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
-      xaxis = list(title = "Date"),
+      # the day in full on hover: with years in view plotly shows only the month
+      xaxis = list(title = "Date", hoverformat = "%Y-%m-%d"),
       yaxis = list(title = if (is.null(base)) "Index" else paste("Relative to", base)),
       updatemenus = list(list(
         type = "buttons",
@@ -354,7 +357,7 @@ plot_compare <- function(prices, mode = "light", indices = get_indices(), curren
         yanchor = "bottom",
         pad = list(b = 6),
         # the colors of the range buttons of Timeseries; the text takes the mode's from
-        # plot_theme(). plotly paints the active button its own light color, which styles.css
+        # plot_theme(). plotly paints the active button its own light color, which apps.css
         # darkens in dark mode
         bgcolor = generate_button_colors(mode = mode)$bgcolor,
         buttons = list(
@@ -542,7 +545,8 @@ plot_volatility <- function(analysis, mode = "light", days = 63, context_days = 
   for (level_trace in list(level_line(0.5, "Median", "dash"), level_line(0.95, "95th percentile", "dot"))) {
     volatility_panel <- do.call(plotly::add_lines, c(list(volatility_panel, inherit = FALSE), level_trace))
   }
-  volatility_panel <- plotly::layout(volatility_panel, yaxis = list(title = "% a year", ticksuffix = "%"), xaxis = list(title = ""))
+  # the day in full on hover: with years in view plotly shows only the month
+  volatility_panel <- plotly::layout(volatility_panel, yaxis = list(title = "% a year", ticksuffix = "%"), xaxis = list(title = "", hoverformat = "%Y-%m-%d"))
   chart_title <- paste0(analysis$index, ": volatility")
   if (is.null(analysis$garch)) {
     return(plotly::layout(volatility_panel, title = list(text = chart_title, x = 0.01, xanchor = "left"), legend = list(orientation = "h", x = 0.5, xanchor = "center")) %>%
@@ -655,7 +659,13 @@ plot_forecast <- function(analysis, mode = "light", context_days = 30) {
         level_pct, "%: %{customdata[0]:,.2f} to %{customdata[3]:,.2f}<extra></extra>"
       )
     ) %>%
-    plotly::layout(yaxis = list(title = "Next days, points"), xaxis = list(title = "")) %>%
+    plotly::layout(
+      yaxis = list(title = "Next days, points"),
+      xaxis = list(title = ""),
+      # under the chart: beside it, the legend would take half the width of a phone
+      legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
+      margin = list(b = 80)
+    ) %>%
     plot_theme(mode = mode)
   return(forecast_chart)
 }
@@ -766,7 +776,8 @@ plot_drawdowns <- function(analysis, mode = "light") {
       title = list(text = paste0(analysis$index, ": falls from the all-time high"), x = 0.01, xanchor = "left"),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       margin = list(b = 60),
-      xaxis = list(title = "")
+      # the day in full on hover: with years in view plotly shows only the month
+      xaxis = list(title = "", hoverformat = "%Y-%m-%d")
     ) %>%
     plot_theme(mode = mode) %>%
     compact_traces()

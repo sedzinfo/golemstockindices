@@ -47,6 +47,16 @@
   `3m`, `1m`, `7d` and `all`, so that they fit the screen.
 - plotly’s toolbar is on the color of the page in every chart, instead
   of a half-black box.
+- The hover text of
+  [`plot_timeseries()`](https://sedzinfo.github.io/golemstockindices/reference/plot_timeseries.md),
+  [`plot_compare()`](https://sedzinfo.github.io/golemstockindices/reference/plot_compare.md),
+  [`plot_drawdowns()`](https://sedzinfo.github.io/golemstockindices/reference/plot_drawdowns.md)
+  and
+  [`plot_volatility()`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)
+  shows the day, not only the month, with the whole history in view.
+- [`plot_forecast()`](https://sedzinfo.github.io/golemstockindices/reference/plot_forecast.md)
+  has its legend under the chart, where it leaves the chart the whole
+  width of a phone.
 
 ## golemstockindices 0.1.0
 

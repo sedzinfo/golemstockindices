@@ -145,6 +145,18 @@ test_that("the title, the buttons and the legend stay apart on a phone, at any h
   expect_gt(with_note$margin$t, compare$margin$t)
 })
 
+test_that("the hover text of the charts of a whole history names the day, also with years in view", {
+  alpha <- history[history$label == "Alpha (A)", ]
+  long <- garch_history(600)
+  charts <- list(
+    plot_timeseries(alpha), plot_compare(compute_normalized_prices(history), indices = indices),
+    plot_drawdowns(compute_drawdown_analysis(long)), plot_volatility(compute_volatility_analysis(long))
+  )
+  for (chart in charts) {
+    expect_equal(plotly::plotly_build(chart)$x$layout$xaxis$hoverformat, "%Y-%m-%d")
+  }
+})
+
 test_that("the performance chart sorts the indices, best at the top, and leaves the VIX out", {
   index_changes <- data.frame(
     label = c("Alpha (A)", "Beta (B)", "Gamma (C)", "VIX"), date = as.Date("2024-03-28"), close = 100,

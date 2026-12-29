@@ -22,6 +22,8 @@
 
 * On phones, nothing covers the titles and buttons of `plot_timeseries()` and `plot_compare()` any more: plotly's toolbar, which phones always show, the title and the buttons have places of their own above the chart, and the legend is under it. The range buttons have short labels, `1y`, `YTD`, `6m`, `3m`, `1m`, `7d` and `all`, so that they fit the screen.
 * plotly's toolbar is on the color of the page in every chart, instead of a half-black box.
+* The hover text of `plot_timeseries()`, `plot_compare()`, `plot_drawdowns()` and `plot_volatility()` shows the day, not only the month, with the whole history in view.
+* `plot_forecast()` has its legend under the chart, where it leaves the chart the whole width of a phone.
 
 # golemstockindices 0.1.0
 
