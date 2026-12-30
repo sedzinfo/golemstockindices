@@ -33,7 +33,8 @@ A rename touches R/, the roxygen links, `_pkgdown.yml`, tests, the three vignett
 
 ## README and site
 
-- [ ] **Rebuild** the site (`docs/`), the tarball and `manifest.json` (`r_prepare_all` makes them all): they are from before the chart titles went to the middle.
+- [ ] **Rebuild** the site (`docs/`) with `r_prepare_all golemstockindices -Only install,pkgdown`: its charts are from before the titles went to the middle.
+- [ ] **Live app**: on 2026-12-30 Connect Cloud shows "Content Unavailable" (error 402) in place of all five apps there, probably because the usage credits of the month are used up ([limits](https://docs.posit.co/connect-cloud/user/usage.html)). When the app runs again, check that its chart titles are in the middle; if not, publish it again.
 - [ ] **Pages of old function names** in `docs/reference/`, such as `volatility_text.html`, which a build leaves there (21, each as `.html` and `.md`): delete those that have no page in `man/` any more. `compute_rolling_sd.html` is a redirect that each build makes: it stays.
 - [ ] **Pictures of the README** (`man/figures/`: stock2 to stock5 and stock7 to stock9): the chart titles are still at the left. Take them again.
 - [ ] **README.md**: keep or drop `## Dependencies` and `## Contributing`? Both are kept, and both are now before `## Development`, as AGENTS.md has it. If you drop one, remove its section.
