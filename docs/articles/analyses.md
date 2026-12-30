@@ -46,15 +46,15 @@ text <- generate_volatility_text(analysis = analysis)
 text$month$headline
 #> [1] "Volatility of the last 21 trading days: high"
 writeLines(strwrap(paste("-", text$month$points), width = 70, exdent = 2))
-#> - 20.6% a year, against 14.9% in the year before and a median of
-#>   11.5% for all 21-day periods since 1950: the 88th percentile.
-#> - Its variance is 1.9 times that of the year before (F test p =
-#>   0.013), but the robust Fligner test finds no difference (p = 0.08):
+#> - 20.0% a year, against 15.0% in the year before and a median of
+#>   11.5% for all 21-day periods since 1950: the 87th percentile.
+#> - Its variance is 1.8 times that of the year before (F test p =
+#>   0.024), but the robust Fligner test finds no difference (p = 0.15):
 #>   a few very large days, not a rougher month overall.
 #> - The largest day, 17 Dec (+3.19%), was 3.3 standard deviations of
 #>   the year before: unusual, as days that large come about 2.4 times a
 #>   year.
-#> - The return of the 21 trading days, +3.3%, is in the 74th percentile
+#> - The return of the 21 trading days, +1.3%, is in the 52nd percentile
 #>   of all 21-day periods: an ordinary month.
 ```
 
@@ -67,11 +67,11 @@ the forecast ranges of the next closes:
 ``` r
 analysis$forecast$days
 #>         date    sigma      low   low_50   median  high_50     high
-#> 1 2026-12-29 1.099249 7265.241 7379.015 7426.541 7474.373 7591.422
-#> 2 2026-12-30 1.089778 7205.996 7365.498 7434.734 7503.630 7663.508
-#> 3 2026-12-31 1.080788 7165.442 7357.446 7441.253 7525.764 7723.328
-#> 4 2027-01-01 1.072258 7130.963 7352.682 7449.207 7546.553 7776.299
-#> 5 2027-01-04 1.064165 7104.968 7349.498 7456.192 7565.751 7819.376
+#> 1 2026-12-30 1.039638 7248.929 7356.310 7401.036 7446.034 7556.334
+#> 2 2026-12-31 1.033086 7196.902 7343.288 7408.389 7473.836 7625.393
+#> 3 2027-01-01 1.026887 7156.711 7335.873 7415.196 7496.318 7681.763
+#> 4 2027-01-04 1.021025 7128.189 7331.412 7424.011 7515.723 7730.695
+#> 5 2027-01-05 1.015482 7103.991 7328.231 7430.851 7534.605 7777.760
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)
@@ -115,7 +115,7 @@ week <- compute_volatility_analysis(history = spx, month_days = 5, recent_days =
 generate_volatility_text(analysis = week)$month$headline
 #> [1] "Volatility of the last 5 trading days: normal"
 generate_volatility_text(analysis = week)$recent$headline
-#> [1] "Last day, 28 Dec: −0.2%, a normal fall"
+#> [1] "Last day, 29 Dec: −0.3%, a normal fall"
 ```
 
 [`plot_volatility()`](https://sedzinfo.github.io/golemstockindices/reference/plot_volatility.md)
@@ -146,15 +146,15 @@ fall of a day is its distance below the highest close so far:
 falls <- compute_drawdown_analysis(history = spx)
 now <- generate_drawdown_text(analysis = falls)$now
 now$headline
-#> [1] "Now: −5.1% from the all-time high, in its 22nd deepest fall"
+#> [1] "Now: −5.4% from the all-time high, in its 22nd deepest fall"
 writeLines(strwrap(paste("-", now$points), width = 70, exdent = 2))
-#> - The all-time high: 7,818.93 on 6 Oct 2026, 83 days ago. The lowest
+#> - The all-time high: 7,818.93 on 6 Oct 2026, 84 days ago. The lowest
 #>   close since: 6,893.46 on 15 Dec 2026, −11.8%.
-#> - Back to the high takes a rise of +5.4% from the last close of
-#>   7,418.97.
+#> - Back to the high takes a rise of +5.8% from the last close of
+#>   7,393.40.
 #> - Earlier falls as deep as −11.8% or deeper: 21. They got back to
 #>   their high 102 to 2,744 days (median 469) after the peak, and 32 to
-#>   2,114 days (median 178) after the trough. This fall has lasted 83
+#>   2,114 days (median 178) after the trough. This fall has lasted 84
 #>   days so far.
 ```
 

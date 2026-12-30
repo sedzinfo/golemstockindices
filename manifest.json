@@ -2702,7 +2702,7 @@
       "checksum": "3ddc50f03a74a48afad0de10058df714"
     },
     "inst/app/www/styles.css": {
-      "checksum": "ff9a635d323e0f520231ab68bed8cf5a"
+      "checksum": "982e6547298bde37c02624dd0447ad6b"
     },
     "inst/js/fit_y_axes.js": {
       "checksum": "453ed9823e52566f398392fd0e2e89c4"
@@ -2738,10 +2738,10 @@
       "checksum": "1c29cece2de294cf1f10e66e8fae46d3"
     },
     "R/fct_plots.R": {
-      "checksum": "8307674220ef6e6cb32c5b9b2940dad7"
+      "checksum": "77957c3064b721f0bee4a0f35c319c16"
     },
     "R/fct_seasonality.R": {
-      "checksum": "9c881e7b88fbe3a8d3f1a52c5cb7d2dd"
+      "checksum": "8b5c4de4897104c450a38caa305b3ddd"
     },
     "R/fct_volatility.R": {
       "checksum": "595f7d860974f8d78509c80950a90704"
@@ -2783,7 +2783,7 @@
       "checksum": "12e1a03e1c54621c6433170a53ae074d"
     },
     "R/utils_helpers.R": {
-      "checksum": "fab9ff91dcdc974b6e59d5c8ecd279f9"
+      "checksum": "2d371cbc732456f0c23aa4b9ace62337"
     }
   },
   "users": null

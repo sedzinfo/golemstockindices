@@ -27,5 +27,5 @@ is \\(t_0 - t) / 60\\.
 
 ``` r
 golemstockindices:::compute_minutes_since(time = Sys.time() - 90)
-#> [1] 1.5
+#> [1] 1.499999
 ```

@@ -43,32 +43,32 @@ generate_volatility_text(
 #> 
 #> $month$points
 #> [1] "20.1% a year, against 16.6% in the year before and a median of 16.2% for all 21-day periods since 2022: the 93rd percentile."            
-#> [2] "No significant difference from the year before (variance ratio 1.47, p = 0.091 and 0.2)."                                                
+#> [2] "No significant difference from the year before (variance ratio 1.47, p = 0.091 and 0.23)."                                               
 #> [3] "The largest day, 3 Dec (+2.46%), was 2.3 standard deviations of the year before: common, as days that large come about 4.9 times a year."
-#> [4] "The return of the 21 trading days, −1.8%, is in the 31st percentile of all 21-day periods: an ordinary month."                           
+#> [4] "The return of the 21 trading days, −2.2%, is in the 30th percentile of all 21-day periods: an ordinary month."                           
 #> 
 #> 
 #> $recent
 #> $recent$headline
-#> [1] "Last 2 trading days: +0.1% together, a normal rise"
+#> [1] "Last 2 trading days: −0.9% together, a normal fall"
 #> 
 #> $recent$points
-#> [1] "Day by day: 28 Dec +0.89%, 29 Dec −0.79%."                                                                                                                                                                             
-#> [2] "Since 2022, 2-day moves this large came about 122 times a year (the 52nd percentile)."                                                                                                                                 
-#> [3] "Against the volatility of the year before, the move is +0.1 standard deviations, which came about 123 times a year."                                                                                                   
-#> [4] "A GARCH model fitted to the 4 years before saw +0.8 and −0.8 standard deviations (+0.1 together), given the volatility it expected: about 1 in 2 trading days. The days went opposite ways, so they partly cancel out."
-#> [5] "The most extreme single day, 28 Dec (+0.89%), was +0.8 standard deviations: a normal rise, about 1 in 5 trading days (about 51 times a year)."                                                                         
-#> [6] "Volume: 28 Dec 1.0m shares and 29 Dec 1.0m shares, 1.0 and 1.0 times the median of the 21 trading days before; 28 Dec is normal for the index, as volume that far above its month came about 252 times a year."        
+#> [1] "Day by day: 29 Dec −0.79%, 30 Dec −0.09%."                                                                                                                                                                     
+#> [2] "Since 2022, 2-day moves this large came about 67 times a year (the 26th percentile)."                                                                                                                          
+#> [3] "Against the volatility of the year before, the move is −0.6 standard deviations, which came about 69 times a year."                                                                                            
+#> [4] "A GARCH model fitted to the 4 years before saw −0.8 and −0.1 standard deviations (−0.6 together), given the volatility it expected: about 1 in 4 trading days."                                                
+#> [5] "The most extreme single day, 29 Dec (−0.79%), was −0.8 standard deviations: a normal fall, about 1 in 4 trading days (about 57 times a year)."                                                                 
+#> [6] "Volume: 29 Dec 1.0m shares and 30 Dec 1.0m shares, 1.0 and 1.0 times the median of the 21 trading days before; 29 Dec is normal for the index, as volume that far above its month came about 252 times a year."
 #> 
 #> 
 #> $forecast
 #> $forecast$headline
-#> [1] "Expected move on 30 Dec (95% range): −2.1% to +2.1%"
+#> [1] "Expected move on 31 Dec (95% range): −2.1% to +2.1%"
 #> 
 #> $forecast$points
-#> [1] "Over the next 5 trading days, to 5 Jan (95% range): −4.5% to +4.8%, a close between 113.10 and 124.09."                                         
-#> [2] "The model expects the volatility on 30 Dec to be close to its long-run level of the last 4 years."                                              
-#> [3] "Value at risk: on 1 day in 20, the loss on 30 Dec would exceed 1.7%, and average 2.2% on those days (the 95% VaR and expected shortfall)."      
+#> [1] "Over the next 5 trading days, to 6 Jan (95% range): −4.5% to +4.8%, a close between 112.96 and 123.98."                                         
+#> [2] "The model expects the volatility on 31 Dec to be close to its long-run level of the last 4 years."                                              
+#> [3] "Value at risk: on 1 day in 20, the loss on 31 Dec would exceed 1.7%, and average 2.2% on those days (the 95% VaR and expected shortfall)."      
 #> [4] "In the last year, the worst 5% of trading days lost at least 1.7%, and 2.2% on average."                                                        
 #> [5] "Check: losses beyond the model's daily VaR came on 13 of the last 252 trading days (5.2%), in line with the 5% expected (Kupiec test p = 0.91)."
 #> 

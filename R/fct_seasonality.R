@@ -30,7 +30,7 @@ seasonality_periods <- list(
   ),
   half = list(
     group = "Half of the year", unit = "half-year", units = "half-years", groups = "two halves of the year",
-    title = "Sell in May, May to October against November to April", digits = 1, effect = TRUE, per = "a half-year",
+    title = "Sell in May", digits = 1, effect = TRUE, per = "a half-year",
     about = "\"Sell in May and go away\": May to October runs from the last close of April to the last close of October, and November to April from there to the last close of the next April."
   )
 )

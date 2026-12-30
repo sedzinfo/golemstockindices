@@ -47,12 +47,12 @@ columns <- c(
 )
 print(head(overview_summary[, columns]), digits = 3)
 #>            label       date close day_pct ytd_pct year_pct from_high_pct
-#> 1            AEX 2026-12-28  1144   0.592   20.31    21.58       -0.0559
-#> 2 All Ordinaries 2026-12-29  9222   0.556    2.25     2.10       -2.4386
-#> 3        ASX 200 2026-12-29  9078   0.566    4.17     4.04       -2.0881
-#> 4 Athens General 2026-12-29  2519   1.002   18.78    18.62      -60.3639
-#> 5            ATX 2026-12-28  6384   0.674   19.85    21.66       -8.9620
-#> 6         BEL 20 2026-12-28  6242   0.102   22.91    23.84       -0.7850
+#> 1            AEX 2026-12-29  1146  0.1092   20.44    21.09         0.000
+#> 2 All Ordinaries 2026-12-30  9214 -0.0835    2.16     2.12        -2.520
+#> 3        ASX 200 2026-12-30  9076 -0.0242    4.15     4.11        -2.112
+#> 4 Athens General 2026-12-29  2519  1.0016   18.78    18.62       -60.364
+#> 5            ATX 2026-12-29  6423  0.6127   20.59    22.39        -8.404
+#> 6         BEL 20 2026-12-29  6234 -0.1352   22.75    23.33        -0.919
 ```
 
 With C_T the last close, on day T, and t_k the last day at or before the
@@ -84,12 +84,12 @@ close after the day a year before T:
 trend <- c("label", "streak", "from_average200_pct", "from_low52_pct", "from_high52_pct")
 print(head(overview_summary[, trend]), digits = 3)
 #>            label streak from_average200_pct from_low52_pct from_high52_pct
-#> 1            AEX      7                6.05          20.96         -0.0559
-#> 2 All Ordinaries      7                2.28           7.82         -2.4386
-#> 3        ASX 200      7                2.73           8.51         -2.0881
-#> 4 Athens General      2                1.75          25.51         -8.0143
-#> 5            ATX      6                1.23          22.89         -8.9620
-#> 6         BEL 20      7                9.82          26.95         -0.7850
+#> 1            AEX      8                6.10          20.44           0.000
+#> 2 All Ordinaries     -1                2.17           7.73          -2.520
+#> 3        ASX 200     -1                2.68           8.49          -2.112
+#> 4 Athens General      2                1.75          25.51          -8.014
+#> 5            ATX      7                1.76          23.64          -8.404
+#> 6         BEL 20     -1                9.57          26.78          -0.919
 ```
 
 ## Table

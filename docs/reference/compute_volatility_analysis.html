@@ -210,16 +210,16 @@ with \(x = \text{pct}(r)\) of the last 252 days and \(c\) the
 <span class="r-in"><span><span class="va">analysis</span><span class="op">$</span><span class="va">month</span><span class="op">$</span><span class="va">level</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "high"</span>
 <span class="r-in"><span><span class="va">analysis</span><span class="op">$</span><span class="va">recent</span><span class="op">$</span><span class="va">days</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>         date return_pct    garch_z one_in_days volume volume_ratio volume_one_in_days</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-28  0.8894515  0.8284266    4.908859  1e+06            1                  1</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-29 -0.7868511 -0.7500824    4.413036  1e+06            1                  1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>         date  return_pct     garch_z one_in_days volume volume_ratio volume_one_in_days</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-29 -0.78685112 -0.75036624    4.414715  1e+06            1                  1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-30 -0.09355897 -0.09420362    2.162287  1e+06            1                  1</span>
 <span class="r-in"><span><span class="va">analysis</span><span class="op">$</span><span class="va">forecast</span><span class="op">$</span><span class="va">days</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>         date    sigma      low   low_50   median  high_50     high</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-30 1.061437 115.9807 117.5741 118.4188 119.2697 120.9082</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2026-12-31 1.061441 114.9931 117.2290 118.4167 119.6287 121.9742</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2027-01-01 1.061444 114.2136 116.9733 118.4265 119.9083 122.7748</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2027-01-04 1.061447 113.6014 116.7671 118.4428 120.1194 123.5131</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2027-01-05 1.061450 113.0990 116.5978 118.4528 120.3215 124.0914</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 2026-12-31 1.061266 115.8728 117.4644 118.3082 119.1581 120.7949</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 2027-01-01 1.061269 114.8874 117.1256 118.3129 119.5220 121.8449</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 2027-01-04 1.061273 114.1366 116.8674 118.3277 119.7858 122.6757</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4 2027-01-05 1.061276 113.4999 116.6662 118.3279 120.0283 123.3286</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5 2027-01-06 1.061279 112.9570 116.4875 118.3570 120.2371 123.9754</span>
 <span class="r-in"><span><span class="fu"><a href="generate_volatility_text.html">generate_volatility_text</a></span><span class="op">(</span>analysis <span class="op">=</span> <span class="va">analysis</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $month</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $month$headline</span>
@@ -227,32 +227,32 @@ with \(x = \text{pct}(r)\) of the last 252 days and \(c\) the
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $month$points</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "20.1% a year, against 16.6% in the year before and a median of 16.2% for all 21-day periods since 2022: the 93rd percentile."            </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "No significant difference from the year before (variance ratio 1.47, p = 0.091 and 0.2)."                                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "No significant difference from the year before (variance ratio 1.47, p = 0.091 and 0.23)."                                               </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [3] "The largest day, 3 Dec (+2.46%), was 2.3 standard deviations of the year before: common, as days that large come about 4.9 times a year."</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] "The return of the 21 trading days, −1.8%, is in the 31st percentile of all 21-day periods: an ordinary month."                           </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] "The return of the 21 trading days, −2.2%, is in the 30th percentile of all 21-day periods: an ordinary month."                           </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $recent</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $recent$headline</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Last 2 trading days: +0.1% together, a normal rise"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Last 2 trading days: −0.9% together, a normal fall"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $recent$points</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Day by day: 28 Dec +0.89%, 29 Dec −0.79%."                                                                                                                                                                             </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "Since 2022, 2-day moves this large came about 122 times a year (the 52nd percentile)."                                                                                                                                 </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "Against the volatility of the year before, the move is +0.1 standard deviations, which came about 123 times a year."                                                                                                   </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [4] "A GARCH model fitted to the 4 years before saw +0.8 and −0.8 standard deviations (+0.1 together), given the volatility it expected: about 1 in 2 trading days. The days went opposite ways, so they partly cancel out."</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "The most extreme single day, 28 Dec (+0.89%), was +0.8 standard deviations: a normal rise, about 1 in 5 trading days (about 51 times a year)."                                                                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [6] "Volume: 28 Dec 1.0m shares and 29 Dec 1.0m shares, 1.0 and 1.0 times the median of the 21 trading days before; 28 Dec is normal for the index, as volume that far above its month came about 252 times a year."        </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Day by day: 29 Dec −0.79%, 30 Dec −0.09%."                                                                                                                                                                     </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "Since 2022, 2-day moves this large came about 67 times a year (the 26th percentile)."                                                                                                                          </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "Against the volatility of the year before, the move is −0.6 standard deviations, which came about 69 times a year."                                                                                            </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [4] "A GARCH model fitted to the 4 years before saw −0.8 and −0.1 standard deviations (−0.6 together), given the volatility it expected: about 1 in 4 trading days."                                                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [5] "The most extreme single day, 29 Dec (−0.79%), was −0.8 standard deviations: a normal fall, about 1 in 4 trading days (about 57 times a year)."                                                                 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [6] "Volume: 29 Dec 1.0m shares and 30 Dec 1.0m shares, 1.0 and 1.0 times the median of the 21 trading days before; 29 Dec is normal for the index, as volume that far above its month came about 252 times a year."</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $forecast</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $forecast$headline</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Expected move on 30 Dec (95% range): −2.1% to +2.1%"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Expected move on 31 Dec (95% range): −2.1% to +2.1%"</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> $forecast$points</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Over the next 5 trading days, to 5 Jan (95% range): −4.5% to +4.8%, a close between 113.10 and 124.09."                                         </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "The model expects the volatility on 30 Dec to be close to its long-run level of the last 4 years."                                              </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "Value at risk: on 1 day in 20, the loss on 30 Dec would exceed 1.7%, and average 2.2% on those days (the 95% VaR and expected shortfall)."      </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Over the next 5 trading days, to 6 Jan (95% range): −4.5% to +4.8%, a close between 112.96 and 123.98."                                         </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [2] "The model expects the volatility on 31 Dec to be close to its long-run level of the last 4 years."                                              </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [3] "Value at risk: on 1 day in 20, the loss on 31 Dec would exceed 1.7%, and average 2.2% on those days (the 95% VaR and expected shortfall)."      </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [4] "In the last year, the worst 5% of trading days lost at least 1.7%, and 2.2% on average."                                                        </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [5] "Check: losses beyond the model's daily VaR came on 13 of the last 252 trading days (5.2%), in line with the 5% expected (Kupiec test p = 0.91)."</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>

@@ -28,12 +28,14 @@ Ideas for golemstockindices. Unless noted, each uses only the daily prices the a
 A rename touches R/, the roxygen links, `_pkgdown.yml`, tests, the three vignettes, README and the same functions in golemcrypto and golemmarkets (`dev/equivalence.R` compares them by name), so do it in the three packages at once.
 
 - [ ] **Arguments**: `p` of `compact_traces()` and `plot_theme()` could be `chart`, and `data` of `generate_csv_download()` something that says what it holds. Arguments are API, so not changed.
-- [ ] **context_days**: 21 in `plot_volatility()` (R/fct_plots.R:524) and 30 in `plot_forecast()`. The help pages and analyses.Rmd now say so. Making them the same changes a default; golemcrypto uses the same value in both.
+- [ ] **context_days**: 21 in `plot_volatility()` (R/fct_plots.R:518) and 30 in `plot_forecast()`. The help pages and analyses.Rmd now say so. Making them the same changes a default; golemcrypto uses the same value in both.
 - [ ] The plot functions repeat `plot_theme(mode = mode)`; they could take a list of styling options. A change of the API, a suggestion only.
 
 ## README and site
 
-- [ ] **Rebuild** the site (`docs/`), `golemstockindices.pdf` and the tarball with `generate_package.R`, and `manifest.json` with `r_manifest_update_all`: they still show the 10 newly exported helpers as internal, and the old names of the functions that now start with a verb, such as `volatility_text()`. The build leaves the pages of the old names in `docs/reference/` (21, each as `.html` and `.md`): delete those that have no page in `man/` any more.
+- [ ] **Rebuild** the site (`docs/`), the tarball and `manifest.json` (`r_prepare_all` makes them all): they are from before the chart titles went to the middle.
+- [ ] **Pages of old function names** in `docs/reference/`, such as `volatility_text.html`, which a build leaves there (21, each as `.html` and `.md`): delete those that have no page in `man/` any more. `compute_rolling_sd.html` is a redirect that each build makes: it stays.
+- [ ] **Pictures of the README** (`man/figures/`: stock2 to stock5 and stock7 to stock9): the chart titles are still at the left. Take them again.
 - [ ] **README.md**: keep or drop `## Dependencies` and `## Contributing`? Both are kept, and both are now before `## Development`, as AGENTS.md has it. If you drop one, remove its section.
 - [ ] **Yahoo Finance terms**: is showing the data on a public site acceptable? If yes, add a sentence on the terms to the About tab (`inst/app/about.md`, Data and updates) and to README Acknowledgments. The README sentence "for personal use" in `## Data Source` is unchanged until then.
 - [ ] **_pkgdown.yml:15**: the comment on the preview card names LinkedIn; reword it if you want.
@@ -47,6 +49,6 @@ A rename touches R/, the roxygen links, `_pkgdown.yml`, tests, the three vignett
 
 ## Charts
 
-- [ ] **Titles under plotly's toolbar, in the app**: phones and tablets always show the toolbar, and it covers the titles of `plot_performance()`, `plot_returns_calendar()`, `plot_seasonality()`, `plot_volatility()` and `plot_drawdowns()`; only `plot_timeseries()` and `plot_compare()` keep a row free for it. golemenviro's app moves it above the chart (`inst/app/www/custom.css`), as every pkgdown site does on touch screens (`sedzinfo.github.io/pkgdown/sites.css`): the same rule here, or one rule for every app in `sedzinfo.github.io/shiny/apps.css`?
-- [ ] **market.Rmd on phones**: `plot_performance()` cuts the end of the line under its title and the labels of the longest rises. In the app they fit.
+- [ ] **Phones narrower than 352 px**, such as the outer screen of a folding phone: in `plot_performance()`, `plot_volatility()`, `plot_drawdowns()` and `plot_seasonality()` the last button of plotly's toolbar goes to a second row, where a long title runs under it. Without the box and lasso tools, which `plot_timeseries()` already leaves out, the toolbar fits one row.
+- [ ] **market.Rmd on phones**: `plot_performance()` loses 7 px at each end of the line under its title, and the ends of the labels of the longest rises. In the app they fit: the site does not load Open Sans, so plotly writes in Verdana, which is wider. Smaller titles on narrow phones in `sedzinfo.github.io/pkgdown/sites.css`, as in the app's `styles.css`, would make the line fit on every site.
 - [ ] **plot_compare()** with 9 or 10 indices, which the app allows, warns "n too large, allowed maximum for palette Set2 is 8". The colors are fine.

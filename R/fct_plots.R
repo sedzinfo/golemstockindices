@@ -210,15 +210,12 @@ plot_timeseries <- function(history, mode = "light", averages = c(50, 200), show
   }
   timeseries_chart <- stacked_chart %>%
     plotly::layout(
-      # three rows above the chart, at distances in pixels, so that they fit a phone and stay apart
-      # at any height of the chart: plotly's toolbar, which a phone always shows, the title with the
-      # Linear and Log buttons at its right, and the range buttons
-      title = list(
-        text = unique(history$label), x = 0.01, xanchor = "left",
-        y = 1, yanchor = "top", yref = "container", pad = list(t = 45)
-      ),
+      # four rows above the chart, at distances in pixels, so that they fit a phone and stay apart
+      # at any height of the chart: plotly's toolbar, which a phone always shows, the title, the
+      # Linear and Log buttons, and the range buttons
+      title = generate_chart_title(text = unique(history$label)),
       # the legend makes its own room under the slider
-      margin = list(t = 94, b = 0),
+      margin = list(t = 112, b = 0),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       updatemenus = list(list(
         type = "buttons",
@@ -338,11 +335,7 @@ plot_compare <- function(prices, mode = "light", indices = get_indices(), curren
       # three rows above the chart, at distances in pixels, so that they fit a phone and stay apart
       # at any height of the chart: plotly's toolbar, which a phone always shows, the title with its
       # notes, and the buttons
-      title = list(
-        text = chart_title, x = 0.01, xanchor = "left",
-        # plotly draws a title of several lines 12 pixels higher
-        y = 1, yanchor = "top", yref = "container", pad = list(t = if (length(title_notes) > 0) 44 else 32)
-      ),
+      title = generate_chart_title(text = chart_title),
       margin = list(t = 90 + 20 * length(title_notes)),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
       # the day in full on hover: with years in view plotly shows only the month
@@ -476,7 +469,8 @@ plot_returns_calendar <- function(calendar, label = NULL, mode = "light") {
     hovertemplate = "%{x} %{y}<br>%{z:.2f}%<extra></extra>"
   ) %>%
     plotly::layout(
-      title = paste(c("Monthly returns", label), collapse = ": "),
+      title = generate_chart_title(text = paste(c("Monthly returns", label), collapse = ": ")),
+      margin = list(t = 60),
       # the grid would show through the faint and the empty months
       xaxis = list(title = "", showgrid = FALSE),
       yaxis = list(title = "", type = "category", showgrid = FALSE)
@@ -547,9 +541,9 @@ plot_volatility <- function(analysis, mode = "light", days = 63, context_days = 
   }
   # the day in full on hover: with years in view plotly shows only the month
   volatility_panel <- plotly::layout(volatility_panel, yaxis = list(title = "% a year", ticksuffix = "%"), xaxis = list(title = "", hoverformat = "%Y-%m-%d"))
-  chart_title <- paste0(analysis$index, ": volatility")
+  chart_title <- generate_chart_title(text = paste0(analysis$index, ": volatility"))
   if (is.null(analysis$garch)) {
-    return(plotly::layout(volatility_panel, title = list(text = chart_title, x = 0.01, xanchor = "left"), legend = list(orientation = "h", x = 0.5, xanchor = "center")) %>%
+    return(plotly::layout(volatility_panel, title = chart_title, margin = list(t = 60), legend = list(orientation = "h", x = 0.5, xanchor = "center")) %>%
       plot_theme(mode = mode) %>%
       compact_traces())
   }
@@ -573,10 +567,10 @@ plot_volatility <- function(analysis, mode = "light", days = 63, context_days = 
   forecast_panel <- plot_forecast(analysis = analysis, mode = mode, context_days = context_days)
   volatility_chart <- plotly::subplot(volatility_panel, move_panel, forecast_panel, nrows = 3, heights = c(0.38, 0.31, 0.31), titleY = TRUE, margin = 0.05) %>%
     plotly::layout(
-      title = list(text = chart_title, x = 0.01, xanchor = "left"),
+      title = chart_title,
       # below the dates of the lower panel, which plotly would otherwise draw it over
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
-      margin = list(b = 90),
+      margin = list(t = 60, b = 90),
       bargap = 0.2
     ) %>%
     plot_theme(mode = mode) %>%
@@ -773,9 +767,9 @@ plot_drawdowns <- function(analysis, mode = "light") {
   stacked_chart$x$layout$shapes <- fall_shapes
   drawdowns_chart <- stacked_chart %>%
     plotly::layout(
-      title = list(text = paste0(analysis$index, ": falls from the all-time high"), x = 0.01, xanchor = "left"),
+      title = generate_chart_title(text = paste0(analysis$index, ": falls from the all-time high")),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
-      margin = list(b = 60),
+      margin = list(t = 60, b = 60),
       # the day in full on hover: with years in view plotly shows only the month
       xaxis = list(title = "", hoverformat = "%Y-%m-%d")
     ) %>%
@@ -941,9 +935,9 @@ plot_seasonality <- function(analysis, mode = "light") {
   ))
   seasonality_chart <- stacked_chart %>%
     plotly::layout(
-      title = list(text = paste0(analysis$index, ": ", words$title), x = 0.01, xanchor = "left"),
+      title = generate_chart_title(text = paste0(analysis$index, ": ", words$title)),
       legend = list(orientation = "h", x = 0.5, xanchor = "center", y = 0, yanchor = "bottom", yref = "container"),
-      margin = list(b = 60),
+      margin = list(t = 60, b = 60),
       xaxis = list(title = "", type = "category", categoryorder = "array", categoryarray = group_names)
     ) %>%
     plot_theme(mode = mode)
@@ -1201,14 +1195,14 @@ plot_performance <- function(summary, indices = get_indices(), period = performa
     hovertemplate = "%{y}: %{x:+.2f}%<extra></extra>"
   ) %>%
     plotly::layout(
-      title = list(text = chart_title, x = 0.01, xanchor = "left"),
+      title = generate_chart_title(text = chart_title),
       xaxis = list(
         title = "", ticksuffix = "%", zeroline = TRUE,
         range = c(min(c(change_pct, 0)) - if (any(change_pct < 0)) spare_left else 0, max(c(change_pct, 0)) + if (any(change_pct > 0)) spare_right else 0)
       ),
       yaxis = list(title = "", type = "category", categoryorder = "array", categoryarray = labels, automargin = TRUE),
       # room for the line under the title that explains (TR)
-      margin = list(t = if (any(is_total_return)) 70 else 50)
+      margin = list(t = if (any(is_total_return)) 80 else 60)
     ) %>%
     plot_theme(mode = mode)
   return(performance_chart)
